@@ -55,6 +55,15 @@ class MainWindow(QMainWindow):
         self.ui.btn_settings_icon.clicked.connect(self.open_settings)
         self.ui.btn_backSettings.clicked.connect(self.close_settings)
         self.ui.btn_guest.clicked.connect(self.open_mainWindow)
+        self.ui.btn_logout.clicked.connect(self.open_login)
+        self.ui.btn_createAccount.clicked.connect(self.open_createAccount)
+        self.ui.btn_backLogin.clicked.connect(self.open_login)
+
+    def open_createAccount(self):
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_createAccount)
+
+    def open_login(self):
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
 
     def open_mainWindow(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)

@@ -345,17 +345,34 @@ class Ui_MainWindow(object):
         self.btn_backSettings = QPushButton(self.page_settings)
         self.btn_backSettings.setObjectName(u"btn_backSettings")
         self.btn_backSettings.setGeometry(QRect(20, 10, 75, 30))
-        self.btn_backSettings.setStyleSheet(u"font: 600 13pt \"Segoe UI\";\n"
-"color: #F5F5F5;\n"
-"background-color: rgb(37, 37, 37);\n"
-"border-radius: 8px;\n"
-"border: 1px solid #505050;")
+        self.btn_backSettings.setStyleSheet(u"QPushButton {\n"
+"    font: 600 13pt \"Segoe UI\";\n"
+"    color: #F5F5F5;\n"
+"    background-color: #252525;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
         self.frame_account = QFrame(self.page_settings)
         self.frame_account.setObjectName(u"frame_account")
-        self.frame_account.setGeometry(QRect(10, 120, 540, 82))
-        self.frame_account.setStyleSheet(u"QFrame {\n"
-"background-color: rgb(37, 37, 37);\n"
-"border-radius: 9px;\n"
+        self.frame_account.setGeometry(QRect(20, 120, 540, 82))
+        self.frame_account.setStyleSheet(u"QFrame#frame_account {\n"
+"    background-color: #252525;\n"
+"    border: 1px solid #3B3B3B;\n"
+"    border-radius: 9px;\n"
+"}\n"
+"\n"
+"QFrame#frame_account:hover {\n"
+"    background-color: #2B2B2B;\n"
+"    border-color: #505050;\n"
+"}\n"
+"\n"
+"QFrame#frame_account QLabel {\n"
+"    background-color: transparent;\n"
 "}")
         self.frame_account.setFrameShape(QFrame.Shape.StyledPanel)
         self.frame_account.setFrameShadow(QFrame.Shadow.Raised)
@@ -368,13 +385,29 @@ class Ui_MainWindow(object):
         self.label_signedInAs.setObjectName(u"label_signedInAs")
         self.label_signedInAs.setGeometry(QRect(19, 45, 240, 21))
         self.label_signedInAs.setStyleSheet(u"font: 12pt \"Segoe UI\";\n"
-"color: #BDBDBD")
+"color: #BDBDBD;")
         self.label = QLabel(self.frame_account)
         self.label.setObjectName(u"label")
         self.label.setGeometry(QRect(401, 45, 120, 20))
         self.label.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.label.setStyleSheet(u"font: 12pt \"Segoe UI\";")
         self.label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.btn_logout = QPushButton(self.frame_account)
+        self.btn_logout.setObjectName(u"btn_logout")
+        self.btn_logout.setGeometry(QRect(460, 11, 68, 28))
+        self.btn_logout.setStyleSheet(u"QPushButton#btn_logout {\n"
+"    background-color: #2B2B2B;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 7px;\n"
+"    color: #E0E0E0;\n"
+"    font-family: \"Segoe UI\";\n"
+"    font-size: 13px;\n"
+"}\n"
+"\n"
+"QPushButton#btn_logout:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
         self.stacked_main.addWidget(self.page_settings)
         self.page_login = QWidget()
         self.page_login.setObjectName(u"page_login")
@@ -418,9 +451,16 @@ class Ui_MainWindow(object):
         self.line_username = QLineEdit(self.frame_login)
         self.line_username.setObjectName(u"line_username")
         self.line_username.setGeometry(QRect(30, 145, 332, 44))
-        self.line_username.setStyleSheet(u"border: 1px solid #505050;\n"
-"border-radius: 8px;\n"
-"background-color: rgb(28, 28, 28);")
+        self.line_username.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QLineEdit:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
         self.label_welcomeBack = QLabel(self.frame_login)
         self.label_welcomeBack.setObjectName(u"label_welcomeBack")
         self.label_welcomeBack.setGeometry(QRect(102, 80, 191, 24))
@@ -436,34 +476,194 @@ class Ui_MainWindow(object):
         self.line_password = QLineEdit(self.frame_login)
         self.line_password.setObjectName(u"line_password")
         self.line_password.setGeometry(QRect(32, 240, 332, 44))
-        self.line_password.setStyleSheet(u"border: 1px solid #505050;\n"
-"border-radius: 8px;\n"
-"background-color: rgb(28, 28, 28);")
+        self.line_password.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QLineEdit:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
         self.line_password.setEchoMode(QLineEdit.EchoMode.Password)
         self.btn_signIn = QPushButton(self.frame_login)
         self.btn_signIn.setObjectName(u"btn_signIn")
         self.btn_signIn.setGeometry(QRect(32, 320, 332, 44))
-        self.btn_signIn.setStyleSheet(u"font: 700 15pt \"Segoe UI\";\n"
-"color: rgb(32, 32, 32);\n"
-"background-color: rgb(228, 228, 228);\n"
-"border: 1px solid #525252;\n"
-"border-radius: 8px")
+        self.btn_signIn.setStyleSheet(u"QPushButton {\n"
+"    font: 700 15pt \"Segoe UI\";\n"
+"    color: #202020;\n"
+"    background-color: #E4E4E4;\n"
+"    border: 1px solid #525252;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #F5F5F5;\n"
+"    border-color: #686868;\n"
+"}")
         self.btn_guest = QPushButton(self.frame_login)
         self.btn_guest.setObjectName(u"btn_guest")
         self.btn_guest.setGeometry(QRect(32, 420, 332, 26))
-        self.btn_guest.setStyleSheet(u"background-color: rgb(34,34,34);\n"
-"border: none;\n"
-"font: 700 10pt \"Segoe UI\";\n"
-"color: #D4D4D4;")
+        self.btn_guest.setStyleSheet(u"QPushButton {\n"
+"    font: 700 10pt \"Segoe UI\";\n"
+"    color: #D4D4D4;\n"
+"    background-color: #222222;\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    color: #FFFFFF;\n"
+"    text-decoration: underline;\n"
+"}")
         self.btn_createAccount = QPushButton(self.frame_login)
         self.btn_createAccount.setObjectName(u"btn_createAccount")
         self.btn_createAccount.setGeometry(QRect(32, 370, 332, 44))
-        self.btn_createAccount.setStyleSheet(u"font: 700 13pt \"Segoe UI\";\n"
-"color: rgb(228, 228, 228);\n"
-"border: 1px solid #E4E4E4;\n"
-"border-radius: 8px;\n"
-"background-color: rgb(34,34,34);")
+        self.btn_createAccount.setStyleSheet(u"QPushButton {\n"
+"    font: 700 13pt \"Segoe UI\";\n"
+"    color: #E4E4E4;\n"
+"    background-color: #222222;\n"
+"    border: 1px solid #E4E4E4;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
         self.stacked_main.addWidget(self.page_login)
+        self.page_createAccount = QWidget()
+        self.page_createAccount.setObjectName(u"page_createAccount")
+        self.frame_createAccount = QFrame(self.page_createAccount)
+        self.frame_createAccount.setObjectName(u"frame_createAccount")
+        self.frame_createAccount.setGeometry(QRect(306, 60, 396, 500))
+        sizePolicy2.setHeightForWidth(self.frame_createAccount.sizePolicy().hasHeightForWidth())
+        self.frame_createAccount.setSizePolicy(sizePolicy2)
+        self.frame_createAccount.setStyleSheet(u"QFrame#frame_createAccount {\n"
+"background-color: rgb(34,34,34);\n"
+"border: 1px solid rgb(58,58,58);\n"
+"border-radius: 14px;\n"
+"}")
+        self.frame_createAccount.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_createAccount.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_transcription_2 = QLabel(self.frame_createAccount)
+        self.label_transcription_2.setObjectName(u"label_transcription_2")
+        self.label_transcription_2.setGeometry(QRect(141, 31, 131, 24))
+        self.label_transcription_2.setMinimumSize(QSize(131, 24))
+        self.label_transcription_2.setMaximumSize(QSize(131, 24))
+        self.label_transcription_2.setStyleSheet(u"font: 700 16pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.label_transcription_2.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.label_transcriptionIcon_2 = QLabel(self.frame_createAccount)
+        self.label_transcriptionIcon_2.setObjectName(u"label_transcriptionIcon_2")
+        self.label_transcriptionIcon_2.setGeometry(QRect(111, 31, 24, 24))
+        self.label_transcriptionIcon_2.setMinimumSize(QSize(24, 24))
+        self.label_transcriptionIcon_2.setMaximumSize(QSize(24, 24))
+        self.label_transcriptionIcon_2.setStyleSheet(u"background-color: rgb(34,34,34);")
+        self.label_transcriptionIcon_2.setPixmap(QPixmap(u":/images/app_Icon.png"))
+        self.label_transcriptionIcon_2.setScaledContents(True)
+        self.label_newUsername = QLabel(self.frame_createAccount)
+        self.label_newUsername.setObjectName(u"label_newUsername")
+        self.label_newUsername.setGeometry(QRect(32, 120, 332, 20))
+        self.label_newUsername.setStyleSheet(u"font: 700 12pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.line_newUsername = QLineEdit(self.frame_createAccount)
+        self.line_newUsername.setObjectName(u"line_newUsername")
+        self.line_newUsername.setGeometry(QRect(30, 145, 332, 44))
+        self.line_newUsername.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QLineEdit:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+        self.label_createAccount = QLabel(self.frame_createAccount)
+        self.label_createAccount.setObjectName(u"label_createAccount")
+        self.label_createAccount.setGeometry(QRect(102, 80, 191, 24))
+        self.label_createAccount.setStyleSheet(u"font: 700 20pt \"Segoe UI\";\n"
+"color: #F5F5F5;\n"
+"background-color: rgb(34,34,34);")
+        self.label_newPassword = QLabel(self.frame_createAccount)
+        self.label_newPassword.setObjectName(u"label_newPassword")
+        self.label_newPassword.setGeometry(QRect(32, 200, 332, 20))
+        self.label_newPassword.setStyleSheet(u"font: 700 12pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.line_newPassword = QLineEdit(self.frame_createAccount)
+        self.line_newPassword.setObjectName(u"line_newPassword")
+        self.line_newPassword.setGeometry(QRect(32, 230, 332, 44))
+        self.line_newPassword.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QLineEdit:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+        self.line_newPassword.setEchoMode(QLineEdit.EchoMode.Password)
+        self.btn_createNewAccount = QPushButton(self.frame_createAccount)
+        self.btn_createNewAccount.setObjectName(u"btn_createNewAccount")
+        self.btn_createNewAccount.setGeometry(QRect(32, 410, 332, 44))
+        self.btn_createNewAccount.setStyleSheet(u"QPushButton {\n"
+"    font: 700 15pt \"Segoe UI\";\n"
+"    color: #202020;\n"
+"    background-color: #E4E4E4;\n"
+"    border: 1px solid #525252;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #F5F5F5;\n"
+"    border-color: #686868;\n"
+"}")
+        self.btn_backLogin = QPushButton(self.frame_createAccount)
+        self.btn_backLogin.setObjectName(u"btn_backLogin")
+        self.btn_backLogin.setGeometry(QRect(235, 460, 61, 20))
+        self.btn_backLogin.setStyleSheet(u"QPushButton {\n"
+"    font: 700 10pt \"Segoe UI\";\n"
+"    color: #D4D4D4;\n"
+"    background-color: #222222;\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    color: #FFFFFF;\n"
+"    text-decoration: underline;\n"
+"}")
+        self.label_confirmPassword = QLabel(self.frame_createAccount)
+        self.label_confirmPassword.setObjectName(u"label_confirmPassword")
+        self.label_confirmPassword.setGeometry(QRect(32, 290, 332, 20))
+        self.label_confirmPassword.setStyleSheet(u"font: 700 12pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.line_confirmPassword = QLineEdit(self.frame_createAccount)
+        self.line_confirmPassword.setObjectName(u"line_confirmPassword")
+        self.line_confirmPassword.setGeometry(QRect(30, 320, 332, 44))
+        self.line_confirmPassword.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QLineEdit:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+        self.line_confirmPassword.setEchoMode(QLineEdit.EchoMode.Password)
+        self.label_accExistText = QLabel(self.frame_createAccount)
+        self.label_accExistText.setObjectName(u"label_accExistText")
+        self.label_accExistText.setGeometry(QRect(85, 460, 151, 20))
+        self.label_accExistText.setStyleSheet(u"font: 10pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.stacked_main.addWidget(self.page_createAccount)
 
         self.horizontalLayout.addWidget(self.stacked_main)
 
@@ -471,7 +671,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(2)
+        self.stacked_main.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -506,6 +706,7 @@ class Ui_MainWindow(object):
         self.label_account.setText(QCoreApplication.translate("MainWindow", u"Account", None))
         self.label_signedInAs.setText(QCoreApplication.translate("MainWindow", u"Signed in as", None))
         self.label.setText(QCoreApplication.translate("MainWindow", u"Sadi", None))
+        self.btn_logout.setText(QCoreApplication.translate("MainWindow", u"Log out", None))
         self.label_transcription.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
         self.label_transcriptionIcon.setText("")
         self.label_username.setText(QCoreApplication.translate("MainWindow", u"Username", None))
@@ -514,5 +715,14 @@ class Ui_MainWindow(object):
         self.btn_signIn.setText(QCoreApplication.translate("MainWindow", u"Sign In", None))
         self.btn_guest.setText(QCoreApplication.translate("MainWindow", u"Continue as guest", None))
         self.btn_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create an account", None))
+        self.label_transcription_2.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
+        self.label_transcriptionIcon_2.setText("")
+        self.label_newUsername.setText(QCoreApplication.translate("MainWindow", u"Username", None))
+        self.label_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create Account", None))
+        self.label_newPassword.setText(QCoreApplication.translate("MainWindow", u"Password", None))
+        self.btn_createNewAccount.setText(QCoreApplication.translate("MainWindow", u"Create Account", None))
+        self.btn_backLogin.setText(QCoreApplication.translate("MainWindow", u"Sign in", None))
+        self.label_confirmPassword.setText(QCoreApplication.translate("MainWindow", u"Confrim Password", None))
+        self.label_accExistText.setText(QCoreApplication.translate("MainWindow", u"Already have an account? ", None))
     # retranslateUi
 
