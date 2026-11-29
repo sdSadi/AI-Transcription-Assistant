@@ -16,9 +16,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QHeaderView,
-    QLabel, QMainWindow, QPushButton, QSizePolicy,
-    QSpacerItem, QStackedWidget, QTableWidget, QTableWidgetItem,
-    QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
+    QLabel, QLineEdit, QMainWindow, QPushButton,
+    QSizePolicy, QSpacerItem, QStackedWidget, QTableWidget,
+    QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
+    QWidget)
 import resource_rc
 
 class Ui_MainWindow(object):
@@ -29,7 +30,7 @@ class Ui_MainWindow(object):
         MainWindow.setMinimumSize(QSize(1008, 650))
         MainWindow.setMaximumSize(QSize(1008, 750))
         icon = QIcon()
-        icon.addFile(u":/images/icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        icon.addFile(u":/images/app_Icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         MainWindow.setWindowIcon(icon)
         MainWindow.setStyleSheet(u"")
         self.centralwidget = QWidget(MainWindow)
@@ -39,8 +40,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout.setContentsMargins(0, 0, 0, 0)
         self.stacked_main = QStackedWidget(self.centralwidget)
         self.stacked_main.setObjectName(u"stacked_main")
+        self.stacked_main.setStyleSheet(u"background-color: rgb(28, 28, 28);")
         self.page_main = QWidget()
         self.page_main.setObjectName(u"page_main")
+        self.page_main.setStyleSheet(u"background-color: rgb(28, 28, 28);")
         self.horizontalLayout_6 = QHBoxLayout(self.page_main)
         self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
         self.horizontalLayout_6.setContentsMargins(1, 1, 1, 1)
@@ -335,13 +338,13 @@ class Ui_MainWindow(object):
         self.page_settings.setStyleSheet(u"background-color: rgb(28, 28, 28);")
         self.label_settings = QLabel(self.page_settings)
         self.label_settings.setObjectName(u"label_settings")
-        self.label_settings.setGeometry(QRect(10, 40, 540, 48))
+        self.label_settings.setGeometry(QRect(20, 50, 540, 48))
         self.label_settings.setStyleSheet(u"font: 700 26pt \"Segoe UI\";\n"
 "color: #F5F5F5;\n"
 "background-color: rgb(28, 28, 28);")
         self.btn_backSettings = QPushButton(self.page_settings)
         self.btn_backSettings.setObjectName(u"btn_backSettings")
-        self.btn_backSettings.setGeometry(QRect(10, 10, 75, 30))
+        self.btn_backSettings.setGeometry(QRect(20, 10, 75, 30))
         self.btn_backSettings.setStyleSheet(u"font: 600 13pt \"Segoe UI\";\n"
 "color: #F5F5F5;\n"
 "background-color: rgb(37, 37, 37);\n"
@@ -349,7 +352,7 @@ class Ui_MainWindow(object):
 "border: 1px solid #505050;")
         self.frame_account = QFrame(self.page_settings)
         self.frame_account.setObjectName(u"frame_account")
-        self.frame_account.setGeometry(QRect(10, 90, 540, 82))
+        self.frame_account.setGeometry(QRect(10, 120, 540, 82))
         self.frame_account.setStyleSheet(u"QFrame {\n"
 "background-color: rgb(37, 37, 37);\n"
 "border-radius: 9px;\n"
@@ -373,6 +376,94 @@ class Ui_MainWindow(object):
         self.label.setStyleSheet(u"font: 12pt \"Segoe UI\";")
         self.label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
         self.stacked_main.addWidget(self.page_settings)
+        self.page_login = QWidget()
+        self.page_login.setObjectName(u"page_login")
+        self.frame_login = QFrame(self.page_login)
+        self.frame_login.setObjectName(u"frame_login")
+        self.frame_login.setGeometry(QRect(306, 90, 396, 470))
+        sizePolicy2.setHeightForWidth(self.frame_login.sizePolicy().hasHeightForWidth())
+        self.frame_login.setSizePolicy(sizePolicy2)
+        self.frame_login.setStyleSheet(u"\n"
+"\n"
+"QFrame#frame_login {\n"
+"background-color: rgb(34,34,34);\n"
+"border: 1px solid rgb(58,58,58);\n"
+"border-radius: 14px;\n"
+"}")
+        self.frame_login.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_login.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_transcription = QLabel(self.frame_login)
+        self.label_transcription.setObjectName(u"label_transcription")
+        self.label_transcription.setGeometry(QRect(141, 31, 131, 24))
+        self.label_transcription.setMinimumSize(QSize(131, 24))
+        self.label_transcription.setMaximumSize(QSize(131, 24))
+        self.label_transcription.setStyleSheet(u"font: 700 16pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.label_transcription.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.label_transcriptionIcon = QLabel(self.frame_login)
+        self.label_transcriptionIcon.setObjectName(u"label_transcriptionIcon")
+        self.label_transcriptionIcon.setGeometry(QRect(111, 31, 24, 24))
+        self.label_transcriptionIcon.setMinimumSize(QSize(24, 24))
+        self.label_transcriptionIcon.setMaximumSize(QSize(24, 24))
+        self.label_transcriptionIcon.setStyleSheet(u"background-color: rgb(34,34,34);")
+        self.label_transcriptionIcon.setPixmap(QPixmap(u":/images/app_Icon.png"))
+        self.label_transcriptionIcon.setScaledContents(True)
+        self.label_username = QLabel(self.frame_login)
+        self.label_username.setObjectName(u"label_username")
+        self.label_username.setGeometry(QRect(32, 120, 332, 20))
+        self.label_username.setStyleSheet(u"font: 700 12pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.line_username = QLineEdit(self.frame_login)
+        self.line_username.setObjectName(u"line_username")
+        self.line_username.setGeometry(QRect(30, 145, 332, 44))
+        self.line_username.setStyleSheet(u"border: 1px solid #505050;\n"
+"border-radius: 8px;\n"
+"background-color: rgb(28, 28, 28);")
+        self.label_welcomeBack = QLabel(self.frame_login)
+        self.label_welcomeBack.setObjectName(u"label_welcomeBack")
+        self.label_welcomeBack.setGeometry(QRect(102, 80, 191, 24))
+        self.label_welcomeBack.setStyleSheet(u"font: 700 20pt \"Segoe UI\";\n"
+"color: #F5F5F5;\n"
+"background-color: rgb(34,34,34);")
+        self.label_password = QLabel(self.frame_login)
+        self.label_password.setObjectName(u"label_password")
+        self.label_password.setGeometry(QRect(32, 210, 332, 20))
+        self.label_password.setStyleSheet(u"font: 700 12pt \"Segoe UI\";\n"
+"color: #D4D4D4;\n"
+"background-color: rgb(34,34,34);")
+        self.line_password = QLineEdit(self.frame_login)
+        self.line_password.setObjectName(u"line_password")
+        self.line_password.setGeometry(QRect(32, 240, 332, 44))
+        self.line_password.setStyleSheet(u"border: 1px solid #505050;\n"
+"border-radius: 8px;\n"
+"background-color: rgb(28, 28, 28);")
+        self.line_password.setEchoMode(QLineEdit.EchoMode.Password)
+        self.btn_signIn = QPushButton(self.frame_login)
+        self.btn_signIn.setObjectName(u"btn_signIn")
+        self.btn_signIn.setGeometry(QRect(32, 320, 332, 44))
+        self.btn_signIn.setStyleSheet(u"font: 700 15pt \"Segoe UI\";\n"
+"color: rgb(32, 32, 32);\n"
+"background-color: rgb(228, 228, 228);\n"
+"border: 1px solid #525252;\n"
+"border-radius: 8px")
+        self.btn_guest = QPushButton(self.frame_login)
+        self.btn_guest.setObjectName(u"btn_guest")
+        self.btn_guest.setGeometry(QRect(32, 420, 332, 26))
+        self.btn_guest.setStyleSheet(u"background-color: rgb(34,34,34);\n"
+"border: none;\n"
+"font: 700 10pt \"Segoe UI\";\n"
+"color: #D4D4D4;")
+        self.btn_createAccount = QPushButton(self.frame_login)
+        self.btn_createAccount.setObjectName(u"btn_createAccount")
+        self.btn_createAccount.setGeometry(QRect(32, 370, 332, 44))
+        self.btn_createAccount.setStyleSheet(u"font: 700 13pt \"Segoe UI\";\n"
+"color: rgb(228, 228, 228);\n"
+"border: 1px solid #E4E4E4;\n"
+"border-radius: 8px;\n"
+"background-color: rgb(34,34,34);")
+        self.stacked_main.addWidget(self.page_login)
 
         self.horizontalLayout.addWidget(self.stacked_main)
 
@@ -380,7 +471,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(1)
+        self.stacked_main.setCurrentIndex(2)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -409,8 +500,19 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"Date", None))
         self.label_settings.setText(QCoreApplication.translate("MainWindow", u"Settings", None))
         self.btn_backSettings.setText(QCoreApplication.translate("MainWindow", u"\u2190 Back", None))
+#if QT_CONFIG(shortcut)
+        self.btn_backSettings.setShortcut(QCoreApplication.translate("MainWindow", u"Esc", None))
+#endif // QT_CONFIG(shortcut)
         self.label_account.setText(QCoreApplication.translate("MainWindow", u"Account", None))
         self.label_signedInAs.setText(QCoreApplication.translate("MainWindow", u"Signed in as", None))
         self.label.setText(QCoreApplication.translate("MainWindow", u"Sadi", None))
+        self.label_transcription.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
+        self.label_transcriptionIcon.setText("")
+        self.label_username.setText(QCoreApplication.translate("MainWindow", u"Username", None))
+        self.label_welcomeBack.setText(QCoreApplication.translate("MainWindow", u"Welcome Back", None))
+        self.label_password.setText(QCoreApplication.translate("MainWindow", u"Password", None))
+        self.btn_signIn.setText(QCoreApplication.translate("MainWindow", u"Sign In", None))
+        self.btn_guest.setText(QCoreApplication.translate("MainWindow", u"Continue as guest", None))
+        self.btn_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create an account", None))
     # retranslateUi
 

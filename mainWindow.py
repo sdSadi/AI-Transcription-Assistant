@@ -22,7 +22,7 @@ class MainWindow(QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
-        self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
 
         # List of buttons which will have hover animation
         self.animated_buttons = [
@@ -54,6 +54,10 @@ class MainWindow(QMainWindow):
         self.ui.btn_settings.clicked.connect(self.open_settings)
         self.ui.btn_settings_icon.clicked.connect(self.open_settings)
         self.ui.btn_backSettings.clicked.connect(self.close_settings)
+        self.ui.btn_guest.clicked.connect(self.open_mainWindow)
+
+    def open_mainWindow(self):
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
     def close_settings(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
