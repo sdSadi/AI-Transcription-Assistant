@@ -22,6 +22,8 @@ class MainWindow(QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
+
         # List of buttons which will have hover animation
         self.animated_buttons = [
             self.ui.btn_audioUpload,
@@ -48,6 +50,16 @@ class MainWindow(QMainWindow):
             self.ui.label_files,
             self.ui.tree_fileManager,
         ]
+
+        self.ui.btn_settings.clicked.connect(self.open_settings)
+        self.ui.btn_settings_icon.clicked.connect(self.open_settings)
+        self.ui.btn_backSettings.clicked.connect(self.close_settings)
+
+    def close_settings(self):
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
+
+    def open_settings(self):
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_settings)
 
     def toggle_state(self):
 
@@ -91,7 +103,8 @@ class MainWindow(QMainWindow):
 
             # Mouse leaves the button
             elif event.type() == QEvent.Type.Leave:
-                self.shrink_button(watched)
+                if watched in self.original_geometry:
+                    self.shrink_button(watched)
 
         # Allow Qt to continue processing the event normally
         return super().eventFilter(watched, event)

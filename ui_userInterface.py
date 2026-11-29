@@ -332,6 +332,46 @@ class Ui_MainWindow(object):
         self.stacked_main.addWidget(self.page_main)
         self.page_settings = QWidget()
         self.page_settings.setObjectName(u"page_settings")
+        self.page_settings.setStyleSheet(u"background-color: rgb(28, 28, 28);")
+        self.label_settings = QLabel(self.page_settings)
+        self.label_settings.setObjectName(u"label_settings")
+        self.label_settings.setGeometry(QRect(10, 40, 540, 48))
+        self.label_settings.setStyleSheet(u"font: 700 26pt \"Segoe UI\";\n"
+"color: #F5F5F5;\n"
+"background-color: rgb(28, 28, 28);")
+        self.btn_backSettings = QPushButton(self.page_settings)
+        self.btn_backSettings.setObjectName(u"btn_backSettings")
+        self.btn_backSettings.setGeometry(QRect(10, 10, 75, 30))
+        self.btn_backSettings.setStyleSheet(u"font: 600 13pt \"Segoe UI\";\n"
+"color: #F5F5F5;\n"
+"background-color: rgb(37, 37, 37);\n"
+"border-radius: 8px;\n"
+"border: 1px solid #505050;")
+        self.frame_account = QFrame(self.page_settings)
+        self.frame_account.setObjectName(u"frame_account")
+        self.frame_account.setGeometry(QRect(10, 90, 540, 82))
+        self.frame_account.setStyleSheet(u"QFrame {\n"
+"background-color: rgb(37, 37, 37);\n"
+"border-radius: 9px;\n"
+"}")
+        self.frame_account.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_account.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_account = QLabel(self.frame_account)
+        self.label_account.setObjectName(u"label_account")
+        self.label_account.setGeometry(QRect(19, 16, 502, 18))
+        self.label_account.setStyleSheet(u"font: 700 16pt \"Segoe UI\";\n"
+"color: #F5F5F5;")
+        self.label_signedInAs = QLabel(self.frame_account)
+        self.label_signedInAs.setObjectName(u"label_signedInAs")
+        self.label_signedInAs.setGeometry(QRect(19, 45, 240, 21))
+        self.label_signedInAs.setStyleSheet(u"font: 12pt \"Segoe UI\";\n"
+"color: #BDBDBD")
+        self.label = QLabel(self.frame_account)
+        self.label.setObjectName(u"label")
+        self.label.setGeometry(QRect(401, 45, 120, 20))
+        self.label.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        self.label.setStyleSheet(u"font: 12pt \"Segoe UI\";")
+        self.label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
         self.stacked_main.addWidget(self.page_settings)
 
         self.horizontalLayout.addWidget(self.stacked_main)
@@ -340,14 +380,14 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(0)
+        self.stacked_main.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
     # setupUi
 
     def retranslateUi(self, MainWindow):
-        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Transcription", None))
         self.label_files.setText(QCoreApplication.translate("MainWindow", u"Files", None))
         self.btn_collapse.setText(QCoreApplication.translate("MainWindow", u"\u2261", None))
         ___qtreewidgetitem = self.tree_fileManager.headerItem()
@@ -367,5 +407,10 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem2.setText(QCoreApplication.translate("MainWindow", u"Recordings", None))
         ___qtablewidgetitem3 = self.table_recentRecordings.horizontalHeaderItem(3)
         ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"Date", None))
+        self.label_settings.setText(QCoreApplication.translate("MainWindow", u"Settings", None))
+        self.btn_backSettings.setText(QCoreApplication.translate("MainWindow", u"\u2190 Back", None))
+        self.label_account.setText(QCoreApplication.translate("MainWindow", u"Account", None))
+        self.label_signedInAs.setText(QCoreApplication.translate("MainWindow", u"Signed in as", None))
+        self.label.setText(QCoreApplication.translate("MainWindow", u"Sadi", None))
     # retranslateUi
 
