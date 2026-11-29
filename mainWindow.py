@@ -96,15 +96,18 @@ class MainWindow(QMainWindow):
         # Allow Qt to continue processing the event normally
         return super().eventFilter(watched, event)
 
-    def expand_button(self, button):
+    def expand_button(self, button, growth_factor=0.05):
 
         rect = button.geometry()
         original = self.original_geometry[button]
+        width_growth = round(original.width() * growth_factor)
+        height_growth = round(original.height() * growth_factor)
+
         expand_rect = QRect(
-            original.x() - 5,
-            original.y() - 5,
-            original.width() + 10,
-            original.height() + 10,
+            original.x() - width_growth // 2,
+            original.y() - height_growth // 2,
+            original.width() + width_growth,
+            original.height() + height_growth,
         )
 
         # Create an animation for the button's size property

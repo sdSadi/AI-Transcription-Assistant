@@ -17,8 +17,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QHeaderView,
     QLabel, QMainWindow, QPushButton, QSizePolicy,
-    QSpacerItem, QTableWidget, QTableWidgetItem, QTreeWidget,
-    QTreeWidgetItem, QVBoxLayout, QWidget)
+    QSpacerItem, QStackedWidget, QTableWidget, QTableWidgetItem,
+    QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 import resource_rc
 
 class Ui_MainWindow(object):
@@ -36,7 +36,15 @@ class Ui_MainWindow(object):
         self.centralwidget.setObjectName(u"centralwidget")
         self.horizontalLayout = QHBoxLayout(self.centralwidget)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
-        self.frame_sidebar = QFrame(self.centralwidget)
+        self.horizontalLayout.setContentsMargins(0, 0, 0, 0)
+        self.stacked_main = QStackedWidget(self.centralwidget)
+        self.stacked_main.setObjectName(u"stacked_main")
+        self.page_main = QWidget()
+        self.page_main.setObjectName(u"page_main")
+        self.horizontalLayout_6 = QHBoxLayout(self.page_main)
+        self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
+        self.horizontalLayout_6.setContentsMargins(1, 1, 1, 1)
+        self.frame_sidebar = QFrame(self.page_main)
         self.frame_sidebar.setObjectName(u"frame_sidebar")
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         sizePolicy.setHorizontalStretch(0)
@@ -219,9 +227,9 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.setStretch(2, 1)
 
-        self.horizontalLayout.addWidget(self.frame_sidebar)
+        self.horizontalLayout_6.addWidget(self.frame_sidebar)
 
-        self.frame_central = QFrame(self.centralwidget)
+        self.frame_central = QFrame(self.page_main)
         self.frame_central.setObjectName(u"frame_central")
         self.frame_central.setFrameShape(QFrame.Shape.StyledPanel)
         self.frame_central.setFrameShadow(QFrame.Shadow.Raised)
@@ -319,11 +327,21 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.addWidget(self.table_recentRecordings)
 
 
-        self.horizontalLayout.addWidget(self.frame_central)
+        self.horizontalLayout_6.addWidget(self.frame_central)
+
+        self.stacked_main.addWidget(self.page_main)
+        self.page_settings = QWidget()
+        self.page_settings.setObjectName(u"page_settings")
+        self.stacked_main.addWidget(self.page_settings)
+
+        self.horizontalLayout.addWidget(self.stacked_main)
 
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
+
+        self.stacked_main.setCurrentIndex(0)
+
 
         QMetaObject.connectSlotsByName(MainWindow)
     # setupUi
