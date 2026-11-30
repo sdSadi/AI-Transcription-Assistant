@@ -99,6 +99,11 @@ class Ui_MainWindow(object):
         font1.setPointSize(16)
         font1.setBold(True)
         self.btn_collapse.setFont(font1)
+        self.btn_collapse.setStyleSheet(u"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
 
         self.horizontalLayout_3.addWidget(self.btn_collapse)
 
@@ -122,11 +127,76 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.addWidget(self.tree_fileManager)
 
-        self.frame_userManual = QFrame(self.frame_sidebar)
-        self.frame_userManual.setObjectName(u"frame_userManual")
+        self.frame_settings = QFrame(self.frame_sidebar)
+        self.frame_settings.setObjectName(u"frame_settings")
+        self.frame_settings.setMinimumSize(QSize(0, 36))
+        self.frame_settings.setStyleSheet(u"QFrame {\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"}")
+        self.frame_settings.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_settings.setFrameShadow(QFrame.Shadow.Raised)
+        self.horizontalLayout_5 = QHBoxLayout(self.frame_settings)
+        self.horizontalLayout_5.setSpacing(2)
+        self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
+        self.horizontalLayout_5.setContentsMargins(4, 2, 4, 2)
+        self.btn_settings = QPushButton(self.frame_settings)
+        self.btn_settings.setObjectName(u"btn_settings")
         sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         sizePolicy1.setHorizontalStretch(0)
         sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.btn_settings.sizePolicy().hasHeightForWidth())
+        self.btn_settings.setSizePolicy(sizePolicy1)
+        self.btn_settings.setMinimumSize(QSize(0, 32))
+        self.btn_settings.setStyleSheet(u"QPushButton {\n"
+"	text-align: left;\n"
+"	padding-left: 8px;\n"
+"	font: 700 9pt \"Arial Rounded MT Bold\";\n"
+"}\n"
+"QPushButton {\n"
+"    font: 600 13pt \"Segoe UI\";\n"
+"    color: #F5F5F5;\n"
+"    background-color: #252525;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+
+        self.horizontalLayout_5.addWidget(self.btn_settings)
+
+        self.btn_settings_icon = QPushButton(self.frame_settings)
+        self.btn_settings_icon.setObjectName(u"btn_settings_icon")
+        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        sizePolicy2.setHorizontalStretch(0)
+        sizePolicy2.setVerticalStretch(0)
+        sizePolicy2.setHeightForWidth(self.btn_settings_icon.sizePolicy().hasHeightForWidth())
+        self.btn_settings_icon.setSizePolicy(sizePolicy2)
+        self.btn_settings_icon.setMinimumSize(QSize(32, 32))
+        self.btn_settings_icon.setMaximumSize(QSize(32, 32))
+        self.btn_settings_icon.setStyleSheet(u"border-image: url(:/images/settings.png);\n"
+"QPushButton {\n"
+"    border: none;\n"
+"    background-color: transparent;\n"
+"    padding: 0px;\n"
+"}")
+        icon1 = QIcon()
+        icon1.addFile(u":/images/settings_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.btn_settings_icon.setIcon(icon1)
+        self.btn_settings_icon.setIconSize(QSize(34, 34))
+
+        self.horizontalLayout_5.addWidget(self.btn_settings_icon)
+
+        self.horizontalLayout_5.setStretch(0, 2)
+        self.horizontalLayout_5.setStretch(1, 1)
+
+        self.verticalLayout.addWidget(self.frame_settings)
+
+        self.frame_userManual = QFrame(self.frame_sidebar)
+        self.frame_userManual.setObjectName(u"frame_userManual")
         sizePolicy1.setHeightForWidth(self.frame_userManual.sizePolicy().hasHeightForWidth())
         self.frame_userManual.setSizePolicy(sizePolicy1)
         self.frame_userManual.setMinimumSize(QSize(28, 36))
@@ -149,27 +219,37 @@ class Ui_MainWindow(object):
 "	text-align: left;\n"
 "	padding-left: 8px;\n"
 "	font: 700 9pt \"Arial Rounded MT Bold\";\n"
+"}\n"
+"QPushButton {\n"
+"    font: 600 13pt \"Segoe UI\";\n"
+"    color: #F5F5F5;\n"
+"    background-color: #252525;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
 "}")
 
         self.horizontalLayout_4.addWidget(self.btn_userManual)
 
         self.btn_userManual_icon = QPushButton(self.frame_userManual)
         self.btn_userManual_icon.setObjectName(u"btn_userManual_icon")
-        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
-        sizePolicy2.setHorizontalStretch(0)
-        sizePolicy2.setVerticalStretch(0)
         sizePolicy2.setHeightForWidth(self.btn_userManual_icon.sizePolicy().hasHeightForWidth())
         self.btn_userManual_icon.setSizePolicy(sizePolicy2)
         self.btn_userManual_icon.setMinimumSize(QSize(32, 32))
         self.btn_userManual_icon.setMaximumSize(QSize(32, 32))
-        self.btn_userManual_icon.setStyleSheet(u"QPushButton {\n"
+        self.btn_userManual_icon.setStyleSheet(u"border-image: url(:/images/help.png);\n"
+"QPushButton {\n"
 "    border: none;\n"
 "    background-color: transparent;\n"
 "    padding: 0px;\n"
 "}")
-        icon1 = QIcon()
-        icon1.addFile(u":/images/userManual.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.btn_userManual_icon.setIcon(icon1)
+        icon2 = QIcon()
+        icon2.addFile(u":/images/userManual.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.btn_userManual_icon.setIcon(icon2)
         self.btn_userManual_icon.setIconSize(QSize(34, 34))
 
         self.horizontalLayout_4.addWidget(self.btn_userManual_icon)
@@ -178,55 +258,6 @@ class Ui_MainWindow(object):
         self.horizontalLayout_4.setStretch(1, 1)
 
         self.verticalLayout.addWidget(self.frame_userManual)
-
-        self.frame = QFrame(self.frame_sidebar)
-        self.frame.setObjectName(u"frame")
-        self.frame.setMinimumSize(QSize(0, 36))
-        self.frame.setStyleSheet(u"QFrame {\n"
-"    background-color: transparent;\n"
-"    border: none;\n"
-"}")
-        self.frame.setFrameShape(QFrame.Shape.StyledPanel)
-        self.frame.setFrameShadow(QFrame.Shadow.Raised)
-        self.horizontalLayout_5 = QHBoxLayout(self.frame)
-        self.horizontalLayout_5.setSpacing(2)
-        self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
-        self.horizontalLayout_5.setContentsMargins(4, 2, 4, 2)
-        self.btn_settings = QPushButton(self.frame)
-        self.btn_settings.setObjectName(u"btn_settings")
-        sizePolicy1.setHeightForWidth(self.btn_settings.sizePolicy().hasHeightForWidth())
-        self.btn_settings.setSizePolicy(sizePolicy1)
-        self.btn_settings.setMinimumSize(QSize(0, 32))
-        self.btn_settings.setStyleSheet(u"QPushButton {\n"
-"	text-align: left;\n"
-"	padding-left: 8px;\n"
-"	font: 700 9pt \"Arial Rounded MT Bold\";\n"
-"}")
-
-        self.horizontalLayout_5.addWidget(self.btn_settings)
-
-        self.btn_settings_icon = QPushButton(self.frame)
-        self.btn_settings_icon.setObjectName(u"btn_settings_icon")
-        sizePolicy2.setHeightForWidth(self.btn_settings_icon.sizePolicy().hasHeightForWidth())
-        self.btn_settings_icon.setSizePolicy(sizePolicy2)
-        self.btn_settings_icon.setMinimumSize(QSize(32, 32))
-        self.btn_settings_icon.setMaximumSize(QSize(32, 32))
-        self.btn_settings_icon.setStyleSheet(u"QPushButton {\n"
-"    border: none;\n"
-"    background-color: transparent;\n"
-"    padding: 0px;\n"
-"}")
-        icon2 = QIcon()
-        icon2.addFile(u":/images/settings_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.btn_settings_icon.setIcon(icon2)
-        self.btn_settings_icon.setIconSize(QSize(34, 34))
-
-        self.horizontalLayout_5.addWidget(self.btn_settings_icon)
-
-        self.horizontalLayout_5.setStretch(0, 2)
-        self.horizontalLayout_5.setStretch(1, 1)
-
-        self.verticalLayout.addWidget(self.frame)
 
         self.verticalLayout.setStretch(2, 1)
 
@@ -252,19 +283,16 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_2.addItem(self.horizontalSpacer1)
 
-        self.btn_voiceRecord = QPushButton(self.frame_topButtons)
-        self.btn_voiceRecord.setObjectName(u"btn_voiceRecord")
-        sizePolicy2.setHeightForWidth(self.btn_voiceRecord.sizePolicy().hasHeightForWidth())
-        self.btn_voiceRecord.setSizePolicy(sizePolicy2)
-        self.btn_voiceRecord.setMinimumSize(QSize(200, 200))
-        self.btn_voiceRecord.setMaximumSize(QSize(240, 240))
-        self.btn_voiceRecord.setStyleSheet(u"border-image: url(:/images/voice_recording.png);\n"
-"border-radius: 12px;\n"
-"padding-top: 140px;\n"
-"font: 700 9pt \"Arial Rounded MT Bold\";\n"
-"background-color: transparent;")
+        self.btn_recordVoice = QPushButton(self.frame_topButtons)
+        self.btn_recordVoice.setObjectName(u"btn_recordVoice")
+        sizePolicy2.setHeightForWidth(self.btn_recordVoice.sizePolicy().hasHeightForWidth())
+        self.btn_recordVoice.setSizePolicy(sizePolicy2)
+        self.btn_recordVoice.setMinimumSize(QSize(200, 200))
+        self.btn_recordVoice.setMaximumSize(QSize(240, 240))
+        self.btn_recordVoice.setStyleSheet(u"border-image: url(:/images/Record_Audio.png);\n"
+"")
 
-        self.horizontalLayout_2.addWidget(self.btn_voiceRecord)
+        self.horizontalLayout_2.addWidget(self.btn_recordVoice)
 
         self.horizontalSpacer2 = QSpacerItem(25, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -276,11 +304,9 @@ class Ui_MainWindow(object):
         self.btn_realTime.setSizePolicy(sizePolicy2)
         self.btn_realTime.setMinimumSize(QSize(200, 200))
         self.btn_realTime.setMaximumSize(QSize(240, 240))
-        self.btn_realTime.setStyleSheet(u"border-image: url(:/images/real_time_speech.png);\n"
+        self.btn_realTime.setStyleSheet(u"border-image: url(:/images/Transcribe_Live.png);\n"
 "border-radius: 12px;\n"
-"padding-top: 140px;\n"
-"font: 700 9pt \"Arial Rounded MT Bold\";\n"
-"background-color: transparent;")
+"")
 
         self.horizontalLayout_2.addWidget(self.btn_realTime)
 
@@ -294,13 +320,7 @@ class Ui_MainWindow(object):
         self.btn_audioUpload.setSizePolicy(sizePolicy2)
         self.btn_audioUpload.setMinimumSize(QSize(200, 200))
         self.btn_audioUpload.setMaximumSize(QSize(240, 240))
-        self.btn_audioUpload.setStyleSheet(u"QPushButton {\n"
-"	border-image: url(:/images/audio_upload.png);\n"
-"	border-radius: 12px;\n"
-"	padding-top: 140px;\n"
-"	font: 700 9pt \"Arial Rounded MT Bold\";\n"
-"	background-color: transparent;\n"
-"}")
+        self.btn_audioUpload.setStyleSheet(u"border-image: url(:/images/Upload_Audio.png);")
 
         self.horizontalLayout_2.addWidget(self.btn_audioUpload)
 
@@ -671,7 +691,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(1)
+        self.stacked_main.setCurrentIndex(0)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -683,13 +703,13 @@ class Ui_MainWindow(object):
         self.btn_collapse.setText(QCoreApplication.translate("MainWindow", u"\u2261", None))
         ___qtreewidgetitem = self.tree_fileManager.headerItem()
         ___qtreewidgetitem.setText(0, QCoreApplication.translate("MainWindow", u"Files", None))
-        self.btn_userManual.setText(QCoreApplication.translate("MainWindow", u"Help", None))
-        self.btn_userManual_icon.setText("")
         self.btn_settings.setText(QCoreApplication.translate("MainWindow", u"Settings", None))
         self.btn_settings_icon.setText("")
-        self.btn_voiceRecord.setText(QCoreApplication.translate("MainWindow", u"Voice Record", None))
-        self.btn_realTime.setText(QCoreApplication.translate("MainWindow", u"Real Time", None))
-        self.btn_audioUpload.setText(QCoreApplication.translate("MainWindow", u"Audio Upload", None))
+        self.btn_userManual.setText(QCoreApplication.translate("MainWindow", u"Help", None))
+        self.btn_userManual_icon.setText("")
+        self.btn_recordVoice.setText("")
+        self.btn_realTime.setText("")
+        self.btn_audioUpload.setText("")
         ___qtablewidgetitem = self.table_recentRecordings.horizontalHeaderItem(0)
         ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"No.", None))
         ___qtablewidgetitem1 = self.table_recentRecordings.horizontalHeaderItem(1)

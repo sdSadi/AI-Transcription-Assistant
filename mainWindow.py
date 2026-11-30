@@ -27,7 +27,7 @@ class MainWindow(QMainWindow):
         # List of buttons which will have hover animation
         self.animated_buttons = [
             self.ui.btn_audioUpload,
-            self.ui.btn_voiceRecord,
+            self.ui.btn_recordVoice,
             self.ui.btn_realTime,
         ]
 
