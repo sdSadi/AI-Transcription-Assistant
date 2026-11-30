@@ -26,7 +26,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1008, 652)
+        MainWindow.resize(1008, 650)
         MainWindow.setMinimumSize(QSize(1008, 650))
         MainWindow.setMaximumSize(QSize(1008, 750))
         icon = QIcon()
@@ -65,7 +65,7 @@ class Ui_MainWindow(object):
         self.frame_leftTop.setObjectName(u"frame_leftTop")
         self.frame_leftTop.setMinimumSize(QSize(0, 36))
         self.frame_leftTop.setMaximumSize(QSize(16777215, 36))
-        self.frame_leftTop.setStyleSheet(u"QFrame {\n"
+        self.frame_leftTop.setStyleSheet(u".QFrame {\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "}")
@@ -95,11 +95,20 @@ class Ui_MainWindow(object):
         self.btn_collapse.setMinimumSize(QSize(28, 28))
         self.btn_collapse.setMaximumSize(QSize(32, 16777215))
         font1 = QFont()
-        font1.setFamilies([u"Arial Rounded MT"])
-        font1.setPointSize(16)
-        font1.setBold(True)
+        font1.setFamilies([u"Segoe UI"])
+        font1.setPointSize(14)
+        font1.setWeight(QFont.ExtraBold)
+        font1.setItalic(False)
         self.btn_collapse.setFont(font1)
-        self.btn_collapse.setStyleSheet(u"\n"
+        self.btn_collapse.setStyleSheet(u"QPushButton {\n"
+"    font: 800 14pt \"Segoe UI\";\n"
+"    color: #F5F5F5;\n"
+"    background-color: #252525;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"	padding-bottom: 2px;\n"
+"}\n"
+"\n"
 "QPushButton:enabled:hover {\n"
 "    background-color: #383838;\n"
 "    border-color: #686868;\n"
@@ -123,6 +132,24 @@ class Ui_MainWindow(object):
         __qtreewidgetitem.setFont(0, font2)
         self.tree_fileManager.setHeaderItem(__qtreewidgetitem)
         self.tree_fileManager.setObjectName(u"tree_fileManager")
+        self.tree_fileManager.setStyleSheet(u"QTableWidget, QTreeWidget {\n"
+"    background-color: #1C1C1C;\n"
+"    color: #F5F5F5;\n"
+"    border: 1px solid #3A3A3A;\n"
+"    border-radius: 8px;\n"
+"    selection-background-color: #383838;\n"
+"    selection-color: #FFFFFF;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: #252525;\n"
+"    color: #F5F5F5;\n"
+"    border: 1px solid #3A3A3A;\n"
+"}\n"
+"\n"
+"QTableWidget {\n"
+"    gridline-color: #3A3A3A;\n"
+"}")
         self.tree_fileManager.header().setVisible(False)
 
         self.verticalLayout.addWidget(self.tree_fileManager)
@@ -130,7 +157,7 @@ class Ui_MainWindow(object):
         self.frame_settings = QFrame(self.frame_sidebar)
         self.frame_settings.setObjectName(u"frame_settings")
         self.frame_settings.setMinimumSize(QSize(0, 36))
-        self.frame_settings.setStyleSheet(u"QFrame {\n"
+        self.frame_settings.setStyleSheet(u".QFrame {\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "}")
@@ -149,16 +176,13 @@ class Ui_MainWindow(object):
         self.btn_settings.setSizePolicy(sizePolicy1)
         self.btn_settings.setMinimumSize(QSize(0, 32))
         self.btn_settings.setStyleSheet(u"QPushButton {\n"
-"	text-align: left;\n"
-"	padding-left: 8px;\n"
-"	font: 700 9pt \"Arial Rounded MT Bold\";\n"
-"}\n"
-"QPushButton {\n"
 "    font: 600 13pt \"Segoe UI\";\n"
 "    color: #F5F5F5;\n"
 "    background-color: #252525;\n"
 "    border: 1px solid #505050;\n"
 "    border-radius: 8px;\n"
+"    text-align: left;\n"
+"    padding-left: 8px;\n"
 "}\n"
 "\n"
 "QPushButton:enabled:hover {\n"
@@ -177,14 +201,19 @@ class Ui_MainWindow(object):
         self.btn_settings_icon.setSizePolicy(sizePolicy2)
         self.btn_settings_icon.setMinimumSize(QSize(32, 32))
         self.btn_settings_icon.setMaximumSize(QSize(32, 32))
-        self.btn_settings_icon.setStyleSheet(u"border-image: url(:/images/settings.png);\n"
-"QPushButton {\n"
-"    border: none;\n"
+        self.btn_settings_icon.setStyleSheet(u"QPushButton {\n"
 "    background-color: transparent;\n"
+"    border: 1px solid transparent;\n"
+"    border-radius: 8px;\n"
 "    padding: 0px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
 "}")
         icon1 = QIcon()
-        icon1.addFile(u":/images/settings_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        icon1.addFile(u":/images/settings.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.btn_settings_icon.setIcon(icon1)
         self.btn_settings_icon.setIconSize(QSize(34, 34))
 
@@ -200,7 +229,7 @@ class Ui_MainWindow(object):
         sizePolicy1.setHeightForWidth(self.frame_userManual.sizePolicy().hasHeightForWidth())
         self.frame_userManual.setSizePolicy(sizePolicy1)
         self.frame_userManual.setMinimumSize(QSize(28, 36))
-        self.frame_userManual.setStyleSheet(u"QFrame {\n"
+        self.frame_userManual.setStyleSheet(u".QFrame {\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "}")
@@ -216,16 +245,13 @@ class Ui_MainWindow(object):
         self.btn_userManual.setSizePolicy(sizePolicy1)
         self.btn_userManual.setMinimumSize(QSize(0, 32))
         self.btn_userManual.setStyleSheet(u"QPushButton {\n"
-"	text-align: left;\n"
-"	padding-left: 8px;\n"
-"	font: 700 9pt \"Arial Rounded MT Bold\";\n"
-"}\n"
-"QPushButton {\n"
 "    font: 600 13pt \"Segoe UI\";\n"
 "    color: #F5F5F5;\n"
 "    background-color: #252525;\n"
 "    border: 1px solid #505050;\n"
 "    border-radius: 8px;\n"
+"    text-align: left;\n"
+"    padding-left: 8px;\n"
 "}\n"
 "\n"
 "QPushButton:enabled:hover {\n"
@@ -241,14 +267,19 @@ class Ui_MainWindow(object):
         self.btn_userManual_icon.setSizePolicy(sizePolicy2)
         self.btn_userManual_icon.setMinimumSize(QSize(32, 32))
         self.btn_userManual_icon.setMaximumSize(QSize(32, 32))
-        self.btn_userManual_icon.setStyleSheet(u"border-image: url(:/images/help.png);\n"
-"QPushButton {\n"
-"    border: none;\n"
+        self.btn_userManual_icon.setStyleSheet(u"QPushButton {\n"
 "    background-color: transparent;\n"
+"    border: 1px solid transparent;\n"
+"    border-radius: 8px;\n"
 "    padding: 0px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
 "}")
         icon2 = QIcon()
-        icon2.addFile(u":/images/userManual.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        icon2.addFile(u":/images/help.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.btn_userManual_icon.setIcon(icon2)
         self.btn_userManual_icon.setIconSize(QSize(34, 34))
 
@@ -271,7 +302,7 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.frame_topButtons = QFrame(self.frame_central)
         self.frame_topButtons.setObjectName(u"frame_topButtons")
-        self.frame_topButtons.setStyleSheet(u"QFrame {\n"
+        self.frame_topButtons.setStyleSheet(u".QFrame {\n"
 "    background-color: transparent;\n"
 "    border: none;\n"
 "}")
@@ -290,6 +321,8 @@ class Ui_MainWindow(object):
         self.btn_recordVoice.setMinimumSize(QSize(200, 200))
         self.btn_recordVoice.setMaximumSize(QSize(240, 240))
         self.btn_recordVoice.setStyleSheet(u"border-image: url(:/images/Record_Audio.png);\n"
+"border-radius: 12px;\n"
+"border: none;\n"
 "")
 
         self.horizontalLayout_2.addWidget(self.btn_recordVoice)
@@ -306,6 +339,7 @@ class Ui_MainWindow(object):
         self.btn_realTime.setMaximumSize(QSize(240, 240))
         self.btn_realTime.setStyleSheet(u"border-image: url(:/images/Transcribe_Live.png);\n"
 "border-radius: 12px;\n"
+"border: none;\n"
 "")
 
         self.horizontalLayout_2.addWidget(self.btn_realTime)
@@ -320,7 +354,9 @@ class Ui_MainWindow(object):
         self.btn_audioUpload.setSizePolicy(sizePolicy2)
         self.btn_audioUpload.setMinimumSize(QSize(200, 200))
         self.btn_audioUpload.setMaximumSize(QSize(240, 240))
-        self.btn_audioUpload.setStyleSheet(u"border-image: url(:/images/Upload_Audio.png);")
+        self.btn_audioUpload.setStyleSheet(u"border-image: url(:/images/Upload_Audio.png);\n"
+"border-radius: 12px;\n"
+"border: none;")
 
         self.horizontalLayout_2.addWidget(self.btn_audioUpload)
 
@@ -343,6 +379,24 @@ class Ui_MainWindow(object):
         __qtablewidgetitem3 = QTableWidgetItem()
         self.table_recentRecordings.setHorizontalHeaderItem(3, __qtablewidgetitem3)
         self.table_recentRecordings.setObjectName(u"table_recentRecordings")
+        self.table_recentRecordings.setStyleSheet(u"QTableWidget, QTreeWidget {\n"
+"    background-color: #1C1C1C;\n"
+"    color: #F5F5F5;\n"
+"    border: 1px solid #3A3A3A;\n"
+"    border-radius: 8px;\n"
+"    selection-background-color: #383838;\n"
+"    selection-color: #FFFFFF;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: #252525;\n"
+"    color: #F5F5F5;\n"
+"    border: 1px solid #3A3A3A;\n"
+"}\n"
+"\n"
+"QTableWidget {\n"
+"    gridline-color: #3A3A3A;\n"
+"}")
         self.table_recentRecordings.horizontalHeader().setVisible(True)
         self.table_recentRecordings.horizontalHeader().setStretchLastSection(True)
         self.table_recentRecordings.verticalHeader().setVisible(False)
@@ -408,23 +462,22 @@ class Ui_MainWindow(object):
 "color: #BDBDBD;")
         self.label = QLabel(self.frame_account)
         self.label.setObjectName(u"label")
-        self.label.setGeometry(QRect(401, 45, 120, 20))
+        self.label.setGeometry(QRect(435, 45, 90, 20))
         self.label.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.label.setStyleSheet(u"font: 12pt \"Segoe UI\";")
         self.label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
         self.btn_logout = QPushButton(self.frame_account)
         self.btn_logout.setObjectName(u"btn_logout")
-        self.btn_logout.setGeometry(QRect(460, 11, 68, 28))
-        self.btn_logout.setStyleSheet(u"QPushButton#btn_logout {\n"
-"    background-color: #2B2B2B;\n"
+        self.btn_logout.setGeometry(QRect(440, 11, 90, 30))
+        self.btn_logout.setStyleSheet(u"QPushButton {\n"
+"    font: 600 13pt \"Segoe UI\";\n"
+"    color: #F5F5F5;\n"
+"    background-color: #252525;\n"
 "    border: 1px solid #505050;\n"
-"    border-radius: 7px;\n"
-"    color: #E0E0E0;\n"
-"    font-family: \"Segoe UI\";\n"
-"    font-size: 13px;\n"
+"    border-radius: 8px;\n"
 "}\n"
 "\n"
-"QPushButton#btn_logout:hover {\n"
+"QPushButton:enabled:hover {\n"
 "    background-color: #383838;\n"
 "    border-color: #686868;\n"
 "}")
