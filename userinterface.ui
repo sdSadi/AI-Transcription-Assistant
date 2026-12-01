@@ -52,7 +52,7 @@
        <string notr="true">background-color: rgb(28, 28, 28);</string>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="page_main">
        <property name="styleSheet">
@@ -1149,7 +1149,7 @@ QPushButton:enabled:hover {
 }</string>
          </property>
          <property name="text">
-          <string>Sign In</string>
+          <string>Sign in</string>
          </property>
         </widget>
         <widget class="QPushButton" name="btn_guest">

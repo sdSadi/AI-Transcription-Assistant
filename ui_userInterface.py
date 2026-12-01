@@ -744,7 +744,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(0)
+        self.stacked_main.setCurrentIndex(2)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -785,7 +785,7 @@ class Ui_MainWindow(object):
         self.label_username.setText(QCoreApplication.translate("MainWindow", u"Username", None))
         self.label_welcomeBack.setText(QCoreApplication.translate("MainWindow", u"Welcome Back", None))
         self.label_password.setText(QCoreApplication.translate("MainWindow", u"Password", None))
-        self.btn_signIn.setText(QCoreApplication.translate("MainWindow", u"Sign In", None))
+        self.btn_signIn.setText(QCoreApplication.translate("MainWindow", u"Sign in", None))
         self.btn_guest.setText(QCoreApplication.translate("MainWindow", u"Continue as guest", None))
         self.btn_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create an account", None))
         self.label_transcription_2.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
