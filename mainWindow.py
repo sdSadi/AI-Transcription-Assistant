@@ -10,6 +10,8 @@ from PySide6.QtCore import (
     QSize,
     QRect,
 )  # Import Qt features
+from account_handler import password_check, account_check
+from database import insert_login
 
 
 # A custom main window that inherits from QMainWindow
@@ -58,6 +60,28 @@ class MainWindow(QMainWindow):
         self.ui.btn_logout.clicked.connect(self.open_login)
         self.ui.btn_createAccount.clicked.connect(self.open_createAccount)
         self.ui.btn_backLogin.clicked.connect(self.open_login)
+
+        self.ui.btn_submitResgistration.clicked.connect(self.register_account)
+
+    def register_account(self):
+        self.username = self.ui.line_newUsername.text().strip()
+
+        self.password = self.ui.line_newPassword.text()
+        self.confirm = self.ui.line_confirmPassword.text()
+
+        if not (self.username and self.password and self.confirm):
+            self.ui.label_errorMessageRegister.setText("Fill in all fields.")
+            return
+        else:
+            validUser, message_username = account_check(self.username)
+            validPass, message_password = password_check(self.password, self.confirm)
+            if not validUser:
+                self.ui.label_errorMessageRegister.setText(message_username)
+            elif not validPass:
+                self.ui.label_errorMessageRegister.setText(message_password)
+            else:
+                insert_login(self.username, message_password)
+                self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
     def open_createAccount(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_createAccount)

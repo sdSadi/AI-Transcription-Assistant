@@ -681,10 +681,10 @@ class Ui_MainWindow(object):
 "    border-color: #686868;\n"
 "}")
         self.line_newPassword.setEchoMode(QLineEdit.EchoMode.Password)
-        self.btn_createNewAccount = QPushButton(self.frame_createAccount)
-        self.btn_createNewAccount.setObjectName(u"btn_createNewAccount")
-        self.btn_createNewAccount.setGeometry(QRect(32, 410, 332, 44))
-        self.btn_createNewAccount.setStyleSheet(u"QPushButton {\n"
+        self.btn_submitResgistration = QPushButton(self.frame_createAccount)
+        self.btn_submitResgistration.setObjectName(u"btn_submitResgistration")
+        self.btn_submitResgistration.setGeometry(QRect(32, 410, 332, 44))
+        self.btn_submitResgistration.setStyleSheet(u"QPushButton {\n"
 "    font: 700 15pt \"Segoe UI\";\n"
 "    color: #202020;\n"
 "    background-color: #E4E4E4;\n"
@@ -736,6 +736,12 @@ class Ui_MainWindow(object):
         self.label_accExistText.setStyleSheet(u"font: 10pt \"Segoe UI\";\n"
 "color: #D4D4D4;\n"
 "background-color: rgb(34,34,34);")
+        self.label_errorMessageRegister = QLabel(self.frame_createAccount)
+        self.label_errorMessageRegister.setObjectName(u"label_errorMessageRegister")
+        self.label_errorMessageRegister.setGeometry(QRect(30, 370, 332, 20))
+        self.label_errorMessageRegister.setStyleSheet(u"font: 10pt \"Segoe UI\";\n"
+"color: rgb(255, 0, 0);\n"
+"background-color: rgb(34,34,34);")
         self.stacked_main.addWidget(self.page_createAccount)
 
         self.horizontalLayout.addWidget(self.stacked_main)
@@ -744,7 +750,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(2)
+        self.stacked_main.setCurrentIndex(3)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -793,9 +799,10 @@ class Ui_MainWindow(object):
         self.label_newUsername.setText(QCoreApplication.translate("MainWindow", u"Username", None))
         self.label_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create Account", None))
         self.label_newPassword.setText(QCoreApplication.translate("MainWindow", u"Password", None))
-        self.btn_createNewAccount.setText(QCoreApplication.translate("MainWindow", u"Create Account", None))
+        self.btn_submitResgistration.setText(QCoreApplication.translate("MainWindow", u"Create Account", None))
         self.btn_backLogin.setText(QCoreApplication.translate("MainWindow", u"Sign in", None))
         self.label_confirmPassword.setText(QCoreApplication.translate("MainWindow", u"Confrim Password", None))
         self.label_accExistText.setText(QCoreApplication.translate("MainWindow", u"Already have an account? ", None))
+        self.label_errorMessageRegister.setText("")
     # retranslateUi
 
