@@ -1,4 +1,5 @@
 from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
 from database import check_username
 
 
@@ -37,3 +38,11 @@ def password_hasher(password):
     hasher = PasswordHasher()
     password_hash = hasher.hash(password)
     return password_hash
+
+
+def verify_password(hashed_password, typed_password):
+    hasher = PasswordHasher()
+    try:
+        return hasher.verify(hashed_password, typed_password)
+    except VerifyMismatchError:
+        return False

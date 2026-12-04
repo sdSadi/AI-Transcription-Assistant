@@ -460,12 +460,12 @@ class Ui_MainWindow(object):
         self.label_signedInAs.setGeometry(QRect(19, 45, 240, 21))
         self.label_signedInAs.setStyleSheet(u"font: 12pt \"Segoe UI\";\n"
 "color: #BDBDBD;")
-        self.label = QLabel(self.frame_account)
-        self.label.setObjectName(u"label")
-        self.label.setGeometry(QRect(435, 45, 90, 20))
-        self.label.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
-        self.label.setStyleSheet(u"font: 12pt \"Segoe UI\";")
-        self.label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.label_currentUser = QLabel(self.frame_account)
+        self.label_currentUser.setObjectName(u"label_currentUser")
+        self.label_currentUser.setGeometry(QRect(435, 45, 90, 20))
+        self.label_currentUser.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        self.label_currentUser.setStyleSheet(u"font: 12pt \"Segoe UI\";")
+        self.label_currentUser.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
         self.btn_logout = QPushButton(self.frame_account)
         self.btn_logout.setObjectName(u"btn_logout")
         self.btn_logout.setGeometry(QRect(440, 11, 90, 30))
@@ -486,7 +486,7 @@ class Ui_MainWindow(object):
         self.page_login.setObjectName(u"page_login")
         self.frame_login = QFrame(self.page_login)
         self.frame_login.setObjectName(u"frame_login")
-        self.frame_login.setGeometry(QRect(306, 90, 396, 470))
+        self.frame_login.setGeometry(QRect(306, 90, 396, 475))
         sizePolicy2.setHeightForWidth(self.frame_login.sizePolicy().hasHeightForWidth())
         self.frame_login.setSizePolicy(sizePolicy2)
         self.frame_login.setStyleSheet(u"\n"
@@ -562,7 +562,7 @@ class Ui_MainWindow(object):
         self.line_password.setEchoMode(QLineEdit.EchoMode.Password)
         self.btn_signIn = QPushButton(self.frame_login)
         self.btn_signIn.setObjectName(u"btn_signIn")
-        self.btn_signIn.setGeometry(QRect(32, 320, 332, 44))
+        self.btn_signIn.setGeometry(QRect(32, 330, 332, 44))
         self.btn_signIn.setStyleSheet(u"QPushButton {\n"
 "    font: 700 15pt \"Segoe UI\";\n"
 "    color: #202020;\n"
@@ -577,7 +577,7 @@ class Ui_MainWindow(object):
 "}")
         self.btn_guest = QPushButton(self.frame_login)
         self.btn_guest.setObjectName(u"btn_guest")
-        self.btn_guest.setGeometry(QRect(32, 420, 332, 26))
+        self.btn_guest.setGeometry(QRect(32, 430, 332, 26))
         self.btn_guest.setStyleSheet(u"QPushButton {\n"
 "    font: 700 10pt \"Segoe UI\";\n"
 "    color: #D4D4D4;\n"
@@ -591,7 +591,7 @@ class Ui_MainWindow(object):
 "}")
         self.btn_createAccount = QPushButton(self.frame_login)
         self.btn_createAccount.setObjectName(u"btn_createAccount")
-        self.btn_createAccount.setGeometry(QRect(32, 370, 332, 44))
+        self.btn_createAccount.setGeometry(QRect(32, 380, 332, 44))
         self.btn_createAccount.setStyleSheet(u"QPushButton {\n"
 "    font: 700 13pt \"Segoe UI\";\n"
 "    color: #E4E4E4;\n"
@@ -604,6 +604,12 @@ class Ui_MainWindow(object):
 "    background-color: #383838;\n"
 "    border-color: #686868;\n"
 "}")
+        self.label_errorMessageSignIn = QLabel(self.frame_login)
+        self.label_errorMessageSignIn.setObjectName(u"label_errorMessageSignIn")
+        self.label_errorMessageSignIn.setGeometry(QRect(32, 290, 332, 20))
+        self.label_errorMessageSignIn.setStyleSheet(u"font: 10pt \"Segoe UI\";\n"
+"color: rgb(255, 0, 0);\n"
+"background-color: rgb(34,34,34);")
         self.stacked_main.addWidget(self.page_login)
         self.page_createAccount = QWidget()
         self.page_createAccount.setObjectName(u"page_createAccount")
@@ -750,7 +756,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(3)
+        self.stacked_main.setCurrentIndex(2)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -784,7 +790,7 @@ class Ui_MainWindow(object):
 #endif // QT_CONFIG(shortcut)
         self.label_account.setText(QCoreApplication.translate("MainWindow", u"Account", None))
         self.label_signedInAs.setText(QCoreApplication.translate("MainWindow", u"Signed in as", None))
-        self.label.setText(QCoreApplication.translate("MainWindow", u"Sadi", None))
+        self.label_currentUser.setText("")
         self.btn_logout.setText(QCoreApplication.translate("MainWindow", u"Log out", None))
         self.label_transcription.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
         self.label_transcriptionIcon.setText("")
@@ -794,6 +800,7 @@ class Ui_MainWindow(object):
         self.btn_signIn.setText(QCoreApplication.translate("MainWindow", u"Sign in", None))
         self.btn_guest.setText(QCoreApplication.translate("MainWindow", u"Continue as guest", None))
         self.btn_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create an account", None))
+        self.label_errorMessageSignIn.setText("")
         self.label_transcription_2.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
         self.label_transcriptionIcon_2.setText("")
         self.label_newUsername.setText(QCoreApplication.translate("MainWindow", u"Username", None))

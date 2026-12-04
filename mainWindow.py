@@ -13,9 +13,11 @@ from PySide6.QtCore import (
 from account_handler import (
     password_check,
     username_check,
+    verify_password,
 )  # Import validation functions
 from database import (
     insert_login,
+    find_account,
 )  # Import the injection function to add login details to database
 
 
@@ -61,12 +63,33 @@ class MainWindow(QMainWindow):
         self.ui.btn_settings.clicked.connect(self.open_settings)
         self.ui.btn_settings_icon.clicked.connect(self.open_settings)
         self.ui.btn_backSettings.clicked.connect(self.open_mainWindow)
-        self.ui.btn_guest.clicked.connect(self.open_mainWindow)
+        self.ui.btn_guest.clicked.connect(self.open_guestWindow)
         self.ui.btn_logout.clicked.connect(self.open_login)
         self.ui.btn_createAccount.clicked.connect(self.open_createAccount)
         self.ui.btn_backLogin.clicked.connect(self.open_login)
 
         self.ui.btn_submitResgistration.clicked.connect(self.register_account)
+        self.ui.btn_signIn.clicked.connect(self.verify_account)
+
+    def verify_account(self):
+        username = self.ui.line_username.text().strip()
+        password = self.ui.line_password.text()
+
+        if username and password:
+            user_exists, user_details = find_account(username)
+
+            if user_exists and verify_password(user_details[1], password):
+                self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
+                self.ui.label_currentUser.setText(user_details[0])
+            else:
+                self.ui.label_errorMessageSignIn.setText(
+                    "Username or Password incorrect."
+                )
+                self.ui.line_password.clear()
+        else:
+            self.ui.label_errorMessageSignIn.setText(
+                "Enter both Username and Password."
+            )
 
     def register_account(self):
         username = self.ui.line_newUsername.text().strip()
@@ -88,12 +111,17 @@ class MainWindow(QMainWindow):
             self.ui.line_confirmPassword.clear()
             self.ui.label_errorMessageRegister.clear()
 
+            self.ui.label_currentUser.setText(username)
             self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
     def open_createAccount(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_createAccount)
 
     def open_login(self):
+        self.ui.line_username.clear()
+        self.ui.line_password.clear()
+        self.ui.label_errorMessageSignIn.clear()
+        self.ui.label_currentUser.clear()
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
 
     def open_mainWindow(self):
@@ -101,6 +129,10 @@ class MainWindow(QMainWindow):
 
     def open_settings(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_settings)
+
+    def open_guestWindow(self):
+        self.ui.label_currentUser.setText("Guest")
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
     def toggle_state(self):
 

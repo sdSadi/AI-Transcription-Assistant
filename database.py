@@ -7,7 +7,6 @@ CREATE TABLE users (
 """
 
 from getpass import getpass
-
 import psycopg
 
 password = getpass("PostgreSQL password: ")
@@ -46,3 +45,21 @@ def insert_login(username, password):
     )
 
     connection.commit()
+
+
+def find_account(username):
+    cursor = connection.execute(
+        """
+        SELECT username, password_hash
+        FROM users
+        WHERE username = %s;
+        """,
+        [username],
+    )
+
+    row = cursor.fetchone()
+
+    if row is not None:
+        return True, row
+    else:
+        return False, None

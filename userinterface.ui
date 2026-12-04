@@ -52,7 +52,7 @@
        <string notr="true">background-color: rgb(28, 28, 28);</string>
       </property>
       <property name="currentIndex">
-       <number>3</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="page_main">
        <property name="styleSheet">
@@ -875,7 +875,7 @@ color: #BDBDBD;</string>
           <string>Signed in as</string>
          </property>
         </widget>
-        <widget class="QLabel" name="label">
+        <widget class="QLabel" name="label_currentUser">
          <property name="geometry">
           <rect>
            <x>435</x>
@@ -891,7 +891,7 @@ color: #BDBDBD;</string>
           <string notr="true">font: 12pt &quot;Segoe UI&quot;;</string>
          </property>
          <property name="text">
-          <string>Sadi</string>
+          <string/>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
@@ -933,7 +933,7 @@ QPushButton:enabled:hover {
           <x>306</x>
           <y>90</y>
           <width>396</width>
-          <height>470</height>
+          <height>475</height>
          </rect>
         </property>
         <property name="sizePolicy">
@@ -1129,7 +1129,7 @@ QLineEdit:enabled:hover {
          <property name="geometry">
           <rect>
            <x>32</x>
-           <y>320</y>
+           <y>330</y>
            <width>332</width>
            <height>44</height>
           </rect>
@@ -1156,7 +1156,7 @@ QPushButton:enabled:hover {
          <property name="geometry">
           <rect>
            <x>32</x>
-           <y>420</y>
+           <y>430</y>
            <width>332</width>
            <height>26</height>
           </rect>
@@ -1182,7 +1182,7 @@ QPushButton:enabled:hover {
          <property name="geometry">
           <rect>
            <x>32</x>
-           <y>370</y>
+           <y>380</y>
            <width>332</width>
            <height>44</height>
           </rect>
@@ -1203,6 +1203,24 @@ QPushButton:enabled:hover {
          </property>
          <property name="text">
           <string>Create an account</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_errorMessageSignIn">
+         <property name="geometry">
+          <rect>
+           <x>32</x>
+           <y>290</y>
+           <width>332</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font: 10pt &quot;Segoe UI&quot;;
+color: rgb(255, 0, 0);
+background-color: rgb(34,34,34);</string>
+         </property>
+         <property name="text">
+          <string/>
          </property>
         </widget>
        </widget>
