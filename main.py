@@ -3,7 +3,6 @@ import sys
 
 from PySide6.QtWidgets import QApplication  # Manages the application and its event loop
 from mainWindow import MainWindow  # Import custom main window class
-import resource_rc  # Load compiled Qt resources
 
 # Create instance of Qt application
 app = QApplication(sys.argv)

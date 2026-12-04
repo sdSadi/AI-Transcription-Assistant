@@ -2,7 +2,7 @@ from argon2 import PasswordHasher
 from database import check_username
 
 
-def account_check(username):
+def username_check(username):
     if not username:
         return False, "Enter a username"
     elif len(username) < 3:
@@ -23,7 +23,7 @@ def password_check(password, confirm):
     elif len(password) < 8 or len(password) > 16:
         return False, "Password must be between 8 to 16 characters."
     elif not password.strip():
-        return False, "Password cannot be empty and contain empty spaces."
+        return False, "Password cannot be empty and contain blank spaces."
     elif not confirm:
         return False, "Confirm your password."
     elif password != confirm:
