@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QMainWindow  # Import the base window class from QtWidgets
+from PySide6.QtWidgets import QMainWindow, QFileDialog
 from ui_userInterface import (
     Ui_MainWindow,
 )  # Import the UI class generated from Qt Designer
@@ -63,6 +63,7 @@ class MainWindow(QMainWindow):
             self.ui.tree_fileManager,
         ]
 
+        # Switch between pages
         self.ui.btn_settings.clicked.connect(self.open_settings)
         self.ui.btn_settings_icon.clicked.connect(self.open_settings)
         self.ui.btn_backSettings.clicked.connect(self.open_mainWindow)
@@ -71,8 +72,23 @@ class MainWindow(QMainWindow):
         self.ui.btn_createAccount.clicked.connect(self.open_createAccount)
         self.ui.btn_backLogin.clicked.connect(self.open_login)
 
+        # Account Handling
         self.ui.btn_submitResgistration.clicked.connect(self.register_account)
         self.ui.btn_signIn.clicked.connect(self.verify_account)
+
+        # Interactive Input Buttons
+        self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
+
+    def upload_audio(self):
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Select Audio File",
+            "",
+            "Audio Files (*.mp3 *.wav *.m4a *.flac)",
+        )
+
+        if file_path:
+            print(file_path)
 
     def verify_account(self):
         username = self.ui.line_username.text().strip()
