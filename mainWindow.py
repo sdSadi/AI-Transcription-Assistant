@@ -33,6 +33,9 @@ class MainWindow(QMainWindow):
 
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
 
+        self.active_user_id = None
+        print(self.active_user_id)
+
         # List of buttons which will have hover animation
         self.animated_buttons = [
             self.ui.btn_audioUpload,
@@ -78,9 +81,13 @@ class MainWindow(QMainWindow):
         if username and password:
             user_exists, user_details = find_account(username)
 
-            if user_exists and verify_password(user_details[1], password):
+            if user_exists and verify_password(user_details[2], password):
                 self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
-                self.ui.label_currentUser.setText(user_details[0])
+                self.ui.label_currentUser.setText(user_details[1])
+
+                self.active_user_id = user_details[0]
+                print(self.active_user_id)
+
             else:
                 self.ui.label_errorMessageSignIn.setText(
                     "Username or Password incorrect."
@@ -104,7 +111,8 @@ class MainWindow(QMainWindow):
         elif not validPass:
             self.ui.label_errorMessageRegister.setText(message_password)
         else:
-            insert_login(username, message_password)
+            self.active_user_id = insert_login(username, message_password)
+            print(self.active_user_id)
 
             self.ui.line_newUsername.clear()
             self.ui.line_newPassword.clear()
@@ -118,11 +126,14 @@ class MainWindow(QMainWindow):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_createAccount)
 
     def open_login(self):
+        self.active_user_id = None
+        print(self.active_user_id)
         self.ui.line_username.clear()
         self.ui.line_password.clear()
         self.ui.label_errorMessageSignIn.clear()
         self.ui.label_currentUser.clear()
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
+        self.ui.line_username.setFocus()
 
     def open_mainWindow(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
@@ -131,6 +142,7 @@ class MainWindow(QMainWindow):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_settings)
 
     def open_guestWindow(self):
+        self.active_user_id = None
         self.ui.label_currentUser.setText("Guest")
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 

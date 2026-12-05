@@ -36,21 +36,26 @@ def check_username(username):
 
 
 def insert_login(username, password):
-    connection.execute(
+    cursor = connection.execute(
         """
         INSERT INTO users (username, password_hash)
         VALUES (%s, %s)
+        RETURNING user_id;
         """,
         [username, password],
     )
 
     connection.commit()
 
+    row = cursor.fetchone()
+
+    return row[0]
+
 
 def find_account(username):
     cursor = connection.execute(
         """
-        SELECT username, password_hash
+        SELECT user_id, username, password_hash
         FROM users
         WHERE username = %s;
         """,
