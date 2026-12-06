@@ -9,6 +9,7 @@ from PySide6.QtCore import (
     QEasingCurve,
     QSize,
     QRect,
+    QTimer,
 )  # Import Qt features
 from account_handler import (
     password_check,
@@ -32,6 +33,7 @@ class MainWindow(QMainWindow):
         self.ui.setupUi(self)
 
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
+        QTimer.singleShot(0, self.ui.line_username.setFocus)
 
         self.active_user_id = None
         print(self.active_user_id)
@@ -149,7 +151,6 @@ class MainWindow(QMainWindow):
         self.ui.label_errorMessageSignIn.clear()
         self.ui.label_currentUser.clear()
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
-        self.ui.line_username.setFocus()
 
     def open_mainWindow(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
