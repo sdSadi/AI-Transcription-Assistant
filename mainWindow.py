@@ -1,4 +1,5 @@
-from PySide6.QtWidgets import QMainWindow, QFileDialog
+from PySide6.QtWidgets import QMainWindow, QFileDialog, QLineEdit
+from PySide6.QtGui import QIcon
 from ui_userInterface import (
     Ui_MainWindow,
 )  # Import the UI class generated from Qt Designer
@@ -36,7 +37,7 @@ class MainWindow(QMainWindow):
         QTimer.singleShot(0, self.ui.line_username.setFocus)
 
         self.active_user_id = None
-        print(self.active_user_id)
+        self.is_enabled = True
 
         # List of buttons which will have hover animation
         self.animated_buttons = [
@@ -52,8 +53,6 @@ class MainWindow(QMainWindow):
         # Store a seperate animation and button
         self.animations = {}
         self.original_geometry = {}
-
-        self.is_enabled = True
 
         self.ui.btn_collapse.clicked.connect(self.toggle_state)
 
@@ -80,6 +79,25 @@ class MainWindow(QMainWindow):
 
         # Interactive Input Buttons
         self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
+
+        self.password_fileds = {
+            self.ui.btn_hidePassword: self.ui.line_password,
+            self.ui.btn_hideNewPassword: self.ui.line_newPassword,
+            self.ui.btn_hideConfirm: self.ui.line_confirmPassword,
+        }
+        for button in self.password_fileds:
+            button.clicked.connect(self.toggle_password)
+
+    def toggle_password(self):
+        button = self.sender()
+        field = self.password_fileds[button]
+
+        if field.echoMode() == QLineEdit.EchoMode.Password:
+            field.setEchoMode(QLineEdit.EchoMode.Normal)
+            button.setIcon(QIcon("images/eyes_closed.png"))
+        elif field.echoMode() == QLineEdit.EchoMode.Normal:
+            field.setEchoMode(QLineEdit.EchoMode.Password)
+            button.setIcon(QIcon("images/eyes_open.png"))
 
     def upload_audio(self):
         file_path, _ = QFileDialog.getOpenFileName(

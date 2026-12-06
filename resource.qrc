@@ -1,5 +1,7 @@
 <RCC>
   <qresource>
+    <file>images/eyes_closed.png</file>
+    <file>images/eyes_open.png</file>
     <file>images/app_Icon.png</file>
     <file>images/help.png</file>
     <file>images/Record_Audio.png</file>

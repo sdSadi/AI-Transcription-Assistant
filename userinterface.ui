@@ -52,7 +52,7 @@
        <string notr="true">background-color: rgb(28, 28, 28);</string>
       </property>
       <property name="currentIndex">
-       <number>2</number>
+       <number>3</number>
       </property>
       <widget class="QWidget" name="page_main">
        <property name="styleSheet">
@@ -1105,7 +1105,7 @@ background-color: rgb(34,34,34);</string>
           <rect>
            <x>32</x>
            <y>240</y>
-           <width>332</width>
+           <width>280</width>
            <height>44</height>
           </rect>
          </property>
@@ -1221,6 +1221,41 @@ background-color: rgb(34,34,34);</string>
          </property>
          <property name="text">
           <string/>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_hidePassword">
+         <property name="geometry">
+          <rect>
+           <x>315</x>
+           <y>240</y>
+           <width>44</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #1C1C1C;
+    border: 1px solid #505050;
+    border-radius: 8px;
+}
+
+QPushButton:enabled:hover {
+    background-color: #383838;
+    border-color: #686868;
+}</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+         <property name="icon">
+          <iconset resource="resource.qrc">
+           <normaloff>:/images/eyes_open.png</normaloff>:/images/eyes_open.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>40</width>
+           <height>40</height>
+          </size>
          </property>
         </widget>
        </widget>
@@ -1342,7 +1377,7 @@ background-color: rgb(34,34,34);</string>
         <widget class="QLineEdit" name="line_newUsername">
          <property name="geometry">
           <rect>
-           <x>30</x>
+           <x>32</x>
            <y>145</y>
            <width>332</width>
            <height>44</height>
@@ -1402,7 +1437,7 @@ background-color: rgb(34,34,34);</string>
           <rect>
            <x>32</x>
            <y>230</y>
-           <width>332</width>
+           <width>280</width>
            <height>44</height>
           </rect>
          </property>
@@ -1496,9 +1531,9 @@ background-color: rgb(34,34,34);</string>
         <widget class="QLineEdit" name="line_confirmPassword">
          <property name="geometry">
           <rect>
-           <x>30</x>
+           <x>32</x>
            <y>320</y>
-           <width>332</width>
+           <width>280</width>
            <height>44</height>
           </rect>
          </property>
@@ -1552,6 +1587,76 @@ background-color: rgb(34,34,34);</string>
          </property>
          <property name="text">
           <string/>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_hideNewPassword">
+         <property name="geometry">
+          <rect>
+           <x>315</x>
+           <y>230</y>
+           <width>44</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #1C1C1C;
+    border: 1px solid #505050;
+    border-radius: 8px;
+}
+
+QPushButton:enabled:hover {
+    background-color: #383838;
+    border-color: #686868;
+}</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+         <property name="icon">
+          <iconset resource="resource.qrc">
+           <normaloff>:/images/eyes_open.png</normaloff>:/images/eyes_open.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>40</width>
+           <height>40</height>
+          </size>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_hideConfirm">
+         <property name="geometry">
+          <rect>
+           <x>315</x>
+           <y>320</y>
+           <width>44</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #1C1C1C;
+    border: 1px solid #505050;
+    border-radius: 8px;
+}
+
+QPushButton:enabled:hover {
+    background-color: #383838;
+    border-color: #686868;
+}</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+         <property name="icon">
+          <iconset resource="resource.qrc">
+           <normaloff>:/images/eyes_open.png</normaloff>:/images/eyes_open.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>40</width>
+           <height>40</height>
+          </size>
          </property>
         </widget>
        </widget>

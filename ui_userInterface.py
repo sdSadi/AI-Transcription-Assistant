@@ -548,7 +548,7 @@ class Ui_MainWindow(object):
 "background-color: rgb(34,34,34);")
         self.line_password = QLineEdit(self.frame_login)
         self.line_password.setObjectName(u"line_password")
-        self.line_password.setGeometry(QRect(32, 240, 332, 44))
+        self.line_password.setGeometry(QRect(32, 240, 280, 44))
         self.line_password.setStyleSheet(u"QLineEdit {\n"
 "    background-color: #1C1C1C;\n"
 "    border: 1px solid #505050;\n"
@@ -610,6 +610,23 @@ class Ui_MainWindow(object):
         self.label_errorMessageSignIn.setStyleSheet(u"font: 10pt \"Segoe UI\";\n"
 "color: rgb(255, 0, 0);\n"
 "background-color: rgb(34,34,34);")
+        self.btn_hidePassword = QPushButton(self.frame_login)
+        self.btn_hidePassword.setObjectName(u"btn_hidePassword")
+        self.btn_hidePassword.setGeometry(QRect(315, 240, 44, 44))
+        self.btn_hidePassword.setStyleSheet(u"QPushButton {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+        icon3 = QIcon()
+        icon3.addFile(u":/images/eyes_open.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.btn_hidePassword.setIcon(icon3)
+        self.btn_hidePassword.setIconSize(QSize(40, 40))
         self.stacked_main.addWidget(self.page_login)
         self.page_createAccount = QWidget()
         self.page_createAccount.setObjectName(u"page_createAccount")
@@ -650,7 +667,7 @@ class Ui_MainWindow(object):
 "background-color: rgb(34,34,34);")
         self.line_newUsername = QLineEdit(self.frame_createAccount)
         self.line_newUsername.setObjectName(u"line_newUsername")
-        self.line_newUsername.setGeometry(QRect(30, 145, 332, 44))
+        self.line_newUsername.setGeometry(QRect(32, 145, 332, 44))
         self.line_newUsername.setStyleSheet(u"QLineEdit {\n"
 "    background-color: #1C1C1C;\n"
 "    border: 1px solid #505050;\n"
@@ -675,7 +692,7 @@ class Ui_MainWindow(object):
 "background-color: rgb(34,34,34);")
         self.line_newPassword = QLineEdit(self.frame_createAccount)
         self.line_newPassword.setObjectName(u"line_newPassword")
-        self.line_newPassword.setGeometry(QRect(32, 230, 332, 44))
+        self.line_newPassword.setGeometry(QRect(32, 230, 280, 44))
         self.line_newPassword.setStyleSheet(u"QLineEdit {\n"
 "    background-color: #1C1C1C;\n"
 "    border: 1px solid #505050;\n"
@@ -724,7 +741,7 @@ class Ui_MainWindow(object):
 "background-color: rgb(34,34,34);")
         self.line_confirmPassword = QLineEdit(self.frame_createAccount)
         self.line_confirmPassword.setObjectName(u"line_confirmPassword")
-        self.line_confirmPassword.setGeometry(QRect(30, 320, 332, 44))
+        self.line_confirmPassword.setGeometry(QRect(32, 320, 280, 44))
         self.line_confirmPassword.setStyleSheet(u"QLineEdit {\n"
 "    background-color: #1C1C1C;\n"
 "    border: 1px solid #505050;\n"
@@ -748,6 +765,36 @@ class Ui_MainWindow(object):
         self.label_errorMessageRegister.setStyleSheet(u"font: 10pt \"Segoe UI\";\n"
 "color: rgb(255, 0, 0);\n"
 "background-color: rgb(34,34,34);")
+        self.btn_hideNewPassword = QPushButton(self.frame_createAccount)
+        self.btn_hideNewPassword.setObjectName(u"btn_hideNewPassword")
+        self.btn_hideNewPassword.setGeometry(QRect(315, 230, 44, 44))
+        self.btn_hideNewPassword.setStyleSheet(u"QPushButton {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+        self.btn_hideNewPassword.setIcon(icon3)
+        self.btn_hideNewPassword.setIconSize(QSize(40, 40))
+        self.btn_hideConfirm = QPushButton(self.frame_createAccount)
+        self.btn_hideConfirm.setObjectName(u"btn_hideConfirm")
+        self.btn_hideConfirm.setGeometry(QRect(315, 320, 44, 44))
+        self.btn_hideConfirm.setStyleSheet(u"QPushButton {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
+        self.btn_hideConfirm.setIcon(icon3)
+        self.btn_hideConfirm.setIconSize(QSize(40, 40))
         self.stacked_main.addWidget(self.page_createAccount)
 
         self.horizontalLayout.addWidget(self.stacked_main)
@@ -756,7 +803,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(2)
+        self.stacked_main.setCurrentIndex(3)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -801,6 +848,7 @@ class Ui_MainWindow(object):
         self.btn_guest.setText(QCoreApplication.translate("MainWindow", u"Continue as guest", None))
         self.btn_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create an account", None))
         self.label_errorMessageSignIn.setText("")
+        self.btn_hidePassword.setText("")
         self.label_transcription_2.setText(QCoreApplication.translate("MainWindow", u"Transcription", None))
         self.label_transcriptionIcon_2.setText("")
         self.label_newUsername.setText(QCoreApplication.translate("MainWindow", u"Username", None))
@@ -811,5 +859,7 @@ class Ui_MainWindow(object):
         self.label_confirmPassword.setText(QCoreApplication.translate("MainWindow", u"Confrim Password", None))
         self.label_accExistText.setText(QCoreApplication.translate("MainWindow", u"Already have an account? ", None))
         self.label_errorMessageRegister.setText("")
+        self.btn_hideNewPassword.setText("")
+        self.btn_hideConfirm.setText("")
     # retranslateUi
 
