@@ -521,19 +521,6 @@ class Ui_MainWindow(object):
         self.label_username.setStyleSheet(u"font: 700 12pt \"Segoe UI\";\n"
 "color: #D4D4D4;\n"
 "background-color: rgb(34,34,34);")
-        self.line_username = QLineEdit(self.frame_login)
-        self.line_username.setObjectName(u"line_username")
-        self.line_username.setGeometry(QRect(30, 145, 332, 44))
-        self.line_username.setStyleSheet(u"QLineEdit {\n"
-"    background-color: #1C1C1C;\n"
-"    border: 1px solid #505050;\n"
-"    border-radius: 8px;\n"
-"}\n"
-"\n"
-"QLineEdit:enabled:hover {\n"
-"    background-color: #383838;\n"
-"    border-color: #686868;\n"
-"}")
         self.label_welcomeBack = QLabel(self.frame_login)
         self.label_welcomeBack.setObjectName(u"label_welcomeBack")
         self.label_welcomeBack.setGeometry(QRect(102, 80, 191, 24))
@@ -627,6 +614,19 @@ class Ui_MainWindow(object):
         icon3.addFile(u":/images/eyes_open.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.btn_hidePassword.setIcon(icon3)
         self.btn_hidePassword.setIconSize(QSize(40, 40))
+        self.line_username = QLineEdit(self.frame_login)
+        self.line_username.setObjectName(u"line_username")
+        self.line_username.setGeometry(QRect(30, 145, 332, 44))
+        self.line_username.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1C1C1C;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QLineEdit:enabled:hover {\n"
+"    background-color: #383838;\n"
+"    border-color: #686868;\n"
+"}")
         self.stacked_main.addWidget(self.page_login)
         self.page_createAccount = QWidget()
         self.page_createAccount.setObjectName(u"page_createAccount")
@@ -803,7 +803,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(3)
+        self.stacked_main.setCurrentIndex(2)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -845,6 +845,9 @@ class Ui_MainWindow(object):
         self.label_welcomeBack.setText(QCoreApplication.translate("MainWindow", u"Welcome Back", None))
         self.label_password.setText(QCoreApplication.translate("MainWindow", u"Password", None))
         self.btn_signIn.setText(QCoreApplication.translate("MainWindow", u"Sign in", None))
+#if QT_CONFIG(shortcut)
+        self.btn_signIn.setShortcut(QCoreApplication.translate("MainWindow", u"Return", None))
+#endif // QT_CONFIG(shortcut)
         self.btn_guest.setText(QCoreApplication.translate("MainWindow", u"Continue as guest", None))
         self.btn_createAccount.setText(QCoreApplication.translate("MainWindow", u"Create an account", None))
         self.label_errorMessageSignIn.setText("")

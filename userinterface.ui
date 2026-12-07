@@ -52,7 +52,7 @@
        <string notr="true">background-color: rgb(28, 28, 28);</string>
       </property>
       <property name="currentIndex">
-       <number>3</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="page_main">
        <property name="styleSheet">
@@ -1042,28 +1042,6 @@ background-color: rgb(34,34,34);</string>
           <string>Username</string>
          </property>
         </widget>
-        <widget class="QLineEdit" name="line_username">
-         <property name="geometry">
-          <rect>
-           <x>30</x>
-           <y>145</y>
-           <width>332</width>
-           <height>44</height>
-          </rect>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">QLineEdit {
-    background-color: #1C1C1C;
-    border: 1px solid #505050;
-    border-radius: 8px;
-}
-
-QLineEdit:enabled:hover {
-    background-color: #383838;
-    border-color: #686868;
-}</string>
-         </property>
-        </widget>
         <widget class="QLabel" name="label_welcomeBack">
          <property name="geometry">
           <rect>
@@ -1150,6 +1128,9 @@ QPushButton:enabled:hover {
          </property>
          <property name="text">
           <string>Sign in</string>
+         </property>
+         <property name="shortcut">
+          <string>Return</string>
          </property>
         </widget>
         <widget class="QPushButton" name="btn_guest">
@@ -1256,6 +1237,28 @@ QPushButton:enabled:hover {
            <width>40</width>
            <height>40</height>
           </size>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="line_username">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>145</y>
+           <width>332</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLineEdit {
+    background-color: #1C1C1C;
+    border: 1px solid #505050;
+    border-radius: 8px;
+}
+
+QLineEdit:enabled:hover {
+    background-color: #383838;
+    border-color: #686868;
+}</string>
          </property>
         </widget>
        </widget>

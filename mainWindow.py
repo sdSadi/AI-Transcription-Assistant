@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QMainWindow, QFileDialog, QLineEdit
+from PySide6.QtWidgets import QMainWindow, QFileDialog, QLineEdit, QMessageBox
 from PySide6.QtGui import QIcon
 from ui_userInterface import (
     Ui_MainWindow,
@@ -21,6 +21,7 @@ from database import (
     insert_login,
     find_account,
 )  # Import the injection function to add login details to database
+from audio_handler import validate_audio
 
 
 # A custom main window that inherits from QMainWindow
@@ -104,11 +105,17 @@ class MainWindow(QMainWindow):
             self,
             "Select Audio File",
             "",
-            "Audio Files (*.mp3 *.wav *.m4a *.flac)",
+            "All Files (*)",
         )
 
-        if file_path:
-            print(file_path)
+        if not file_path:
+            return
+
+        valid, result = validate_audio(file_path)
+
+        if not valid:
+            QMessageBox.warning(self, "Audio Upload Failed", result)
+            return
 
     def verify_account(self):
         username = self.ui.line_username.text().strip()
@@ -122,8 +129,6 @@ class MainWindow(QMainWindow):
                 self.ui.label_currentUser.setText(user_details[1])
 
                 self.active_user_id = user_details[0]
-                print(self.active_user_id)
-
             else:
                 self.ui.label_errorMessageSignIn.setText(
                     "Username or Password incorrect."
@@ -148,7 +153,6 @@ class MainWindow(QMainWindow):
             self.ui.label_errorMessageRegister.setText(message_password)
         else:
             self.active_user_id = insert_login(username, message_password)
-            print(self.active_user_id)
 
             self.ui.line_newUsername.clear()
             self.ui.line_newPassword.clear()
@@ -163,7 +167,6 @@ class MainWindow(QMainWindow):
 
     def open_login(self):
         self.active_user_id = None
-        print(self.active_user_id)
         self.ui.line_username.clear()
         self.ui.line_password.clear()
         self.ui.label_errorMessageSignIn.clear()

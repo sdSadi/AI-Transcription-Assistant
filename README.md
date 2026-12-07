@@ -9,7 +9,7 @@ The project is in active development. The desktop interface and account system a
 | Iteration | Status | Features |
 | --- | --- | --- |
 | 1. Desktop interface | Implemented | Main workspace, collapsible sidebar, and navigation to settings |
-| 2. User accounts | Implemented | Account registration, sign-in, sign-out, guest access, and Argon2 password hashing |
+| 2. User accounts | Implemented | Account registration with username and password validation, sign-in, sign-out, guest access, show/hide password controls, and Argon2 password hashing |
 | 3. Audio input | In progress | The file picker can select MP3, WAV, M4A, and FLAC files. Audio validation and processing are still to come. |
 | Speech-to-text and transcript history | Planned | Connect a speech-to-text API, display the resulting transcript, and let signed-in users access their saved recordings and transcripts. |
 | Voice recording and real-time transcription | Planned | Capture microphone audio and add a live transcription workflow. |
