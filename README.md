@@ -2,7 +2,7 @@
 
 AI Transcription Assistant is a Python desktop application I’m building for my A-level Computer Science NEA. Its goal is to let users turn spoken audio into text and manage their transcripts in one place.
 
-The project is in active development. The desktop interface and account system are implemented, and I’ve started building the audio input workflow.
+The project is in active development. The desktop interface and account system are implemented, and the audio upload workflow now validates selected files.
 
 ## Development progress
 
@@ -10,7 +10,7 @@ The project is in active development. The desktop interface and account system a
 | --- | --- | --- |
 | 1. Desktop interface | Implemented | Main workspace, collapsible sidebar, and navigation to settings |
 | 2. User accounts | Implemented | Account registration with username and password validation, sign-in, sign-out, guest access, show/hide password controls, and Argon2 password hashing |
-| 3. Audio input | In progress | The file picker can select MP3, WAV, M4A, and FLAC files. Audio validation and processing are still to come. |
+| 3. Audio upload and management | In progress | The app lets users select audio files, validates their format, size, and duration, and explains why a file was rejected. Metadata preview and playback are planned. |
 | Speech-to-text and transcript history | Planned | Connect a speech-to-text API, display the resulting transcript, and let signed-in users access their saved recordings and transcripts. |
 | Voice recording and real-time transcription | Planned | Capture microphone audio and add a live transcription workflow. |
 
@@ -20,6 +20,7 @@ The project is in active development. The desktop interface and account system a
 - **PySide6 and Qt Designer** for the desktop interface
 - **PostgreSQL and Psycopg** for account storage
 - **Argon2** for hashing and verifying account passwords
+- **Mutagen** for reading audio files and checking their duration
 
 ## Run locally
 
@@ -30,7 +31,7 @@ You’ll need Python and a running PostgreSQL server. The app connects to Postgr
    ```bash
    git clone https://github.com/sdSadi/AI-Transcription-Assistant.git
    cd AI-Transcription-Assistant
-   python -m pip install PySide6 "psycopg[binary]" argon2-cffi
+   python -m pip install PySide6 "psycopg[binary]" argon2-cffi mutagen
    ```
 
 2. Create a PostgreSQL database named `transcription_db`. Connect to that database in pgAdmin or `psql` and run:
@@ -58,7 +59,9 @@ You’ll need Python and a running PostgreSQL server. The app connects to Postgr
 | File | Purpose |
 | --- | --- |
 | `main.py` | Starts the Qt application and opens the main window |
-| `mainWindow.py` | Handles navigation, account actions, and audio file selection |
+| `mainWindow.py` | Handles navigation, account actions, audio file selection, and validation warnings |
+| `animations.py` | Manages the collapsible sidebar and button hover animations |
+| `audio_handler.py` | Validates selected audio files before further processing |
 | `account_handler.py` | Validates registration inputs and hashes or verifies passwords |
 | `database.py` | Manages the PostgreSQL connection and user queries |
 | `ui_userInterface.py` | Contains the generated PySide6 interface |
