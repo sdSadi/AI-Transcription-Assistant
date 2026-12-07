@@ -2,6 +2,46 @@ from pathlib import Path
 from mutagen import File, MutagenError
 
 
+def extract_metadata(file_path, audio):
+    path = Path(file_path)
+
+    filename = path.name
+    duration = format_duration(audio.info.length)
+    audio_size = format_file_size(path.stat().st_size)
+    audio_format = path.suffix.upper().lstrip(".")
+    bitrate = getattr(audio.info, "bitrate", None)
+    sample_rate = getattr(audio.info, "sample_rate", None)
+    channels = getattr(audio.info, "channels", None)
+
+    metadata = {
+        "filename": filename,
+        "duration": duration,
+        "size": audio_size,
+        "audio_format": audio_format,
+        "bitrate": bitrate,
+        "sample_rate": sample_rate,
+        "channels": channels,
+    }
+
+    return metadata
+
+
+def format_duration(duration):
+    duration = int(duration)
+    minutes = duration // 60
+    seconds = duration % 60
+    formatted_duration = f"{minutes:02d}:{seconds:02d}"
+
+    return formatted_duration
+
+
+def format_file_size(file_size):
+    converted_size = file_size / (1000 * 1000)
+    formatted_size = f"{converted_size:.2f} MB"
+
+    return formatted_size
+
+
 def validate_audio(file_path):
 
     path = Path(file_path)
@@ -46,4 +86,4 @@ def validate_audio(file_path):
     if audio.info.length >= max_duration:
         return False, "The audio duration exceeds the permitted limit."
 
-    return True, "Audio Uploaded."
+    return True, audio

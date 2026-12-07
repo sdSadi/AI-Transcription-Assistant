@@ -14,7 +14,7 @@ from database import (
     insert_login,
     find_account,
 )  # Import the injection function to add login details to database
-from audio_handler import validate_audio
+from audio_handler import validate_audio, extract_metadata
 
 
 # A custom main window that inherits from QMainWindow
@@ -60,17 +60,6 @@ class MainWindow(QMainWindow):
         for button in self.password_fields:
             button.clicked.connect(self.toggle_password)
 
-    def toggle_password(self):
-        button = self.sender()
-        field = self.password_fields[button]
-
-        if field.echoMode() == QLineEdit.EchoMode.Password:
-            field.setEchoMode(QLineEdit.EchoMode.Normal)
-            button.setIcon(QIcon("images/eyes_closed.png"))
-        elif field.echoMode() == QLineEdit.EchoMode.Normal:
-            field.setEchoMode(QLineEdit.EchoMode.Password)
-            button.setIcon(QIcon("images/eyes_open.png"))
-
     def upload_audio(self):
         file_path, _ = QFileDialog.getOpenFileName(
             self,
@@ -86,6 +75,18 @@ class MainWindow(QMainWindow):
         if not valid:
             QMessageBox.warning(self, "Audio Upload Failed", result)
             return
+        extract_metadata(file_path, result)
+
+    def toggle_password(self):
+        button = self.sender()
+        field = self.password_fields[button]
+
+        if field.echoMode() == QLineEdit.EchoMode.Password:
+            field.setEchoMode(QLineEdit.EchoMode.Normal)
+            button.setIcon(QIcon("images/eyes_closed.png"))
+        elif field.echoMode() == QLineEdit.EchoMode.Normal:
+            field.setEchoMode(QLineEdit.EchoMode.Password)
+            button.setIcon(QIcon("images/eyes_open.png"))
 
     def verify_account(self):
         username = self.ui.line_username.text().strip()
