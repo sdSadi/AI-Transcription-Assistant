@@ -15,9 +15,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QHeaderView,
-    QLabel, QLineEdit, QMainWindow, QPushButton,
-    QSizePolicy, QSpacerItem, QStackedWidget, QTableWidget,
+from PySide6.QtWidgets import (QApplication, QComboBox, QFrame, QHBoxLayout,
+    QHeaderView, QLabel, QLineEdit, QListWidget,
+    QListWidgetItem, QMainWindow, QPushButton, QSizePolicy,
+    QSlider, QSpacerItem, QStackedWidget, QTableWidget,
     QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
     QWidget)
 import resource_rc
@@ -796,6 +797,580 @@ class Ui_MainWindow(object):
         self.btn_hideConfirm.setIcon(icon3)
         self.btn_hideConfirm.setIconSize(QSize(40, 40))
         self.stacked_main.addWidget(self.page_createAccount)
+        self.page_auidoWorkSpace = QWidget()
+        self.page_auidoWorkSpace.setObjectName(u"page_auidoWorkSpace")
+        self.page_auidoWorkSpace.setStyleSheet(u"/* PAGE */\n"
+"\n"
+"QWidget#page_audioWorkSpace {\n"
+"    background-color: #202020;\n"
+"    font-family: \"Segoe UI\";\n"
+"    color: #E0E0E0;\n"
+"}\n"
+"\n"
+"/* FRAMES */\n"
+"\n"
+"QFrame {\n"
+"    background-color: #252525;\n"
+"    border: 1px solid #353535;\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"/* LABELS */\n"
+"\n"
+"QLabel {\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"    color: #E0E0E0;\n"
+"    font-size: 13px;\n"
+"}\n"
+"\n"
+"QLabel#label_workspaceTitle {\n"
+"    font-size: 22px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
+"QLabel#label_queueTitle {\n"
+"    font-size: 16px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
+"QLabel#label_fileCount,\n"
+"QLabel#label_audioStatus {\n"
+"    font-size: 12px;\n"
+"    color: #A5A5A5;\n"
+"}\n"
+"\n"
+"QLabel#label_audioFilename {\n"
+"    font-size: 18px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
+"QLabel#label_playbackTime,\n"
+"QLabel#label_totalDuration {\n"
+"    font-size: 12px;\n"
+"    color: #A5A5A5;\n"
+"}\n"
+"\n"
+"/* GENERAL BUTTONS */\n"
+"\n"
+"QPushButton {\n"
+""
+                        "    background-color: #303030;\n"
+"    color: #E0E0E0;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 6px;\n"
+"    font-size: 13px;\n"
+"    font-weight: 500;\n"
+"}\n"
+"\n"
+"QPushButton:hover {\n"
+"    background-color: #414141;\n"
+"    border-color: #606060;\n"
+"}\n"
+"\n"
+"QPushButton:pressed {\n"
+"    background-color: #505050;\n"
+"}\n"
+"\n"
+"QPushButton:disabled {\n"
+"    background-color: #292929;\n"
+"    color: #666666;\n"
+"    border-color: #353535;\n"
+"}\n"
+"\n"
+"/* NAVIGATION ICONS */\n"
+"\n"
+"QPushButton#btn_backWorkspace {\n"
+"    qproperty-icon: url(:/images/audio_workspace_icons/back.png);\n"
+"    qproperty-iconSize: 20px 20px;\n"
+"}\n"
+"\n"
+"QPushButton#btn_addFiles {\n"
+"    qproperty-icon: url(:/images/audio_workspace_icons/add.png);\n"
+"    qproperty-iconSize: 18px 18px;\n"
+"}\n"
+"\n"
+"QPushButton#btn_removeSelected {\n"
+"    qproperty-icon: url(:/images/audio_workspace_icons/delete.png);\n"
+"    qproperty-iconSize: 16px 16px;\n"
+"}\n"
+"\n"
+"/* PLAYBACK BUTTONS */\n"
+"\n"
+"QPushButton"
+                        "#btn_playPause {\n"
+"    background-color: #505050;\n"
+"    color: #E0E0E0;\n"
+"    border: 1px solid #606060;\n"
+"    border-radius: 22px;\n"
+"    qproperty-icon: url(:/images/audio_workspace_icons/play.png);\n"
+"    qproperty-iconSize: 22px 22px;\n"
+"}\n"
+"\n"
+"QPushButton#btn_playPause:hover {\n"
+"    background-color: #656565;\n"
+"}\n"
+"\n"
+"QPushButton#btn_playPause:pressed {\n"
+"    background-color: #414141;\n"
+"}\n"
+"\n"
+"QPushButton#btn_stopAudio {\n"
+"    border-radius: 8px;\n"
+"    qproperty-icon: url(:/images/audio_workspace_icons/stop.png);\n"
+"    qproperty-iconSize: 16px 16px;\n"
+"}\n"
+"\n"
+"/* VOLUME ICON */\n"
+"\n"
+"QLabel#label_volumeIcon {\n"
+"    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);\n"
+"    qproperty-scaledContents: true;\n"
+"}\n"
+"\n"
+"/* DRAG AND DROP ICON */\n"
+"\n"
+"QLabel#label_dropIcon {\n"
+"    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);\n"
+"    qproperty-scaledContents: true;\n"
+"}\n"
+"\n"
+"/* SLIDERS */\n"
+"\n"
+"QSlider {\n"
+""
+                        "    background: transparent;\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"QSlider::groove:horizontal {\n"
+"    height: 4px;\n"
+"    background: #505050;\n"
+"    border-radius: 2px;\n"
+"}\n"
+"\n"
+"QSlider::sub-page:horizontal {\n"
+"    background: #C5C5C5;\n"
+"    border-radius: 2px;\n"
+"}\n"
+"\n"
+"QSlider::add-page:horizontal {\n"
+"    background: #505050;\n"
+"    border-radius: 2px;\n"
+"}\n"
+"\n"
+"QSlider::handle:horizontal {\n"
+"    background: #E0E0E0;\n"
+"    width: 12px;\n"
+"    height: 12px;\n"
+"    margin: -4px 0;\n"
+"    border-radius: 6px;\n"
+"}\n"
+"\n"
+"QSlider::handle:horizontal:hover {\n"
+"    background: #FFFFFF;\n"
+"}\n"
+"\n"
+"QSlider::handle:horizontal:pressed {\n"
+"    background: #A5A5A5;\n"
+"}\n"
+"\n"
+"/* METADATA CARDS */\n"
+"\n"
+"QFrame#frame_duration,\n"
+"QFrame#frame_fileSize,\n"
+"QFrame#frame_audioFormat,\n"
+"QFrame#frame_bitrate,\n"
+"QFrame#frame_sampleRate,\n"
+"QFrame#frame_channels {\n"
+"    background-color: #2C2C2C;\n"
+"    border: 1px solid #3D3D3D;\n"
+"    border-radius: 6px;\n"
+"}\n"
+"\n"
+""
+                        "QLabel#label_durationTitle,\n"
+"QLabel#label_sizeTitle,\n"
+"QLabel#label_formatTitle,\n"
+"QLabel#label_bitrateTitle,\n"
+"QLabel#label_sampleRateTitle,\n"
+"QLabel#label_channelsTitle {\n"
+"    color: #A5A5A5;\n"
+"    font-size: 12px;\n"
+"    font-weight: 400;\n"
+"}\n"
+"\n"
+"QLabel#label_audioDuration,\n"
+"QLabel#label_audioSize,\n"
+"QLabel#label_audioFormat,\n"
+"QLabel#label_audioBitrate,\n"
+"QLabel#label_audioSampleRate,\n"
+"QLabel#label_audioChannels {\n"
+"    color: #E0E0E0;\n"
+"    font-size: 20px;\n"
+"    font-weight: 500;\n"
+"}\n"
+"\n"
+"/* AUDIO FILE LIST */\n"
+"\n"
+"QListWidget {\n"
+"    background-color: #202020;\n"
+"    border: 1px solid #353535;\n"
+"    border-radius: 6px;\n"
+"    color: #E0E0E0;\n"
+"    font-size: 13px;\n"
+"    padding: 4px;\n"
+"    outline: none;\n"
+"}\n"
+"\n"
+"QListWidget::item {\n"
+"    background-color: #303030;\n"
+"    border-radius: 5px;\n"
+"    padding: 8px;\n"
+"    margin: 3px;\n"
+"    min-height: 44px;\n"
+"}\n"
+"\n"
+"QListWidget::item:hover {\n"
+"    background-color: #38383"
+                        "8;\n"
+"}\n"
+"\n"
+"QListWidget::item:selected {\n"
+"    background-color: #414141;\n"
+"    color: #FFFFFF;\n"
+"}\n"
+"\n"
+"/* SCROLLBAR */\n"
+"\n"
+"QScrollBar:vertical {\n"
+"    background: transparent;\n"
+"    width: 8px;\n"
+"    margin: 2px;\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical {\n"
+"    background: #505050;\n"
+"    border-radius: 3px;\n"
+"    min-height: 30px;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical:hover {\n"
+"    background: #707070;\n"
+"}\n"
+"\n"
+"QScrollBar::add-line:vertical,\n"
+"QScrollBar::sub-line:vertical {\n"
+"    height: 0px;\n"
+"}\n"
+"\n"
+"QScrollBar::add-page:vertical,\n"
+"QScrollBar::sub-page:vertical {\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"/* DRAG AND DROP */\n"
+"\n"
+"QFrame#frame_dropZone {\n"
+"    background-color: #202020;\n"
+"    border: 1px dashed #606060;\n"
+"    border-radius: 6px;\n"
+"}\n"
+"\n"
+"QLabel#label_dropIcon {\n"
+"    qproperty-pixmap: url(:/images/cloud_upload.png);\n"
+"    qproperty-scaledContents: true;\n"
+"}\n"
+"\n"
+"QLabel#label_dro"
+                        "pText {\n"
+"    color: #A5A5A5;\n"
+"    font-size: 12px;\n"
+"}\n"
+"\n"
+"/* WAVEFORM */\n"
+"\n"
+"QFrame#frame_waveform {\n"
+"    background-color: #202020;\n"
+"    border: 1px solid #353535;\n"
+"    border-radius: 6px;\n"
+"}\n"
+"\n"
+"/* LANGUAGE COMBO BOX */\n"
+"\n"
+"QComboBox {\n"
+"    background-color: #303030;\n"
+"    color: #E0E0E0;\n"
+"    border: 1px solid #505050;\n"
+"    border-radius: 6px;\n"
+"    padding: 6px 12px;\n"
+"    padding-right: 32px;\n"
+"    font-size: 13px;\n"
+"}\n"
+"\n"
+"QComboBox:hover {\n"
+"    background-color: #414141;\n"
+"}\n"
+"\n"
+"QComboBox::drop-down {\n"
+"    subcontrol-origin: border;\n"
+"    subcontrol-position: center right;\n"
+"    width: 28px;\n"
+"    border: none;\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"QComboBox QAbstractItemView {\n"
+"    background-color: #303030;\n"
+"    color: #E0E0E0;\n"
+"    border: 1px solid #505050;\n"
+"    selection-background-color: #505050;\n"
+"    selection-color: #FFFFFF;\n"
+"    outline: none;\n"
+"    padding: 4px;\n"
+"}\n"
+"\n"
+"QComb"
+                        "oBox::down-arrow {\n"
+"    image: url(:/images/drop_down.png);\n"
+"    width: 34px;\n"
+"    height: 34px;\n"
+"}\n"
+"\n"
+"/* TRANSCRIPTION BUTTON */\n"
+"\n"
+"QPushButton#btn_transcribe {\n"
+"    background-color: #E0E0E0;\n"
+"    color: #202020;\n"
+"    border: none;\n"
+"    border-radius: 6px;\n"
+"    font-size: 14px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
+"QPushButton#btn_transcribe:hover {\n"
+"    background-color: #FFFFFF;\n"
+"}\n"
+"\n"
+"QPushButton#btn_transcribe:pressed {\n"
+"    background-color: #B5B5B5;\n"
+"}\n"
+"\n"
+"QPushButton#btn_transcribe:disabled {\n"
+"    background-color: #353535;\n"
+"    color: #777777;\n"
+"}\n"
+"\n"
+"/* Volume icon */\n"
+"QLabel#label_volumeIcon {\n"
+"    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);\n"
+"    qproperty-scaledContents: true;\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"/* Drag and drop icon */\n"
+"QLabel#label_dropIcon {\n"
+"    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);\n"
+"    qproper"
+                        "ty-scaledContents: true;\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"/* Drag and drop instruction */\n"
+"QLabel#label_dropText {\n"
+"    color: #A5A5A5;\n"
+"    font-size: 12px;\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"}")
+        self.frame_header = QFrame(self.page_auidoWorkSpace)
+        self.frame_header.setObjectName(u"frame_header")
+        self.frame_header.setGeometry(QRect(20, 20, 968, 48))
+        self.frame_header.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_header.setFrameShadow(QFrame.Shadow.Raised)
+        self.btn_backWorkspace = QPushButton(self.frame_header)
+        self.btn_backWorkspace.setObjectName(u"btn_backWorkspace")
+        self.btn_backWorkspace.setGeometry(QRect(8, 8, 32, 32))
+        self.btn_backWorkspace.setStyleSheet(u"")
+        self.label_workspaceTitle = QLabel(self.frame_header)
+        self.label_workspaceTitle.setObjectName(u"label_workspaceTitle")
+        self.label_workspaceTitle.setGeometry(QRect(56, 5, 300, 32))
+        self.label_workspaceTitle.setStyleSheet(u"")
+        self.btn_addAudio = QPushButton(self.frame_header)
+        self.btn_addAudio.setObjectName(u"btn_addAudio")
+        self.btn_addAudio.setGeometry(QRect(826, 6, 132, 36))
+        self.btn_addAudio.setStyleSheet(u"")
+        self.frame_file_queue = QFrame(self.page_auidoWorkSpace)
+        self.frame_file_queue.setObjectName(u"frame_file_queue")
+        self.frame_file_queue.setGeometry(QRect(20, 84, 280, 546))
+        self.frame_file_queue.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_file_queue.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_queueTitle = QLabel(self.frame_file_queue)
+        self.label_queueTitle.setObjectName(u"label_queueTitle")
+        self.label_queueTitle.setGeometry(QRect(16, 16, 248, 26))
+        self.label_fileCount = QLabel(self.frame_file_queue)
+        self.label_fileCount.setObjectName(u"label_fileCount")
+        self.label_fileCount.setGeometry(QRect(16, 46, 248, 20))
+        self.list_audioFiles = QListWidget(self.frame_file_queue)
+        self.list_audioFiles.setObjectName(u"list_audioFiles")
+        self.list_audioFiles.setGeometry(QRect(16, 78, 248, 278))
+        self.frame_dropZone = QFrame(self.frame_file_queue)
+        self.frame_dropZone.setObjectName(u"frame_dropZone")
+        self.frame_dropZone.setGeometry(QRect(16, 372, 248, 80))
+        self.frame_dropZone.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_dropZone.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_dropText = QLabel(self.frame_dropZone)
+        self.label_dropText.setObjectName(u"label_dropText")
+        self.label_dropText.setGeometry(QRect(9, 48, 220, 20))
+        self.label_dropText.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.label_dropIcon = QLabel(self.frame_dropZone)
+        self.label_dropIcon.setObjectName(u"label_dropIcon")
+        self.label_dropIcon.setGeometry(QRect(108, 10, 32, 32))
+        self.btn_removeAudio = QPushButton(self.frame_file_queue)
+        self.btn_removeAudio.setObjectName(u"btn_removeAudio")
+        self.btn_removeAudio.setGeometry(QRect(16, 496, 248, 36))
+        self.frame_audio_player = QFrame(self.page_auidoWorkSpace)
+        self.frame_audio_player.setObjectName(u"frame_audio_player")
+        self.frame_audio_player.setGeometry(QRect(316, 84, 672, 260))
+        self.frame_audio_player.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_audio_player.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_audioFilename = QLabel(self.frame_audio_player)
+        self.label_audioFilename.setObjectName(u"label_audioFilename")
+        self.label_audioFilename.setGeometry(QRect(20, 12, 632, 30))
+        self.label_audioFilename.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.label_audioStatus = QLabel(self.frame_audio_player)
+        self.label_audioStatus.setObjectName(u"label_audioStatus")
+        self.label_audioStatus.setGeometry(QRect(20, 44, 632, 20))
+        self.frame_waveform = QFrame(self.frame_audio_player)
+        self.frame_waveform.setObjectName(u"frame_waveform")
+        self.frame_waveform.setGeometry(QRect(20, 72, 632, 80))
+        self.frame_waveform.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_waveform.setFrameShadow(QFrame.Shadow.Raised)
+        self.slider_audioProgress = QSlider(self.frame_audio_player)
+        self.slider_audioProgress.setObjectName(u"slider_audioProgress")
+        self.slider_audioProgress.setGeometry(QRect(20, 164, 632, 18))
+        self.slider_audioProgress.setOrientation(Qt.Orientation.Horizontal)
+        self.slider_volume = QSlider(self.frame_audio_player)
+        self.slider_volume.setObjectName(u"slider_volume")
+        self.slider_volume.setGeometry(QRect(532, 214, 120, 18))
+        self.slider_volume.setOrientation(Qt.Orientation.Horizontal)
+        self.label_playbackTime = QLabel(self.frame_audio_player)
+        self.label_playbackTime.setObjectName(u"label_playbackTime")
+        self.label_playbackTime.setGeometry(QRect(20, 184, 60, 18))
+        self.label_totalDuration = QLabel(self.frame_audio_player)
+        self.label_totalDuration.setObjectName(u"label_totalDuration")
+        self.label_totalDuration.setGeometry(QRect(592, 184, 60, 18))
+        self.btn_playPause = QPushButton(self.frame_audio_player)
+        self.btn_playPause.setObjectName(u"btn_playPause")
+        self.btn_playPause.setGeometry(QRect(314, 201, 44, 44))
+        self.btn_stopAudio = QPushButton(self.frame_audio_player)
+        self.btn_stopAudio.setObjectName(u"btn_stopAudio")
+        self.btn_stopAudio.setGeometry(QRect(372, 205, 36, 36))
+        self.label_volumeIcon = QLabel(self.frame_audio_player)
+        self.label_volumeIcon.setObjectName(u"label_volumeIcon")
+        self.label_volumeIcon.setGeometry(QRect(502, 212, 24, 24))
+        self.frame_metadata_card = QFrame(self.page_auidoWorkSpace)
+        self.frame_metadata_card.setObjectName(u"frame_metadata_card")
+        self.frame_metadata_card.setGeometry(QRect(316, 360, 672, 164))
+        self.frame_metadata_card.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_metadata_card.setFrameShadow(QFrame.Shadow.Raised)
+        self.frame_channels = QFrame(self.frame_metadata_card)
+        self.frame_channels.setObjectName(u"frame_channels")
+        self.frame_channels.setGeometry(QRect(453, 87, 200, 66))
+        self.frame_channels.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_channels.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_channelsTitle = QLabel(self.frame_channels)
+        self.label_channelsTitle.setObjectName(u"label_channelsTitle")
+        self.label_channelsTitle.setGeometry(QRect(12, 9, 176, 18))
+        self.label_channelsTitle.setStyleSheet(u"")
+        self.label_audioChannels = QLabel(self.frame_channels)
+        self.label_audioChannels.setObjectName(u"label_audioChannels")
+        self.label_audioChannels.setGeometry(QRect(12, 29, 176, 29))
+        self.label_audioChannels.setStyleSheet(u"")
+        self.frame_sampleRate = QFrame(self.frame_metadata_card)
+        self.frame_sampleRate.setObjectName(u"frame_sampleRate")
+        self.frame_sampleRate.setGeometry(QRect(237, 87, 200, 66))
+        self.frame_sampleRate.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_sampleRate.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_sampleRateTitle = QLabel(self.frame_sampleRate)
+        self.label_sampleRateTitle.setObjectName(u"label_sampleRateTitle")
+        self.label_sampleRateTitle.setGeometry(QRect(12, 9, 176, 18))
+        self.label_sampleRateTitle.setStyleSheet(u"")
+        self.label_audioSampleRate = QLabel(self.frame_sampleRate)
+        self.label_audioSampleRate.setObjectName(u"label_audioSampleRate")
+        self.label_audioSampleRate.setGeometry(QRect(12, 29, 176, 29))
+        self.label_audioSampleRate.setStyleSheet(u"")
+        self.frame_duration = QFrame(self.frame_metadata_card)
+        self.frame_duration.setObjectName(u"frame_duration")
+        self.frame_duration.setGeometry(QRect(21, 11, 200, 66))
+        self.frame_duration.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_duration.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_durationTitle = QLabel(self.frame_duration)
+        self.label_durationTitle.setObjectName(u"label_durationTitle")
+        self.label_durationTitle.setGeometry(QRect(12, 9, 176, 18))
+        self.label_durationTitle.setStyleSheet(u"")
+        self.label_audioDuration = QLabel(self.frame_duration)
+        self.label_audioDuration.setObjectName(u"label_audioDuration")
+        self.label_audioDuration.setGeometry(QRect(12, 29, 176, 28))
+        self.label_audioDuration.setStyleSheet(u"")
+        self.frame_bitrate = QFrame(self.frame_metadata_card)
+        self.frame_bitrate.setObjectName(u"frame_bitrate")
+        self.frame_bitrate.setGeometry(QRect(21, 87, 200, 66))
+        self.frame_bitrate.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_bitrate.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_bitrateTitle = QLabel(self.frame_bitrate)
+        self.label_bitrateTitle.setObjectName(u"label_bitrateTitle")
+        self.label_bitrateTitle.setGeometry(QRect(12, 9, 176, 18))
+        self.label_bitrateTitle.setStyleSheet(u"")
+        self.label_audioBitrate = QLabel(self.frame_bitrate)
+        self.label_audioBitrate.setObjectName(u"label_audioBitrate")
+        self.label_audioBitrate.setGeometry(QRect(12, 29, 176, 28))
+        self.label_audioBitrate.setStyleSheet(u"")
+        self.frame_fileSize = QFrame(self.frame_metadata_card)
+        self.frame_fileSize.setObjectName(u"frame_fileSize")
+        self.frame_fileSize.setGeometry(QRect(237, 11, 200, 66))
+        self.frame_fileSize.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_fileSize.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_sizeTitle = QLabel(self.frame_fileSize)
+        self.label_sizeTitle.setObjectName(u"label_sizeTitle")
+        self.label_sizeTitle.setGeometry(QRect(12, 9, 176, 18))
+        self.label_sizeTitle.setStyleSheet(u"")
+        self.label_audioSize = QLabel(self.frame_fileSize)
+        self.label_audioSize.setObjectName(u"label_audioSize")
+        self.label_audioSize.setGeometry(QRect(12, 29, 176, 28))
+        self.label_audioSize.setStyleSheet(u"")
+        self.frame_audioFormat = QFrame(self.frame_metadata_card)
+        self.frame_audioFormat.setObjectName(u"frame_audioFormat")
+        self.frame_audioFormat.setGeometry(QRect(453, 11, 200, 66))
+        self.frame_audioFormat.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_audioFormat.setFrameShadow(QFrame.Shadow.Raised)
+        self.label_formatTitle = QLabel(self.frame_audioFormat)
+        self.label_formatTitle.setObjectName(u"label_formatTitle")
+        self.label_formatTitle.setGeometry(QRect(12, 9, 176, 18))
+        self.label_formatTitle.setStyleSheet(u"")
+        self.label_audioFormat = QLabel(self.frame_audioFormat)
+        self.label_audioFormat.setObjectName(u"label_audioFormat")
+        self.label_audioFormat.setGeometry(QRect(12, 29, 176, 28))
+        self.label_audioFormat.setStyleSheet(u"")
+        self.frame_tarscription_controls = QFrame(self.page_auidoWorkSpace)
+        self.frame_tarscription_controls.setObjectName(u"frame_tarscription_controls")
+        self.frame_tarscription_controls.setGeometry(QRect(316, 540, 672, 90))
+        self.frame_tarscription_controls.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame_tarscription_controls.setFrameShadow(QFrame.Shadow.Raised)
+        self.combo_addLanguage = QComboBox(self.frame_tarscription_controls)
+        self.combo_addLanguage.addItem("")
+        self.combo_addLanguage.setObjectName(u"combo_addLanguage")
+        self.combo_addLanguage.setGeometry(QRect(20, 30, 200, 42))
+        self.label_language = QLabel(self.frame_tarscription_controls)
+        self.label_language.setObjectName(u"label_language")
+        self.label_language.setGeometry(QRect(20, 8, 200, 18))
+        self.btn_transcibe = QPushButton(self.frame_tarscription_controls)
+        self.btn_transcibe.setObjectName(u"btn_transcibe")
+        self.btn_transcibe.setGeometry(QRect(236, 30, 416, 42))
+        self.stacked_main.addWidget(self.page_auidoWorkSpace)
 
         self.horizontalLayout.addWidget(self.stacked_main)
 
@@ -803,7 +1378,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.stacked_main.setCurrentIndex(2)
+        self.stacked_main.setCurrentIndex(4)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -864,5 +1439,36 @@ class Ui_MainWindow(object):
         self.label_errorMessageRegister.setText("")
         self.btn_hideNewPassword.setText("")
         self.btn_hideConfirm.setText("")
+        self.btn_backWorkspace.setText("")
+        self.label_workspaceTitle.setText(QCoreApplication.translate("MainWindow", u"Audio Workspace", None))
+        self.btn_addAudio.setText(QCoreApplication.translate("MainWindow", u"+    Add Files", None))
+        self.label_queueTitle.setText(QCoreApplication.translate("MainWindow", u"Audio Files", None))
+        self.label_fileCount.setText("")
+        self.label_dropText.setText(QCoreApplication.translate("MainWindow", u"Drag and drop audio files here", None))
+        self.label_dropIcon.setText("")
+        self.btn_removeAudio.setText(QCoreApplication.translate("MainWindow", u"Remove selected", None))
+        self.label_audioFilename.setText(QCoreApplication.translate("MainWindow", u"File name", None))
+        self.label_audioStatus.setText("")
+        self.label_playbackTime.setText(QCoreApplication.translate("MainWindow", u"00:00", None))
+        self.label_totalDuration.setText(QCoreApplication.translate("MainWindow", u"03:00", None))
+        self.btn_playPause.setText("")
+        self.btn_stopAudio.setText("")
+        self.label_volumeIcon.setText("")
+        self.label_channelsTitle.setText(QCoreApplication.translate("MainWindow", u"Channels", None))
+        self.label_audioChannels.setText(QCoreApplication.translate("MainWindow", u"_____", None))
+        self.label_sampleRateTitle.setText(QCoreApplication.translate("MainWindow", u"Sample rate", None))
+        self.label_audioSampleRate.setText(QCoreApplication.translate("MainWindow", u"_____", None))
+        self.label_durationTitle.setText(QCoreApplication.translate("MainWindow", u"Duration", None))
+        self.label_audioDuration.setText(QCoreApplication.translate("MainWindow", u"_____", None))
+        self.label_bitrateTitle.setText(QCoreApplication.translate("MainWindow", u"Bitrate", None))
+        self.label_audioBitrate.setText(QCoreApplication.translate("MainWindow", u"_____", None))
+        self.label_sizeTitle.setText(QCoreApplication.translate("MainWindow", u"File Size", None))
+        self.label_audioSize.setText(QCoreApplication.translate("MainWindow", u"_____", None))
+        self.label_formatTitle.setText(QCoreApplication.translate("MainWindow", u"Format", None))
+        self.label_audioFormat.setText(QCoreApplication.translate("MainWindow", u"_____", None))
+        self.combo_addLanguage.setItemText(0, QCoreApplication.translate("MainWindow", u"Auto Detect", None))
+
+        self.label_language.setText(QCoreApplication.translate("MainWindow", u"Language", None))
+        self.btn_transcibe.setText(QCoreApplication.translate("MainWindow", u"Start Transcription", None))
     # retranslateUi
 

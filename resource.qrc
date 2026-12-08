@@ -1,5 +1,16 @@
 <RCC>
   <qresource>
+    <file>images/audio_workspace_icons/back.png</file>
+    <file>images/audio_workspace_icons/add.png</file>
+    <file>images/audio_workspace_icons/audio_file.png</file>
+    <file>images/audio_workspace_icons/cloud_upload.png</file>
+    <file>images/audio_workspace_icons/delete.png</file>
+    <file>images/audio_workspace_icons/mute.png</file>
+    <file>images/audio_workspace_icons/pause.png</file>
+    <file>images/audio_workspace_icons/play.png</file>
+    <file>images/audio_workspace_icons/stop.png</file>
+    <file>images/audio_workspace_icons/volume.png</file>
+    <file>images/drop_down.png</file>
     <file>images/eyes_closed.png</file>
     <file>images/eyes_open.png</file>
     <file>images/app_Icon.png</file>

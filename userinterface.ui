@@ -52,7 +52,7 @@
        <string notr="true">background-color: rgb(28, 28, 28);</string>
       </property>
       <property name="currentIndex">
-       <number>2</number>
+       <number>4</number>
       </property>
       <widget class="QWidget" name="page_main">
        <property name="styleSheet">
@@ -1660,6 +1660,1076 @@ QPushButton:enabled:hover {
            <width>40</width>
            <height>40</height>
           </size>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="page_auidoWorkSpace">
+       <property name="styleSheet">
+        <string notr="true">/* PAGE */
+
+QWidget#page_audioWorkSpace {
+    background-color: #202020;
+    font-family: &quot;Segoe UI&quot;;
+    color: #E0E0E0;
+}
+
+/* FRAMES */
+
+QFrame {
+    background-color: #252525;
+    border: 1px solid #353535;
+    border-radius: 8px;
+}
+
+/* LABELS */
+
+QLabel {
+    background: transparent;
+    border: none;
+    color: #E0E0E0;
+    font-size: 13px;
+}
+
+QLabel#label_workspaceTitle {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+QLabel#label_queueTitle {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel#label_fileCount,
+QLabel#label_audioStatus {
+    font-size: 12px;
+    color: #A5A5A5;
+}
+
+QLabel#label_audioFilename {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+QLabel#label_playbackTime,
+QLabel#label_totalDuration {
+    font-size: 12px;
+    color: #A5A5A5;
+}
+
+/* GENERAL BUTTONS */
+
+QPushButton {
+    background-color: #303030;
+    color: #E0E0E0;
+    border: 1px solid #505050;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #414141;
+    border-color: #606060;
+}
+
+QPushButton:pressed {
+    background-color: #505050;
+}
+
+QPushButton:disabled {
+    background-color: #292929;
+    color: #666666;
+    border-color: #353535;
+}
+
+/* NAVIGATION ICONS */
+
+QPushButton#btn_backWorkspace {
+    qproperty-icon: url(:/images/audio_workspace_icons/back.png);
+    qproperty-iconSize: 20px 20px;
+}
+
+QPushButton#btn_addFiles {
+    qproperty-icon: url(:/images/audio_workspace_icons/add.png);
+    qproperty-iconSize: 18px 18px;
+}
+
+QPushButton#btn_removeSelected {
+    qproperty-icon: url(:/images/audio_workspace_icons/delete.png);
+    qproperty-iconSize: 16px 16px;
+}
+
+/* PLAYBACK BUTTONS */
+
+QPushButton#btn_playPause {
+    background-color: #505050;
+    color: #E0E0E0;
+    border: 1px solid #606060;
+    border-radius: 22px;
+    qproperty-icon: url(:/images/audio_workspace_icons/play.png);
+    qproperty-iconSize: 22px 22px;
+}
+
+QPushButton#btn_playPause:hover {
+    background-color: #656565;
+}
+
+QPushButton#btn_playPause:pressed {
+    background-color: #414141;
+}
+
+QPushButton#btn_stopAudio {
+    border-radius: 8px;
+    qproperty-icon: url(:/images/audio_workspace_icons/stop.png);
+    qproperty-iconSize: 16px 16px;
+}
+
+/* VOLUME ICON */
+
+QLabel#label_volumeIcon {
+    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);
+    qproperty-scaledContents: true;
+}
+
+/* DRAG AND DROP ICON */
+
+QLabel#label_dropIcon {
+    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);
+    qproperty-scaledContents: true;
+}
+
+/* SLIDERS */
+
+QSlider {
+    background: transparent;
+    border: none;
+}
+
+QSlider::groove:horizontal {
+    height: 4px;
+    background: #505050;
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal {
+    background: #C5C5C5;
+    border-radius: 2px;
+}
+
+QSlider::add-page:horizontal {
+    background: #505050;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    background: #E0E0E0;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+    border-radius: 6px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #FFFFFF;
+}
+
+QSlider::handle:horizontal:pressed {
+    background: #A5A5A5;
+}
+
+/* METADATA CARDS */
+
+QFrame#frame_duration,
+QFrame#frame_fileSize,
+QFrame#frame_audioFormat,
+QFrame#frame_bitrate,
+QFrame#frame_sampleRate,
+QFrame#frame_channels {
+    background-color: #2C2C2C;
+    border: 1px solid #3D3D3D;
+    border-radius: 6px;
+}
+
+QLabel#label_durationTitle,
+QLabel#label_sizeTitle,
+QLabel#label_formatTitle,
+QLabel#label_bitrateTitle,
+QLabel#label_sampleRateTitle,
+QLabel#label_channelsTitle {
+    color: #A5A5A5;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+QLabel#label_audioDuration,
+QLabel#label_audioSize,
+QLabel#label_audioFormat,
+QLabel#label_audioBitrate,
+QLabel#label_audioSampleRate,
+QLabel#label_audioChannels {
+    color: #E0E0E0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* AUDIO FILE LIST */
+
+QListWidget {
+    background-color: #202020;
+    border: 1px solid #353535;
+    border-radius: 6px;
+    color: #E0E0E0;
+    font-size: 13px;
+    padding: 4px;
+    outline: none;
+}
+
+QListWidget::item {
+    background-color: #303030;
+    border-radius: 5px;
+    padding: 8px;
+    margin: 3px;
+    min-height: 44px;
+}
+
+QListWidget::item:hover {
+    background-color: #383838;
+}
+
+QListWidget::item:selected {
+    background-color: #414141;
+    color: #FFFFFF;
+}
+
+/* SCROLLBAR */
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background: #505050;
+    border-radius: 3px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #707070;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+/* DRAG AND DROP */
+
+QFrame#frame_dropZone {
+    background-color: #202020;
+    border: 1px dashed #606060;
+    border-radius: 6px;
+}
+
+QLabel#label_dropIcon {
+    qproperty-pixmap: url(:/images/cloud_upload.png);
+    qproperty-scaledContents: true;
+}
+
+QLabel#label_dropText {
+    color: #A5A5A5;
+    font-size: 12px;
+}
+
+/* WAVEFORM */
+
+QFrame#frame_waveform {
+    background-color: #202020;
+    border: 1px solid #353535;
+    border-radius: 6px;
+}
+
+/* LANGUAGE COMBO BOX */
+
+QComboBox {
+    background-color: #303030;
+    color: #E0E0E0;
+    border: 1px solid #505050;
+    border-radius: 6px;
+    padding: 6px 12px;
+    padding-right: 32px;
+    font-size: 13px;
+}
+
+QComboBox:hover {
+    background-color: #414141;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: border;
+    subcontrol-position: center right;
+    width: 28px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #303030;
+    color: #E0E0E0;
+    border: 1px solid #505050;
+    selection-background-color: #505050;
+    selection-color: #FFFFFF;
+    outline: none;
+    padding: 4px;
+}
+
+QComboBox::down-arrow {
+    image: url(:/images/drop_down.png);
+    width: 34px;
+    height: 34px;
+}
+
+/* TRANSCRIPTION BUTTON */
+
+QPushButton#btn_transcribe {
+    background-color: #E0E0E0;
+    color: #202020;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton#btn_transcribe:hover {
+    background-color: #FFFFFF;
+}
+
+QPushButton#btn_transcribe:pressed {
+    background-color: #B5B5B5;
+}
+
+QPushButton#btn_transcribe:disabled {
+    background-color: #353535;
+    color: #777777;
+}
+
+/* Volume icon */
+QLabel#label_volumeIcon {
+    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);
+    qproperty-scaledContents: true;
+    background: transparent;
+    border: none;
+}
+
+/* Drag and drop icon */
+QLabel#label_dropIcon {
+    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);
+    qproperty-scaledContents: true;
+    background: transparent;
+    border: none;
+}
+
+/* Drag and drop instruction */
+QLabel#label_dropText {
+    color: #A5A5A5;
+    font-size: 12px;
+    background: transparent;
+    border: none;
+}</string>
+       </property>
+       <widget class="QFrame" name="frame_header">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>20</y>
+          <width>968</width>
+          <height>48</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QPushButton" name="btn_backWorkspace">
+         <property name="geometry">
+          <rect>
+           <x>8</x>
+           <y>8</y>
+           <width>32</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_workspaceTitle">
+         <property name="geometry">
+          <rect>
+           <x>56</x>
+           <y>5</y>
+           <width>300</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="text">
+          <string>Audio Workspace</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_addAudio">
+         <property name="geometry">
+          <rect>
+           <x>826</x>
+           <y>6</y>
+           <width>132</width>
+           <height>36</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="text">
+          <string>+    Add Files</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="frame_file_queue">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>84</y>
+          <width>280</width>
+          <height>546</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="label_queueTitle">
+         <property name="geometry">
+          <rect>
+           <x>16</x>
+           <y>16</y>
+           <width>248</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Audio Files</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_fileCount">
+         <property name="geometry">
+          <rect>
+           <x>16</x>
+           <y>46</y>
+           <width>248</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+        <widget class="QListWidget" name="list_audioFiles">
+         <property name="geometry">
+          <rect>
+           <x>16</x>
+           <y>78</y>
+           <width>248</width>
+           <height>278</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QFrame" name="frame_dropZone">
+         <property name="geometry">
+          <rect>
+           <x>16</x>
+           <y>372</y>
+           <width>248</width>
+           <height>80</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_dropText">
+          <property name="geometry">
+           <rect>
+            <x>9</x>
+            <y>48</y>
+            <width>220</width>
+            <height>20</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Drag and drop audio files here</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_dropIcon">
+          <property name="geometry">
+           <rect>
+            <x>108</x>
+            <y>10</y>
+            <width>32</width>
+            <height>32</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QPushButton" name="btn_removeAudio">
+         <property name="geometry">
+          <rect>
+           <x>16</x>
+           <y>496</y>
+           <width>248</width>
+           <height>36</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Remove selected</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="frame_audio_player">
+        <property name="geometry">
+         <rect>
+          <x>316</x>
+          <y>84</y>
+          <width>672</width>
+          <height>260</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="label_audioFilename">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>12</y>
+           <width>632</width>
+           <height>30</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>File name</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_audioStatus">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>44</y>
+           <width>632</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+        <widget class="QFrame" name="frame_waveform">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>72</y>
+           <width>632</width>
+           <height>80</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+        </widget>
+        <widget class="QSlider" name="slider_audioProgress">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>164</y>
+           <width>632</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+        <widget class="QSlider" name="slider_volume">
+         <property name="geometry">
+          <rect>
+           <x>532</x>
+           <y>214</y>
+           <width>120</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_playbackTime">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>184</y>
+           <width>60</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>00:00</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_totalDuration">
+         <property name="geometry">
+          <rect>
+           <x>592</x>
+           <y>184</y>
+           <width>60</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>03:00</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_playPause">
+         <property name="geometry">
+          <rect>
+           <x>314</x>
+           <y>201</y>
+           <width>44</width>
+           <height>44</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_stopAudio">
+         <property name="geometry">
+          <rect>
+           <x>372</x>
+           <y>205</y>
+           <width>36</width>
+           <height>36</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_volumeIcon">
+         <property name="geometry">
+          <rect>
+           <x>502</x>
+           <y>212</y>
+           <width>24</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="frame_metadata_card">
+        <property name="geometry">
+         <rect>
+          <x>316</x>
+          <y>360</y>
+          <width>672</width>
+          <height>164</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QFrame" name="frame_channels">
+         <property name="geometry">
+          <rect>
+           <x>453</x>
+           <y>87</y>
+           <width>200</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_channelsTitle">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>9</y>
+            <width>176</width>
+            <height>18</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>Channels</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_audioChannels">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>29</y>
+            <width>176</width>
+            <height>29</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>_____</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QFrame" name="frame_sampleRate">
+         <property name="geometry">
+          <rect>
+           <x>237</x>
+           <y>87</y>
+           <width>200</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_sampleRateTitle">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>9</y>
+            <width>176</width>
+            <height>18</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>Sample rate</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_audioSampleRate">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>29</y>
+            <width>176</width>
+            <height>29</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>_____</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QFrame" name="frame_duration">
+         <property name="geometry">
+          <rect>
+           <x>21</x>
+           <y>11</y>
+           <width>200</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_durationTitle">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>9</y>
+            <width>176</width>
+            <height>18</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>Duration</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_audioDuration">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>29</y>
+            <width>176</width>
+            <height>28</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>_____</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QFrame" name="frame_bitrate">
+         <property name="geometry">
+          <rect>
+           <x>21</x>
+           <y>87</y>
+           <width>200</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_bitrateTitle">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>9</y>
+            <width>176</width>
+            <height>18</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>Bitrate</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_audioBitrate">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>29</y>
+            <width>176</width>
+            <height>28</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>_____</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QFrame" name="frame_fileSize">
+         <property name="geometry">
+          <rect>
+           <x>237</x>
+           <y>11</y>
+           <width>200</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_sizeTitle">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>9</y>
+            <width>176</width>
+            <height>18</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>File Size</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_audioSize">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>29</y>
+            <width>176</width>
+            <height>28</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>_____</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QFrame" name="frame_audioFormat">
+         <property name="geometry">
+          <rect>
+           <x>453</x>
+           <y>11</y>
+           <width>200</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <widget class="QLabel" name="label_formatTitle">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>9</y>
+            <width>176</width>
+            <height>18</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>Format</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_audioFormat">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>29</y>
+            <width>176</width>
+            <height>28</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"/>
+          </property>
+          <property name="text">
+           <string>_____</string>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="frame_tarscription_controls">
+        <property name="geometry">
+         <rect>
+          <x>316</x>
+          <y>540</y>
+          <width>672</width>
+          <height>90</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QComboBox" name="combo_addLanguage">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>30</y>
+           <width>200</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <item>
+          <property name="text">
+           <string>Auto Detect</string>
+          </property>
+         </item>
+        </widget>
+        <widget class="QLabel" name="label_language">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>8</y>
+           <width>200</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Language</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_transcibe">
+         <property name="geometry">
+          <rect>
+           <x>236</x>
+           <y>30</y>
+           <width>416</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Start Transcription</string>
          </property>
         </widget>
        </widget>

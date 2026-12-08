@@ -50,8 +50,6 @@ class MainWindow(QMainWindow):
         self.ui.btn_signIn.clicked.connect(self.verify_account)
 
         # Interactive Input Buttons
-        self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
-
         self.password_fields = {
             self.ui.btn_hidePassword: self.ui.line_password,
             self.ui.btn_hideNewPassword: self.ui.line_newPassword,
@@ -59,6 +57,8 @@ class MainWindow(QMainWindow):
         }
         for button in self.password_fields:
             button.clicked.connect(self.toggle_password)
+
+        self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
 
     def upload_audio(self):
         file_path, _ = QFileDialog.getOpenFileName(
@@ -75,7 +75,9 @@ class MainWindow(QMainWindow):
         if not valid:
             QMessageBox.warning(self, "Audio Upload Failed", result)
             return
-        extract_metadata(file_path, result)
+
+        metadata = extract_metadata(file_path, result)
+        print(metadata)
 
     def toggle_password(self):
         button = self.sender()
