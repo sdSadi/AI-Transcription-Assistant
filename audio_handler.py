@@ -9,8 +9,8 @@ def extract_metadata(file_path, audio):
     duration = format_duration(audio.info.length)
     audio_size = format_file_size(path.stat().st_size)
     audio_format = path.suffix.upper().lstrip(".")
-    bitrate = getattr(audio.info, "bitrate", None)
-    sample_rate = getattr(audio.info, "sample_rate", None)
+    bitrate = format_bitrate(getattr(audio.info, "bitrate", None))
+    sample_rate = format_sample_rate(getattr(audio.info, "sample_rate", None))
     channels = getattr(audio.info, "channels", None)
 
     metadata = {
@@ -24,6 +24,22 @@ def extract_metadata(file_path, audio):
     }
 
     return metadata
+
+
+def format_sample_rate(sample_rate):
+    if sample_rate is None:
+        return "_____"
+
+    return f"{sample_rate} Hz"
+
+
+def format_bitrate(bitrate):
+    if bitrate is None:
+        return "_____"
+
+    formatted_bitrate = bitrate / 1000
+
+    return f"{formatted_bitrate:.0f} kbps"
 
 
 def format_duration(duration):

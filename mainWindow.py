@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QMainWindow, QFileDialog, QLineEdit, QMessageBox
 from PySide6.QtGui import QIcon
+from pathlib import Path
 from ui_userInterface import (
     Ui_MainWindow,
 )  # Import the UI class generated from Qt Designer
@@ -77,7 +78,22 @@ class MainWindow(QMainWindow):
             return
 
         metadata = extract_metadata(file_path, result)
-        print(metadata)
+
+        self.display_text(metadata)
+
+    def display_text(self, metadata):
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_auidoWorkSpace)
+
+        self.ui.label_audioFilename.setText(Path(metadata["filename"]).stem)
+        self.ui.label_audioStatus.setText("Audio Loaded")
+        self.ui.label_totalDuration.setText(metadata["duration"])
+        self.ui.label_audioStatus.setStyleSheet("color: #35b84b;")
+        self.ui.label_audioDuration.setText(metadata["duration"])
+        self.ui.label_audioSize.setText(metadata["size"])
+        self.ui.label_audioFormat.setText(metadata["audio_format"])
+        self.ui.label_audioBitrate.setText(metadata["bitrate"])
+        self.ui.label_audioSampleRate.setText(metadata["sample_rate"])
+        self.ui.label_audioChannels.setText(str(metadata["channels"]))
 
     def toggle_password(self):
         button = self.sender()
