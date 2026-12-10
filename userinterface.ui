@@ -1780,12 +1780,6 @@ QPushButton#btn_playPause:pressed {
     background-color: #414141;
 }
 
-QPushButton#btn_stopAudio {
-    border-radius: 8px;
-    qproperty-icon: url(:/images/audio_workspace_icons/stop.png);
-    qproperty-iconSize: 16px 16px;
-}
-
 /* VOLUME ICON */
 
 QLabel#label_volumeIcon {
@@ -2331,6 +2325,9 @@ QLabel#label_dropText {
          <property name="text">
           <string>03:00</string>
          </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
         </widget>
         <widget class="QPushButton" name="btn_playPause">
          <property name="geometry">
@@ -2339,19 +2336,6 @@ QLabel#label_dropText {
            <y>201</y>
            <width>44</width>
            <height>44</height>
-          </rect>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-        <widget class="QPushButton" name="btn_stopAudio">
-         <property name="geometry">
-          <rect>
-           <x>372</x>
-           <y>205</y>
-           <width>36</width>
-           <height>36</height>
           </rect>
          </property>
          <property name="text">

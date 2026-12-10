@@ -1,10 +1,11 @@
 from PySide6.QtWidgets import QMainWindow, QFileDialog, QLineEdit, QMessageBox
+from PySide6.QtCore import QUrl
 from PySide6.QtGui import QIcon
+from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from pathlib import Path
 from ui_userInterface import (
     Ui_MainWindow,
 )  # Import the UI class generated from Qt Designer
-from PySide6.QtCore import QTimer  # Import Qt features
 from animations import AnimationManager
 from account_handler import (
     password_check,
@@ -15,7 +16,7 @@ from database import (
     insert_login,
     find_account,
 )  # Import the injection function to add login details to database
-from audio_handler import validate_audio, extract_metadata
+from audio_handler import validate_audio, extract_metadata, format_duration
 
 
 # A custom main window that inherits from QMainWindow
@@ -31,7 +32,6 @@ class MainWindow(QMainWindow):
         self.animation_manager = AnimationManager(self.ui)
 
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
-        QTimer.singleShot(0, self.ui.line_username.setFocus)
 
         self.active_user_id = None
 
@@ -60,6 +60,57 @@ class MainWindow(QMainWindow):
             button.clicked.connect(self.toggle_password)
 
         self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
+        self.ui.btn_backWorkspace.clicked.connect(self.open_mainWindow)
+
+        # Create the media player and connect it to an audio output.
+        self.preview_player = QMediaPlayer(self)
+        self.preview_output = QAudioOutput(self)
+        self.preview_player.setAudioOutput(self.preview_output)
+
+        # Start playback when user clicks the Play button.
+        self.ui.btn_playPause.clicked.connect(self.toggle_playback)
+        self.preview_player.durationChanged.connect(self.seek_duration)
+        self.preview_player.positionChanged.connect(self.update_slider_progress)
+        self.ui.slider_audioProgress.sliderReleased.connect(self.change_progress)
+        self.preview_player.mediaStatusChanged.connect(self.audio_ended)
+
+    def audio_ended(self, status):
+        if status == QMediaPlayer.MediaStatus.EndOfMedia:
+            self.ui.btn_playPause.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/play.png);"
+            )
+
+    def change_progress(self):
+        position_ms = self.ui.slider_audioProgress.sliderPosition()
+        self.preview_player.setPosition(position_ms)
+
+    def update_slider_progress(self, new_position):
+        if not self.ui.slider_audioProgress.isSliderDown():
+            self.ui.slider_audioProgress.setValue(new_position)
+
+            current_duration = format_duration(new_position // 1000)
+            self.ui.label_playbackTime.setText(str(current_duration))
+
+    def seek_duration(self, duration_ms):
+        self.ui.slider_audioProgress.setRange(0, duration_ms)
+
+    def toggle_playback(self):
+        state = self.preview_player.playbackState()
+        if state == QMediaPlayer.PlaybackState.StoppedState:
+            self.preview_player.play()
+            self.ui.btn_playPause.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/pause.png);"
+            )
+        elif state == QMediaPlayer.PlaybackState.PausedState:
+            self.preview_player.play()
+            self.ui.btn_playPause.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/pause.png);"
+            )
+        elif state == QMediaPlayer.PlaybackState.PlayingState:
+            self.preview_player.pause()
+            self.ui.btn_playPause.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/play.png);"
+            )
 
     def upload_audio(self):
         file_path, _ = QFileDialog.getOpenFileName(
@@ -79,6 +130,7 @@ class MainWindow(QMainWindow):
 
         metadata = extract_metadata(file_path, result)
 
+        self.preview_player.setSource(QUrl.fromLocalFile(file_path))
         self.display_text(metadata)
 
     def display_text(self, metadata):
