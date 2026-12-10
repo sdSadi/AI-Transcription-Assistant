@@ -45,6 +45,7 @@ class MainWindow(QMainWindow):
         self.ui.btn_logout.clicked.connect(self.open_login)
         self.ui.btn_createAccount.clicked.connect(self.open_createAccount)
         self.ui.btn_backLogin.clicked.connect(self.open_login)
+        self.ui.btn_backWorkspace.clicked.connect(self.close_workspace)
 
         # Account Handling
         self.ui.btn_submitResgistration.clicked.connect(self.register_account)
@@ -60,7 +61,6 @@ class MainWindow(QMainWindow):
             button.clicked.connect(self.toggle_password)
 
         self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
-        self.ui.btn_backWorkspace.clicked.connect(self.open_mainWindow)
 
         # Create the media player and connect it to an audio output.
         self.preview_player = QMediaPlayer(self)
@@ -73,6 +73,21 @@ class MainWindow(QMainWindow):
         self.preview_player.positionChanged.connect(self.update_slider_progress)
         self.ui.slider_audioProgress.sliderReleased.connect(self.change_progress)
         self.preview_player.mediaStatusChanged.connect(self.audio_ended)
+
+        self.ui.slider_volume.setRange(0, 100)
+        self.ui.slider_volume.setValue(50)
+        self.ui.slider_volume.valueChanged.connect(self.change_volume)
+
+    def change_volume(self, value):
+        if value == 0:
+            self.ui.label_volumeIcon.setStyleSheet(
+                "qproperty-pixmap: url(:/images/audio_workspace_icons/mute.png);"
+            )
+        else:
+            self.ui.label_volumeIcon.setStyleSheet(
+                "qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);"
+            )
+        self.preview_output.setVolume(value / 100)
 
     def audio_ended(self, status):
         if status == QMediaPlayer.MediaStatus.EndOfMedia:
@@ -89,27 +104,22 @@ class MainWindow(QMainWindow):
             self.ui.slider_audioProgress.setValue(new_position)
 
             current_duration = format_duration(new_position // 1000)
-            self.ui.label_playbackTime.setText(str(current_duration))
+            self.ui.label_playbackTime.setText(current_duration)
 
     def seek_duration(self, duration_ms):
         self.ui.slider_audioProgress.setRange(0, duration_ms)
 
     def toggle_playback(self):
         state = self.preview_player.playbackState()
-        if state == QMediaPlayer.PlaybackState.StoppedState:
-            self.preview_player.play()
-            self.ui.btn_playPause.setStyleSheet(
-                "qproperty-icon: url(:/images/audio_workspace_icons/pause.png);"
-            )
-        elif state == QMediaPlayer.PlaybackState.PausedState:
-            self.preview_player.play()
-            self.ui.btn_playPause.setStyleSheet(
-                "qproperty-icon: url(:/images/audio_workspace_icons/pause.png);"
-            )
-        elif state == QMediaPlayer.PlaybackState.PlayingState:
+        if state == QMediaPlayer.PlaybackState.PlayingState:
             self.preview_player.pause()
             self.ui.btn_playPause.setStyleSheet(
                 "qproperty-icon: url(:/images/audio_workspace_icons/play.png);"
+            )
+        else:
+            self.preview_player.play()
+            self.ui.btn_playPause.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/pause.png);"
             )
 
     def upload_audio(self):
@@ -202,6 +212,13 @@ class MainWindow(QMainWindow):
 
             self.ui.label_currentUser.setText(username)
             self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
+
+    def close_workspace(self):
+        self.preview_player.setSource(QUrl())
+        self.ui.btn_playPause.setStyleSheet(
+            "qproperty-icon: url(:/images/audio_workspace_icons/play.png);"
+        )
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
     def open_createAccount(self):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_createAccount)
