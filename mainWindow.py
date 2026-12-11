@@ -77,6 +77,7 @@ class MainWindow(QMainWindow):
         self.ui.slider_volume.setRange(0, 100)
         self.ui.slider_volume.setValue(50)
         self.ui.slider_volume.valueChanged.connect(self.change_volume)
+        self.previous_volume = 50
 
         self.ui.btn_mute.clicked.connect(self.toggle_mute)
 
@@ -86,18 +87,25 @@ class MainWindow(QMainWindow):
                 "qproperty-icon: url(:/images/audio_workspace_icons/volume.png);"
             )
             self.preview_output.setMuted(False)
+            self.ui.slider_volume.setValue(self.previous_volume)
         else:
             self.ui.btn_mute.setStyleSheet(
                 "qproperty-icon: url(:/images/audio_workspace_icons/mute.png);"
             )
             self.preview_output.setMuted(True)
+            self.ui.slider_volume.setValue(0)
 
     def change_volume(self, value):
         if value == 0:
+            if not self.preview_output.isMuted():
+                self.previous_volume = 50
+            self.preview_output.setMuted(True)
             self.ui.btn_mute.setStyleSheet(
                 "qproperty-icon: url(:/images/audio_workspace_icons/mute.png);"
             )
         else:
+            self.previous_volume = value
+            self.preview_output.setMuted(False)
             self.ui.btn_mute.setStyleSheet(
                 "qproperty-icon: url(:/images/audio_workspace_icons/volume.png);"
             )
@@ -231,6 +239,12 @@ class MainWindow(QMainWindow):
         self.preview_player.setSource(QUrl())
         self.ui.btn_playPause.setStyleSheet(
             "qproperty-icon: url(:/images/audio_workspace_icons/play.png);"
+        )
+        self.previous_volume = 50
+        self.preview_output.setMuted(False)
+        self.ui.slider_volume.setValue(self.previous_volume)
+        self.ui.btn_mute.setStyleSheet(
+            "qproperty-icon: url(:/images/audio_workspace_icons/volume.png);"
         )
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
