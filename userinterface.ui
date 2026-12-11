@@ -1668,7 +1668,7 @@ QPushButton:enabled:hover {
        <property name="styleSheet">
         <string notr="true">/* PAGE */
 
-QWidget#page_audioWorkSpace {
+QWidget#page_auidoWorkSpace {
     background-color: #202020;
     font-family: &quot;Segoe UI&quot;;
     color: #E0E0E0;
@@ -1751,12 +1751,12 @@ QPushButton#btn_backWorkspace {
     qproperty-iconSize: 20px 20px;
 }
 
-QPushButton#btn_addFiles {
+QPushButton#btn_addAudio {
     qproperty-icon: url(:/images/audio_workspace_icons/add.png);
     qproperty-iconSize: 18px 18px;
 }
 
-QPushButton#btn_removeSelected {
+QPushButton#btn_removeAudio {
     qproperty-icon: url(:/images/audio_workspace_icons/delete.png);
     qproperty-iconSize: 16px 16px;
 }
@@ -1780,18 +1780,20 @@ QPushButton#btn_playPause:pressed {
     background-color: #414141;
 }
 
-/* VOLUME ICON */
-
-QLabel#label_volumeIcon {
-    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);
-    qproperty-scaledContents: true;
+QPushButton#btn_mute {
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    qproperty-icon: url(:/images/audio_workspace_icons/volume.png);
+    qproperty-iconSize: 22px 22px;
 }
 
-/* DRAG AND DROP ICON */
+QPushButton#btn_mute:hover {
+    background-color: #414141;
+}
 
-QLabel#label_dropIcon {
-    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);
-    qproperty-scaledContents: true;
+QPushButton#btn_mute:pressed {
+    background-color: #505050;
 }
 
 /* SLIDERS */
@@ -1935,7 +1937,7 @@ QFrame#frame_dropZone {
 }
 
 QLabel#label_dropIcon {
-    qproperty-pixmap: url(:/images/cloud_upload.png);
+    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);
     qproperty-scaledContents: true;
 }
 
@@ -1994,7 +1996,7 @@ QComboBox::down-arrow {
 
 /* TRANSCRIPTION BUTTON */
 
-QPushButton#btn_transcribe {
+QPushButton#btn_transcibe {
     background-color: #E0E0E0;
     color: #202020;
     border: none;
@@ -2003,41 +2005,17 @@ QPushButton#btn_transcribe {
     font-weight: 600;
 }
 
-QPushButton#btn_transcribe:hover {
+QPushButton#btn_transcibe:hover {
     background-color: #FFFFFF;
 }
 
-QPushButton#btn_transcribe:pressed {
+QPushButton#btn_transcibe:pressed {
     background-color: #B5B5B5;
 }
 
-QPushButton#btn_transcribe:disabled {
+QPushButton#btn_transcibe:disabled {
     background-color: #353535;
     color: #777777;
-}
-
-/* Volume icon */
-QLabel#label_volumeIcon {
-    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);
-    qproperty-scaledContents: true;
-    background: transparent;
-    border: none;
-}
-
-/* Drag and drop icon */
-QLabel#label_dropIcon {
-    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);
-    qproperty-scaledContents: true;
-    background: transparent;
-    border: none;
-}
-
-/* Drag and drop instruction */
-QLabel#label_dropText {
-    color: #A5A5A5;
-    font-size: 12px;
-    background: transparent;
-    border: none;
 }</string>
        </property>
        <widget class="QFrame" name="frame_header">
@@ -2100,7 +2078,7 @@ QLabel#label_dropText {
           <string notr="true"/>
          </property>
          <property name="text">
-          <string>+    Add Files</string>
+          <string>  Add Files</string>
          </property>
         </widget>
        </widget>
@@ -2342,7 +2320,7 @@ QLabel#label_dropText {
           <string/>
          </property>
         </widget>
-        <widget class="QLabel" name="label_volumeIcon">
+        <widget class="QPushButton" name="btn_mute">
          <property name="geometry">
           <rect>
            <x>502</x>

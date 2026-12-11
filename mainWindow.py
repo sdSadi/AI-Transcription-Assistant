@@ -78,14 +78,28 @@ class MainWindow(QMainWindow):
         self.ui.slider_volume.setValue(50)
         self.ui.slider_volume.valueChanged.connect(self.change_volume)
 
+        self.ui.btn_mute.clicked.connect(self.toggle_mute)
+
+    def toggle_mute(self):
+        if self.preview_output.isMuted():
+            self.ui.btn_mute.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/volume.png);"
+            )
+            self.preview_output.setMuted(False)
+        else:
+            self.ui.btn_mute.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/mute.png);"
+            )
+            self.preview_output.setMuted(True)
+
     def change_volume(self, value):
         if value == 0:
-            self.ui.label_volumeIcon.setStyleSheet(
-                "qproperty-pixmap: url(:/images/audio_workspace_icons/mute.png);"
+            self.ui.btn_mute.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/mute.png);"
             )
         else:
-            self.ui.label_volumeIcon.setStyleSheet(
-                "qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);"
+            self.ui.btn_mute.setStyleSheet(
+                "qproperty-icon: url(:/images/audio_workspace_icons/volume.png);"
             )
         self.preview_output.setVolume(value / 100)
 

@@ -801,7 +801,7 @@ class Ui_MainWindow(object):
         self.page_auidoWorkSpace.setObjectName(u"page_auidoWorkSpace")
         self.page_auidoWorkSpace.setStyleSheet(u"/* PAGE */\n"
 "\n"
-"QWidget#page_audioWorkSpace {\n"
+"QWidget#page_auidoWorkSpace {\n"
 "    background-color: #202020;\n"
 "    font-family: \"Segoe UI\";\n"
 "    color: #E0E0E0;\n"
@@ -885,20 +885,20 @@ class Ui_MainWindow(object):
 "    qproperty-iconSize: 20px 20px;\n"
 "}\n"
 "\n"
-"QPushButton#btn_addFiles {\n"
+"QPushButton#btn_addAudio {\n"
 "    qproperty-icon: url(:/images/audio_workspace_icons/add.png);\n"
 "    qproperty-iconSize: 18px 18px;\n"
 "}\n"
 "\n"
-"QPushButton#btn_removeSelected {\n"
+"QPushButton#btn_removeAudio {\n"
 "    qproperty-icon: url(:/images/audio_workspace_icons/delete.png);\n"
 "    qproperty-iconSize: 16px 16px;\n"
 "}\n"
 "\n"
 "/* PLAYBACK BUTTONS */\n"
 "\n"
-"QPushButton"
-                        "#btn_playPause {\n"
+"QPushButton#bt"
+                        "n_playPause {\n"
 "    background-color: #505050;\n"
 "    color: #E0E0E0;\n"
 "    border: 1px solid #606060;\n"
@@ -915,18 +915,20 @@ class Ui_MainWindow(object):
 "    background-color: #414141;\n"
 "}\n"
 "\n"
-"/* VOLUME ICON */\n"
-"\n"
-"QLabel#label_volumeIcon {\n"
-"    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);\n"
-"    qproperty-scaledContents: true;\n"
+"QPushButton#btn_mute {\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    border-radius: 6px;\n"
+"    qproperty-icon: url(:/images/audio_workspace_icons/volume.png);\n"
+"    qproperty-iconSize: 22px 22px;\n"
 "}\n"
 "\n"
-"/* DRAG AND DROP ICON */\n"
+"QPushButton#btn_mute:hover {\n"
+"    background-color: #414141;\n"
+"}\n"
 "\n"
-"QLabel#label_dropIcon {\n"
-"    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);\n"
-"    qproperty-scaledContents: true;\n"
+"QPushButton#btn_mute:pressed {\n"
+"    background-color: #505050;\n"
 "}\n"
 "\n"
 "/* SLIDERS */\n"
@@ -939,10 +941,10 @@ class Ui_MainWindow(object):
 "QSlider::groove:horizontal {\n"
 "    height: 4px;\n"
 "    background: #505050;\n"
-"    border-radius: 2px;\n"
+"    border"
+                        "-radius: 2px;\n"
 "}\n"
-""
-                        "\n"
+"\n"
 "QSlider::sub-page:horizontal {\n"
 "    background: #C5C5C5;\n"
 "    border-radius: 2px;\n"
@@ -987,8 +989,8 @@ class Ui_MainWindow(object):
 "QLabel#label_formatTitle,\n"
 "QLabel#label_bitrateTitle,\n"
 "QLabel#label_sampleRateTitle,\n"
-"QLabel#label_channelsTitl"
-                        "e {\n"
+"Q"
+                        "Label#label_channelsTitle {\n"
 "    color: #A5A5A5;\n"
 "    font-size: 12px;\n"
 "    font-weight: 400;\n"
@@ -1036,9 +1038,9 @@ class Ui_MainWindow(object):
 "\n"
 "/* SCROLLBAR */\n"
 "\n"
-"QScrollBar:vertical {\n"
-"    back"
-                        "ground: transparent;\n"
+"QScrollBar"
+                        ":vertical {\n"
+"    background: transparent;\n"
 "    width: 8px;\n"
 "    margin: 2px;\n"
 "    border: none;\n"
@@ -1073,7 +1075,7 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "QLabel#label_dropIcon {\n"
-"    qproperty-pixmap: url(:/images/cloud_upload.png);\n"
+"    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);\n"
 "    qproperty-scaledContents: true;\n"
 "}\n"
 "\n"
@@ -1085,9 +1087,9 @@ class Ui_MainWindow(object):
 "/* WAVEFORM */\n"
 "\n"
 "QFrame#frame_waveform {\n"
-"    background-color: #202020;\n"
-"    border: 1px solid"
-                        " #353535;\n"
+"    backgr"
+                        "ound-color: #202020;\n"
+"    border: 1px solid #353535;\n"
 "    border-radius: 6px;\n"
 "}\n"
 "\n"
@@ -1131,10 +1133,10 @@ class Ui_MainWindow(object):
 "    height: 34px;\n"
 "}\n"
 "\n"
-"/* TRANSCRIPTION BUTTON */\n"
+"/* TRANSCRIPT"
+                        "ION BUTTON */\n"
 "\n"
-"QPushButton#btn_transcr"
-                        "ibe {\n"
+"QPushButton#btn_transcibe {\n"
 "    background-color: #E0E0E0;\n"
 "    color: #202020;\n"
 "    border: none;\n"
@@ -1143,42 +1145,17 @@ class Ui_MainWindow(object):
 "    font-weight: 600;\n"
 "}\n"
 "\n"
-"QPushButton#btn_transcribe:hover {\n"
+"QPushButton#btn_transcibe:hover {\n"
 "    background-color: #FFFFFF;\n"
 "}\n"
 "\n"
-"QPushButton#btn_transcribe:pressed {\n"
+"QPushButton#btn_transcibe:pressed {\n"
 "    background-color: #B5B5B5;\n"
 "}\n"
 "\n"
-"QPushButton#btn_transcribe:disabled {\n"
+"QPushButton#btn_transcibe:disabled {\n"
 "    background-color: #353535;\n"
 "    color: #777777;\n"
-"}\n"
-"\n"
-"/* Volume icon */\n"
-"QLabel#label_volumeIcon {\n"
-"    qproperty-pixmap: url(:/images/audio_workspace_icons/volume.png);\n"
-"    qproperty-scaledContents: true;\n"
-"    background: transparent;\n"
-"    border: none;\n"
-"}\n"
-"\n"
-"/* Drag and drop icon */\n"
-"QLabel#label_dropIcon {\n"
-"    qproperty-pixmap: url(:/images/audio_workspace_icons/cloud_upload.png);\n"
-"    qproperty-scaledContents: true;\n"
-"    background: transparent;\n"
-"    border: none;\n"
-"}\n"
-"\n"
-"/* Drag and drop instruction */\n"
-"QLabel#label_dropText {\n"
-"    color: #A5A5A5;\n"
-""
-                        "    font-size: 12px;\n"
-"    background: transparent;\n"
-"    border: none;\n"
 "}")
         self.frame_header = QFrame(self.page_auidoWorkSpace)
         self.frame_header.setObjectName(u"frame_header")
@@ -1261,9 +1238,9 @@ class Ui_MainWindow(object):
         self.btn_playPause = QPushButton(self.frame_audio_player)
         self.btn_playPause.setObjectName(u"btn_playPause")
         self.btn_playPause.setGeometry(QRect(314, 201, 44, 44))
-        self.label_volumeIcon = QLabel(self.frame_audio_player)
-        self.label_volumeIcon.setObjectName(u"label_volumeIcon")
-        self.label_volumeIcon.setGeometry(QRect(502, 212, 24, 24))
+        self.btn_mute = QPushButton(self.frame_audio_player)
+        self.btn_mute.setObjectName(u"btn_mute")
+        self.btn_mute.setGeometry(QRect(502, 212, 24, 24))
         self.frame_metadata_card = QFrame(self.page_auidoWorkSpace)
         self.frame_metadata_card.setObjectName(u"frame_metadata_card")
         self.frame_metadata_card.setGeometry(QRect(316, 360, 672, 164))
@@ -1433,7 +1410,7 @@ class Ui_MainWindow(object):
         self.btn_hideConfirm.setText("")
         self.btn_backWorkspace.setText("")
         self.label_workspaceTitle.setText(QCoreApplication.translate("MainWindow", u"Audio Workspace", None))
-        self.btn_addAudio.setText(QCoreApplication.translate("MainWindow", u"+    Add Files", None))
+        self.btn_addAudio.setText(QCoreApplication.translate("MainWindow", u"  Add Files", None))
         self.label_queueTitle.setText(QCoreApplication.translate("MainWindow", u"Audio Files", None))
         self.label_fileCount.setText("")
         self.label_dropText.setText(QCoreApplication.translate("MainWindow", u"Drag and drop audio files here", None))
@@ -1444,7 +1421,7 @@ class Ui_MainWindow(object):
         self.label_playbackTime.setText(QCoreApplication.translate("MainWindow", u"00:00", None))
         self.label_totalDuration.setText(QCoreApplication.translate("MainWindow", u"03:00", None))
         self.btn_playPause.setText("")
-        self.label_volumeIcon.setText("")
+        self.btn_mute.setText("")
         self.label_channelsTitle.setText(QCoreApplication.translate("MainWindow", u"Channels", None))
         self.label_audioChannels.setText(QCoreApplication.translate("MainWindow", u"_____", None))
         self.label_sampleRateTitle.setText(QCoreApplication.translate("MainWindow", u"Sample rate", None))
