@@ -1191,6 +1191,7 @@ class Ui_MainWindow(object):
         self.frame_dropZone = QFrame(self.frame_file_queue)
         self.frame_dropZone.setObjectName(u"frame_dropZone")
         self.frame_dropZone.setGeometry(QRect(16, 372, 248, 80))
+        self.frame_dropZone.setAcceptDrops(True)
         self.frame_dropZone.setFrameShape(QFrame.Shape.StyledPanel)
         self.frame_dropZone.setFrameShadow(QFrame.Shadow.Raised)
         self.label_dropText = QLabel(self.frame_dropZone)

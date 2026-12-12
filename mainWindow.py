@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QMainWindow, QFileDialog, QLineEdit, QMessageBox
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import QUrl, QEvent
 from PySide6.QtGui import QIcon
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from pathlib import Path
@@ -81,6 +81,32 @@ class MainWindow(QMainWindow):
 
         self.ui.btn_mute.clicked.connect(self.toggle_mute)
 
+        self.ui.frame_dropZone.installEventFilter(self)
+
+    def eventFilter(self, obj, event):
+        if obj == self.ui.frame_dropZone:
+            if event.type() == QEvent.Type.DragEnter:
+                data = event.mimeData()
+                if data.hasUrls():
+                    event.acceptProposedAction()
+                else:
+                    event.ignore()
+                return True
+            if event.type() == QEvent.Type.Drop:
+                data = event.mimeData()
+                urls = data.urls()
+                for url in urls:
+                    if url.isLocalFile():
+                        file_path = url.toLocalFile()
+                        self.load_audio(file_path)
+                        event.acceptProposedAction()
+                        return True
+
+                event.ignore()
+                return True
+
+        return super().eventFilter(obj, event)
+
     def toggle_mute(self):
         if self.preview_output.isMuted():
             self.ui.btn_mute.setStyleSheet(
@@ -154,6 +180,9 @@ class MainWindow(QMainWindow):
         if not file_path:
             return
 
+        self.load_audio(file_path)
+
+    def load_audio(self, file_path):
         valid, result = validate_audio(file_path)
 
         if not valid:
