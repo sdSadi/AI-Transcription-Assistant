@@ -1,17 +1,20 @@
 from PySide6.QtCore import QObject, QUrl, QEvent
-from PySide6.QtWidgets import QFileDialog, QMessageBox
+from PySide6.QtWidgets import QFileDialog, QMessageBox, QListWidgetItem
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
+from ui_userInterface import Ui_MainWindow
+from PySide6.QtCore import Qt
 from audio_handler import format_duration, validate_audio, extract_metadata
 from pathlib import Path
 
 
 class AudioWorkspace(QObject):
-    def __init__(self, ui, main_window):
+    def __init__(self, ui: Ui_MainWindow, main_window):
         super().__init__()
         self.ui = ui
         self.main_window = main_window
 
         self.ui.btn_audioUpload.clicked.connect(self.upload_audio)
+        self.ui.btn_addAudio.clicked.connect(self.upload_audio)
         self.ui.btn_backWorkspace.clicked.connect(self.close_workspace)
 
         # Create the media player and connect it to an audio output.
@@ -34,6 +37,20 @@ class AudioWorkspace(QObject):
         self.ui.btn_mute.clicked.connect(self.toggle_mute)
 
         self.ui.frame_dropZone.installEventFilter(self)
+
+        self.audio_queue = {}
+
+        self.ui.list_audioFiles.currentItemChanged.connect(self.select_item)
+
+    def select_item(self, current, previous):
+        if current is None:
+            return
+
+        file_path = current.data(Qt.ItemDataRole.UserRole)
+        metadata = self.audio_queue[file_path]
+        self.display_text(metadata)
+
+        self.preview_player.setSource(QUrl.fromLocalFile(file_path))
 
     def update_playback_icon(self, state):
         if state == QMediaPlayer.PlaybackState.PlayingState:
@@ -99,18 +116,25 @@ class AudioWorkspace(QObject):
             self.ui.slider_volume.setValue(0)
 
     def upload_audio(self):
-        file_path, _ = QFileDialog.getOpenFileName(
+        file_paths, _ = QFileDialog.getOpenFileNames(
             self.main_window,
             "Select Audio File",
             "",
         )
 
-        if not file_path:
+        if not file_paths:
             return
 
-        self.load_audio(file_path)
+        for file in file_paths:
+            self.load_audio(file)
+
+        self.ui.stacked_main.setCurrentWidget(self.ui.page_auidoWorkSpace)
 
     def load_audio(self, file_path):
+
+        if file_path in self.audio_queue:
+            return
+
         valid, result = validate_audio(file_path)
 
         if not valid:
@@ -119,11 +143,18 @@ class AudioWorkspace(QObject):
 
         metadata = extract_metadata(file_path, result)
 
-        self.preview_player.setSource(QUrl.fromLocalFile(file_path))
-        self.display_text(metadata)
+        self.audio_queue[file_path] = metadata
+
+        item = QListWidgetItem(metadata["filename"])
+        item.setData(Qt.ItemDataRole.UserRole, file_path)
+        self.ui.list_audioFiles.addItem(item)
+
+        if len(self.audio_queue) == 1:
+            self.ui.list_audioFiles.setCurrentRow(0)
 
     def eventFilter(self, obj, event):
         if obj == self.ui.frame_dropZone:
+
             if event.type() == QEvent.Type.DragEnter:
                 data = event.mimeData()
                 if data.hasUrls():
@@ -131,17 +162,23 @@ class AudioWorkspace(QObject):
                 else:
                     event.ignore()
                 return True
+
             if event.type() == QEvent.Type.Drop:
                 data = event.mimeData()
                 urls = data.urls()
+                file_found = False
+
                 for url in urls:
                     if url.isLocalFile():
                         file_path = url.toLocalFile()
                         self.load_audio(file_path)
-                        event.acceptProposedAction()
-                        return True
+                        file_found = True
 
-                event.ignore()
+                if file_found:
+                    event.acceptProposedAction()
+                else:
+                    event.ignore()
+
                 return True
 
         return super().eventFilter(obj, event)
@@ -161,7 +198,7 @@ class AudioWorkspace(QObject):
         self.ui.label_audioChannels.setText(str(metadata["channels"]))
 
     def close_workspace(self):
-        self.preview_player.setSource(QUrl())
+        self.preview_player.stop()
         self.previous_volume = 50
         self.preview_output.setMuted(False)
         self.ui.slider_volume.setValue(self.previous_volume)
