@@ -42,6 +42,45 @@ class AudioWorkspace(QObject):
 
         self.ui.list_audioFiles.currentItemChanged.connect(self.select_item)
 
+        self.ui.btn_removeAudio.clicked.connect(self.remove_audio)
+
+    def remove_audio(self):
+        item = self.ui.list_audioFiles.currentItem()
+        row = self.ui.list_audioFiles.currentRow()
+
+        if item is None:
+            return
+
+        file_path = item.data(Qt.ItemDataRole.UserRole)
+
+        del self.audio_queue[file_path]
+        self.ui.list_audioFiles.takeItem(row)
+
+        if not self.audio_queue:
+            self.preview_player.setSource(QUrl())
+
+            self.ui.label_audioFilename.clear()
+            self.ui.label_audioStatus.clear()
+            self.ui.label_audioDuration.clear()
+            self.ui.label_audioSize.clear()
+            self.ui.label_audioFormat.clear()
+            self.ui.label_audioBitrate.clear()
+            self.ui.label_audioSampleRate.clear()
+            self.ui.label_channelsTitle.clear()
+            return
+
+        if row > 0:
+            row = row - 1
+        else:
+            row = 0
+
+        self.ui.list_audioFiles.setCurrentRow(row)
+
+        new_item = self.ui.list_audioFiles.currentItem()
+        new_path = new_item.data(Qt.ItemDataRole.UserRole)
+
+        self.preview_player.setSource(QUrl.fromLocalFile(new_path))
+
     def select_item(self, current, previous):
         if current is None:
             return
