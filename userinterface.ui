@@ -2706,6 +2706,440 @@ QPushButton#btn_transcibe:disabled {
        </widget>
       </widget>
       <widget class="QWidget" name="page_transcriptionSession">
+       <property name="styleSheet">
+        <string notr="true">/* PAGE */
+QWidget#page_transcriptionSession {
+    background-color: #202020;
+    font-family: &quot;Segoe UI&quot;;
+    color: #E0E0E0;
+}
+
+QWidget#layoutWidget,
+QWidget#widget_body,
+QWidget#layoutWidget1,
+QWidget#layoutWidget2 {
+    background: transparent;
+}
+
+/* FRAMES */
+QFrame {
+    background-color: #252525;
+    border: 1px solid #353535;
+    border-radius: 8px;
+}
+
+QFrame#frame_title_bar {
+    margin: 0px 2px;
+}
+
+QFrame#frame_sidebar_2,
+QFrame#frame_insights {
+    margin: 2px;
+}
+
+QFrame#frame_mainBody,
+QFrame#frame_import {
+    background: transparent;
+    border: none;
+}
+
+/* LABELS */
+QLabel {
+    background: transparent;
+    border: none;
+    color: #E0E0E0;
+    font-size: 13px;
+}
+
+QLabel#label_sessionTitle {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+QLabel#label_file,
+QLabel#label_insights {
+    font-size: 16px;
+    font-weight: 600;
+    padding-left: 6px;
+}
+
+QLabel#label_audioTitle {
+    font-size: 15px;
+    font-weight: 600;
+    padding-left: 6px;
+}
+
+QLabel#label,
+QLabel#label_2 {
+    font-size: 11px;
+    color: #A5A5A5;
+}
+
+QLabel#label_mainPoint,
+QLabel#label_keyPhrases,
+QLabel#label_topicsDiscussed,
+QLabel#label_speakerStatistics {
+    font-size: 12px;
+    font-weight: 600;
+    color: #A5A5A5;
+    padding-left: 2px;
+}
+
+QLabel#label_aiInfo,
+QLabel#label_accuracy,
+QLabel#label_currentLanguage {
+    font-size: 10px;
+    color: #A5A5A5;
+}
+
+/* SPEAKER STATISTIC CARDS */
+QFrame#frame_speakers,
+QFrame#frame_words,
+QFrame#frame_topSpeaker,
+QFrame#frame_topSpeaker2 {
+    background-color: #2C2C2C;
+    border: 1px solid #3D3D3D;
+    border-radius: 6px;
+}
+
+QLabel#label_speakerCount,
+QLabel#label_totalWordCount,
+QLabel#label_topRate,
+QLabel#label_runnUpRate {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+QLabel#label_speakers,
+QLabel#label_totalWords,
+QLabel#label_speakerA,
+QLabel#label_speakerB {
+    font-size: 11px;
+    color: #A5A5A5;
+}
+
+/* GENERAL BUTTONS */
+QPushButton {
+    background-color: #303030;
+    color: #E0E0E0;
+    border: 1px solid #505050;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0px 4px;
+}
+
+QPushButton:hover {
+    background-color: #414141;
+    border-color: #606060;
+}
+
+QPushButton:pressed {
+    background-color: #505050;
+}
+
+QPushButton:disabled {
+    background-color: #292929;
+    color: #666666;
+    border-color: #353535;
+}
+
+/* TITLE BAR BUTTONS */
+QPushButton#btn_backTranscription {
+    qproperty-icon: url(:/images/audio_workspace_icons/back.png);
+    qproperty-iconSize: 14px 14px;
+    font-size: 13px;
+}
+
+QPushButton#btn_profile {
+    background: transparent;
+    border: none;
+    padding: 0px;
+    qproperty-icon: url(:/images/profile.png);
+    qproperty-iconSize: 32px 32px;
+}
+
+/* SIDEBAR IMPORT TILES (voice record, upload) */
+QPushButton#btn_recordVoiceT,
+QPushButton#btn_uploadAudioT {
+    margin: 1px;
+    padding: 6px;
+	
+    text-align: bottom center;      /* label at the bottom */
+
+	
+}
+
+QPushButton#btn_recordVoiceT {
+    image: url(:/images/audio_workspace_icons/record_small.png);
+}
+
+QPushButton#btn_uploadAudioT {
+    image: url(:/images/audio_workspace_icons/upload_small.png);
+}
+
+/* SIDEBAR BOTTOM BUTTONS */
+QPushButton#btn_help,
+QPushButton#btn_settingsT {
+    text-align: left;
+    padding-left: 10px;
+    font-size: 13px;
+    qproperty-iconSize: 18px 18px;
+}
+
+QPushButton#btn_help {
+    qproperty-icon: url(:/images/help.png);
+}
+
+QPushButton#btn_settingsT{
+    qproperty-icon: url(:/images/settings.png);
+}
+
+/* TRANSCRIPT ACTION BUTTONS */
+QPushButton#btn_summarize {
+    background-color: #E0E0E0;
+    color: #202020;
+    border: none;
+    font-weight: 600;
+}
+
+QPushButton#btn_summarize:hover {
+    background-color: #FFFFFF;
+}
+
+QPushButton#btn_summarize:pressed {
+    background-color: #B5B5B5;
+}
+
+QPushButton#btn_summarize:disabled {
+    background-color: #353535;
+    color: #777777;
+}
+
+/* PLAYBACK BUTTONS */
+QPushButton#btn_playback {
+    background-color: #505050;
+    border: 1px solid #606060;
+    border-radius: 12px;
+    padding: 0px;
+    qproperty-icon: url(:/images/audio_workspace_icons/play.png);
+    qproperty-iconSize: 12px 12px;
+}
+
+QPushButton#btn_playback:hover {
+    background-color: #656565;
+}
+
+QPushButton#btn_playback:pressed {
+    background-color: #414141;
+}
+
+QToolButton#toolbtn_volume {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0px;
+    qproperty-icon: url(:/images/audio_workspace_icons/volume.png);
+    qproperty-iconSize: 18px 18px;
+}
+
+QToolButton#toolbtn_volume:hover {
+    background-color: #414141;
+}
+
+QToolButton#toolbtn_volume:pressed {
+    background-color: #505050;
+}
+
+/* SLIDERS */
+QSlider {
+    background: transparent;
+    border: none;
+}
+
+QSlider::groove:horizontal {
+    height: 4px;
+    background: #505050;
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal {
+    background: #C5C5C5;
+    border-radius: 2px;
+}
+
+QSlider::add-page:horizontal {
+    background: #505050;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    background: #E0E0E0;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+    border-radius: 6px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #FFFFFF;
+}
+
+QSlider::handle:horizontal:pressed {
+    background: #A5A5A5;
+}
+
+/* SPEED COMBO BOX */
+QComboBox {
+    background-color: #303030;
+    color: #E0E0E0;
+    border: 1px solid #505050;
+    border-radius: 6px;
+    padding-left: 8px;
+    font-size: 12px;
+}
+
+QComboBox:hover {
+    background-color: #414141;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: border;
+    subcontrol-position: center right;
+    width: 18px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox::down-arrow {
+    image: url(:/images/drop_down.png);
+    width: 18px;
+    height: 18px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #303030;
+    color: #E0E0E0;
+    border: 1px solid #505050;
+    selection-background-color: #505050;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+
+/* TRANSCRIPT AND MAIN POINT */
+QTextEdit {
+    background-color: #202020;
+    color: #E0E0E0;
+    border: 1px solid #353535;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 13px;
+    selection-background-color: #505050;
+    selection-color: #FFFFFF;
+}
+
+QTextEdit#text_transcript {
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* FILE TREE AND LISTS */
+QTreeWidget,
+QListWidget {
+    background-color: #202020;
+    color: #E0E0E0;
+    border: 1px solid #353535;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 4px;
+    outline: none;
+}
+
+QTreeWidget::item {
+    min-height: 26px;
+}
+
+QListWidget::item {
+    background-color: #303030;
+    border-radius: 4px;
+    padding: 0px 6px;
+    margin: 1px;
+}
+
+QTreeWidget::item:hover,
+QListWidget::item:hover {
+    background-color: #383838;
+}
+
+QTreeWidget::item:selected,
+QListWidget::item:selected {
+    background-color: #414141;
+    color: #FFFFFF;
+}
+
+QListWidget {
+    font-size: 12px;
+    padding: 2px;
+}
+
+QHeaderView::section {
+    background-color: #252525;
+    color: #A5A5A5;
+    border: none;
+    padding: 4px;
+}
+
+/* DIVIDER ABOVE STATUS TEXT */
+QFrame#line {
+    background-color: #353535;
+    border: none;
+    border-radius: 0px;
+    margin: 7px 0px 8px 0px;
+}
+
+/* SCROLLBARS */
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px;
+    border: none;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 8px;
+    margin: 2px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background: #505050;
+    border-radius: 2px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #505050;
+    border-radius: 2px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:hover {
+    background: #707070;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    width: 0px;
+    height: 0px;
+}
+
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
+}
+</string>
+       </property>
        <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
@@ -2934,11 +3368,6 @@ QPushButton#btn_transcibe:disabled {
                  <height>406</height>
                 </size>
                </property>
-               <column>
-                <property name="text">
-                 <string notr="true">1</string>
-                </property>
-               </column>
               </widget>
               <widget class="QFrame" name="frame_import">
                <property name="geometry">
@@ -2958,30 +3387,30 @@ QPushButton#btn_transcibe:disabled {
                <property name="lineWidth">
                 <number>1</number>
                </property>
-               <widget class="QPushButton" name="pushButton">
+               <widget class="QPushButton" name="btn_recordVoiceT">
                 <property name="geometry">
                  <rect>
-                  <x>6</x>
-                  <y>3</y>
-                  <width>84</width>
-                  <height>84</height>
+                  <x>1</x>
+                  <y>1</y>
+                  <width>88</width>
+                  <height>88</height>
                  </rect>
                 </property>
                 <property name="text">
                  <string>Voice Record</string>
                 </property>
                </widget>
-               <widget class="QPushButton" name="pushButton_2">
+               <widget class="QPushButton" name="btn_uploadAudioT">
                 <property name="geometry">
                  <rect>
                   <x>91</x>
-                  <y>3</y>
-                  <width>84</width>
-                  <height>84</height>
+                  <y>1</y>
+                  <width>88</width>
+                  <height>88</height>
                  </rect>
                 </property>
                 <property name="text">
-                 <string>PushButton</string>
+                 <string>Audio Upload</string>
                 </property>
                </widget>
               </widget>
@@ -2998,7 +3427,7 @@ QPushButton#btn_transcibe:disabled {
                 <string>Help</string>
                </property>
               </widget>
-              <widget class="QPushButton" name="pushButton_4">
+              <widget class="QPushButton" name="btn_settingsT">
                <property name="geometry">
                 <rect>
                  <x>5</x>
@@ -3125,6 +3554,31 @@ QPushButton#btn_transcibe:disabled {
                   <height>26</height>
                  </rect>
                 </property>
+                <item>
+                 <property name="text">
+                  <string>1x</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>1.25x</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>1.5x</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>1.75x</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>2x</string>
+                 </property>
+                </item>
                </widget>
                <widget class="QToolButton" name="toolbtn_volume">
                 <property name="geometry">
@@ -3184,7 +3638,7 @@ QPushButton#btn_transcibe:disabled {
                   <x>10</x>
                   <y>10</y>
                   <width>463</width>
-                  <height>62</height>
+                  <height>63</height>
                  </rect>
                 </property>
                 <layout class="QVBoxLayout" name="vl_actionFrame">
@@ -3317,14 +3771,14 @@ QPushButton#btn_transcibe:disabled {
                 <item>
                  <widget class="QLabel" name="label_accuracy">
                   <property name="text">
-                   <string>| 98% Confidence</string>
+                   <string>|   98% Confidence</string>
                   </property>
                  </widget>
                 </item>
                 <item>
                  <widget class="QLabel" name="label_currentLanguage">
                   <property name="text">
-                   <string>| English (UK)</string>
+                   <string>|   English (UK)</string>
                   </property>
                  </widget>
                 </item>

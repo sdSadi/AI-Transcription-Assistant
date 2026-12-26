@@ -1,5 +1,10 @@
 <RCC>
   <qresource>
+    <file>images/audio_workspace_icons/record_small.png</file>
+    <file>images/audio_workspace_icons/upload_small.png</file>
+    <file>images/audio_workspace_icons/cloud_upload.png</file>
+    <file>images/audio_workspace_icons/microphone.png</file>
+    <file>images/profile.png</file>
     <file>images/audio_workspace_icons/back.png</file>
     <file>images/audio_workspace_icons/add.png</file>
     <file>images/audio_workspace_icons/audio_file.png</file>
