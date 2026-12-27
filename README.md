@@ -1,68 +1,93 @@
 # AI Transcription Assistant
 
-AI Transcription Assistant is a Python desktop application I’m building for my A-level Computer Science NEA. Its goal is to let users turn spoken audio into text and manage their transcripts in one place.
+A Python desktop app for turning recorded speech into text, being built for my A-level Computer Science NEA. It currently handles user accounts and lets you upload, check and play audio files. Speech-to-text is not connected yet.
 
-The project is in active development. The desktop interface and account system are implemented, and the audio upload workflow now validates selected files.
+One interesting issue I worked through was getting the button hover animations to expand evenly rather than shifting towards the bottom-right. I fixed this by calculating the button's new position alongside its dimensions, using its original geometry to keep the expansion centred.
 
-## Development progress
+![Audio workspace](images/screenshots/audio_workspace.png)
+*Audio workspace*
 
-| Iteration | Status | Features |
-| --- | --- | --- |
-| 1. Desktop interface | Implemented | Main workspace, collapsible sidebar, and navigation to settings |
-| 2. User accounts | Implemented | Account registration with username and password validation, sign-in, sign-out, guest access, show/hide password controls, and Argon2 password hashing |
-| 3. Audio upload and management | In progress | The app lets users select audio files, validates their format, size, and duration, and explains why a file was rejected. Metadata preview and playback are planned. |
-| Speech-to-text and transcript history | Planned | Connect a speech-to-text API, display the resulting transcript, and let signed-in users access their saved recordings and transcripts. |
-| Voice recording and real-time transcription | Planned | Capture microphone audio and add a live transcription workflow. |
+**Built with:** Python, PySide6 (Qt Designer), PostgreSQL, Psycopg, Argon2, Mutagen
 
-## Built with
+## Progress
 
-- **Python** for application logic
-- **PySide6 and Qt Designer** for the desktop interface
-- **PostgreSQL and Psycopg** for account storage
-- **Argon2** for hashing and verifying account passwords
-- **Mutagen** for reading audio files and checking their duration
+### Iteration 1: Desktop interface (done)
 
-## Run locally
+- Built the main window in Qt Designer with page-based navigation, including settings
+- Added a collapsible sidebar and button hover animations
 
-You’ll need Python and a running PostgreSQL server. The app connects to PostgreSQL at startup, including when you intend to continue as a guest.
+![Sidebar](images/screenshots/sidebar_animation.gif)
+*Sidebar Collapsing*
 
-1. Clone the repository and install the Python dependencies.
+### Iteration 2: User accounts (done)
 
-   ```bash
-   git clone https://github.com/sdSadi/AI-Transcription-Assistant.git
-   cd AI-Transcription-Assistant
-   python -m pip install PySide6 "psycopg[binary]" argon2-cffi mutagen
-   ```
+- Registration, sign-in, sign-out and guest access
+- Username and password validation
+- Passwords hashed with Argon2
+- Account data stored in PostgreSQL using parameterised queries
+- Show/hide toggle on password fields
 
-2. Create a PostgreSQL database named `transcription_db`. Connect to that database in pgAdmin or `psql` and run:
+![Sign-in](images/screenshots/signin.png)
+*Sign in*
 
-   ```sql
-   CREATE TABLE IF NOT EXISTS users (
-       user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-       username TEXT NOT NULL UNIQUE,
-       password_hash TEXT NOT NULL
-   );
-   ```
+### Iteration 3: Audio upload and management (in progress)
 
-   The default connection in `database.py` uses `localhost`, port `5432`, and the `postgres` role. If your local setup uses different settings, update the connection parameters in your local copy.
+- Upload multiple files through a file picker or drag and drop
+- Accepts MP3, WAV, M4A, FLAC, OGG and MPEG, up to 25 MB and 30 minutes
+- Rejected files show the reason
+- Displays duration, size, format, bitrate, sample rate and channels
+- Play, pause, seek, volume and mute controls
+- Remove files from the list
 
-3. Launch the app from a terminal.
+![Upload and playback](images/screenshots/drag&drop.gif)
+*Drag & Drop*
 
-   ```bash
-   python main.py
-   ```
+### Speech-to-text and transcript history (planned)
 
-   Enter your PostgreSQL password when prompted in the terminal. Once the window opens, you can create an app account, sign in, or continue as a guest.
+- Transcription page layout with playback and speed controls is in place
+- To do: connect a speech-to-text API and display the transcript
+- To do: save recordings and transcripts for signed-in users
+
+![Transcription page](images/screenshots/transcription_session.png)
+*Incomplete Transcription Page*
+
+### Voice recording and live transcription (planned)
+
+- Record from the microphone
+- Transcribe speech as it is recorded
+
+## How to run locally
+
+Requires Python and a running PostgreSQL server, with `createdb` and `psql` on your PATH.
+
+```bash
+git clone https://github.com/sdSadi/AI-Transcription-Assistant.git
+cd AI-Transcription-Assistant
+python -m pip install PySide6 "psycopg[binary]" argon2-cffi mutagen
+```
+
+```bash
+createdb -U postgres transcription_db
+psql -U postgres -d transcription_db -c "CREATE TABLE users (user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL);"
+```
+
+```bash
+python main.py
+```
+
+The app asks for your PostgreSQL password in the terminal. Connection settings are in `database.py`.
 
 ## Project structure
 
 | File | Purpose |
 | --- | --- |
-| `main.py` | Starts the Qt application and opens the main window |
-| `mainWindow.py` | Handles navigation, account actions, audio file selection, and validation warnings |
-| `animations.py` | Manages the collapsible sidebar and button hover animations |
-| `audio_handler.py` | Validates selected audio files before further processing |
-| `account_handler.py` | Validates registration inputs and hashes or verifies passwords |
-| `database.py` | Manages the PostgreSQL connection and user queries |
-| `ui_userInterface.py` | Contains the generated PySide6 interface |
-| `resource.qrc` | Lists the assets bundled into the Qt resource module |
+| `main.py` | Starts the application |
+| `mainWindow.py` | Navigation and account actions |
+| `audio_workspace.py` | File upload, file list and playback |
+| `audio_handler.py` | Audio validation and metadata |
+| `transcription_session.py` | Transcription page controls |
+| `account_handler.py` | Input validation and password hashing |
+| `database.py` | PostgreSQL connection and queries |
+| `animations.py` | Sidebar and button animations |
+| `ui_userInterface.py` | Generated interface code |
+| `resource.qrc` | Bundled asset list |
