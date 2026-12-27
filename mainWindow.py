@@ -14,6 +14,7 @@ from database import (
     find_account,
 )  # Import the injection function to add login details to database
 from audio_workspace import AudioWorkspace
+from transcription_session import TranscriptionSession
 
 
 # A custom main window that inherits from QMainWindow
@@ -28,6 +29,7 @@ class MainWindow(QMainWindow):
 
         self.animation_manager = AnimationManager(self.ui)
         self.audio_workspace = AudioWorkspace(self.ui, self)
+        self.transcription_session = TranscriptionSession(self.ui, self)
 
         self.ui.stacked_main.setCurrentWidget(self.ui.page_login)
 
