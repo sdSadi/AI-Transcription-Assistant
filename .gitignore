@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+resize.py
+resource.qrc
+resource_rc.py
+userinterface.ui

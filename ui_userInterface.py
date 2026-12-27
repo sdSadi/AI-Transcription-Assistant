@@ -19,8 +19,8 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QFrame, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMainWindow, QPushButton, QSizePolicy,
     QSlider, QSpacerItem, QStackedWidget, QTableWidget,
-    QTableWidgetItem, QTextBrowser, QTextEdit, QToolButton,
-    QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
+    QTableWidgetItem, QTextBrowser, QTextEdit, QTreeWidget,
+    QTreeWidgetItem, QVBoxLayout, QWidget)
 import resource_rc
 
 class Ui_MainWindow(object):
@@ -1434,6 +1434,12 @@ class Ui_MainWindow(object):
 "    color: #A5A5A5;\n"
 "}\n"
 "\n"
+"QLabel#label_audioTitleT {\n"
+"    font-size: 12px;\n"
+"    color: #A5A5A5;\n"
+"    padding-left: 6px;\n"
+"}\n"
+"\n"
 "/* SPEAKER STATISTIC CARDS */\n"
 "QFrame#frame_speakers,\n"
 "QFrame#frame_words,\n"
@@ -1441,14 +1447,14 @@ class Ui_MainWindow(object):
 "QFrame#frame_topSpeaker2 {\n"
 "    background-color: #2C2C2C;\n"
 "    border: 1px solid #3D3D3D;\n"
-"    border-radius: 6px;\n"
+"    border-"
+                        "radius: 6px;\n"
 "}\n"
 "\n"
 "QLabel#label_speakerCount,\n"
 "QLabel#label_totalWordCount,\n"
 "QLabel#label_topRate,\n"
-""
-                        "QLabel#label_runnUpRate {\n"
+"QLabel#label_runnUpRate {\n"
 "    font-size: 20px;\n"
 "    font-weight: 500;\n"
 "}\n"
@@ -1489,12 +1495,12 @@ class Ui_MainWindow(object):
 "\n"
 "/* TITLE BAR BUTTONS */\n"
 "QPushButton#btn_backTranscription {\n"
-"    qproperty-icon: url(:/images/audio_workspace_icons/back.png);\n"
+"    qproperty-icon: u"
+                        "rl(:/images/audio_workspace_icons/back.png);\n"
 "    qproperty-iconSize: 14px 14px;\n"
 "    font-size: 13px;\n"
 "}\n"
-""
-                        "\n"
+"\n"
 "QPushButton#btn_profile {\n"
 "    background: transparent;\n"
 "    border: none;\n"
@@ -1528,15 +1534,15 @@ class Ui_MainWindow(object):
 "    text-align: left;\n"
 "    padding-left: 10px;\n"
 "    font-size: 13px;\n"
-"    qproperty-iconSize: 18px 18px;\n"
+"    qproperty-iconSize: 18px 18px"
+                        ";\n"
 "}\n"
 "\n"
 "QPushButton#btn_help {\n"
 "    qproperty-icon: url(:/images/help.png);\n"
 "}\n"
 "\n"
-"QPushButton#btn_"
-                        "settingsT{\n"
+"QPushButton#btn_settingsT{\n"
 "    qproperty-icon: url(:/images/settings.png);\n"
 "}\n"
 "\n"
@@ -1572,15 +1578,15 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "QPushButton#btn_playback:hover {\n"
-"    background-color: #656565;\n"
+"    background-color: #65"
+                        "6565;\n"
 "}\n"
 "\n"
 "QPushButton#btn_playback:pressed {\n"
 "    background-color: #414141;\n"
 "}\n"
 "\n"
-"QToolButton#t"
-                        "oolbtn_volume {\n"
+"QPushButton#btn_volume {\n"
 "    background: transparent;\n"
 "    border: none;\n"
 "    border-radius: 6px;\n"
@@ -1589,11 +1595,11 @@ class Ui_MainWindow(object):
 "    qproperty-iconSize: 18px 18px;\n"
 "}\n"
 "\n"
-"QToolButton#toolbtn_volume:hover {\n"
+"QPushButton#btn_volume:hover {\n"
 "    background-color: #414141;\n"
 "}\n"
 "\n"
-"QToolButton#toolbtn_volume:pressed {\n"
+"QPushButton#btn_volume:pressed {\n"
 "    background-color: #505050;\n"
 "}\n"
 "\n"
@@ -1621,14 +1627,14 @@ class Ui_MainWindow(object):
 "\n"
 "QSlider::handle:horizontal {\n"
 "    background: #E0E0E0;\n"
-"    width: 12px;\n"
+"    width: "
+                        "12px;\n"
 "    height: 12px;\n"
 "    margin: -4px 0;\n"
 "    border-radius: 6px;\n"
 "}\n"
 "\n"
-"QSlider::han"
-                        "dle:horizontal:hover {\n"
+"QSlider::handle:horizontal:hover {\n"
 "    background: #FFFFFF;\n"
 "}\n"
 "\n"
@@ -1668,13 +1674,13 @@ class Ui_MainWindow(object):
 "    background-color: #303030;\n"
 "    color: #E0E0E0;\n"
 "    border: 1px solid #505050;\n"
-"    selection-background-color: #505050;\n"
+"    selection-background-colo"
+                        "r: #505050;\n"
 "    selection-color: #FFFFFF;\n"
 "    outline: none;\n"
 "}\n"
 "\n"
-"/* TRANSCRIPT AND MAIN "
-                        "POINT */\n"
+"/* TRANSCRIPT AND MAIN POINT */\n"
 "QTextEdit {\n"
 "    background-color: #202020;\n"
 "    color: #E0E0E0;\n"
@@ -1716,13 +1722,13 @@ class Ui_MainWindow(object):
 "\n"
 "QTreeWidget::item:hover,\n"
 "QListWidget::item:hover {\n"
-"    background-color: #383838;\n"
+"    ba"
+                        "ckground-color: #383838;\n"
 "}\n"
 "\n"
 "QTreeWidget::item:selected,\n"
 "QListWidget::item:selected {\n"
-"  "
-                        "  background-color: #414141;\n"
+"    background-color: #414141;\n"
 "    color: #FFFFFF;\n"
 "}\n"
 "\n"
@@ -1768,13 +1774,13 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "QScrollBar::handle:horizontal {\n"
-"    background: #505050;\n"
+""
+                        "    background: #505050;\n"
 "    border-radius: 2px;\n"
 "    min-width: 30px;\n"
 "}\n"
 "\n"
-"QScrollBar"
-                        "::handle:hover {\n"
+"QScrollBar::handle:hover {\n"
 "    background: #707070;\n"
 "}\n"
 "\n"
@@ -1858,6 +1864,9 @@ class Ui_MainWindow(object):
         self.label_file.setMinimumSize(QSize(0, 42))
         self.label_file.setMaximumSize(QSize(190, 42))
         self.tree_files = QTreeWidget(self.frame_sidebar_2)
+        __qtreewidgetitem1 = QTreeWidgetItem()
+        __qtreewidgetitem1.setText(0, u"1")
+        self.tree_files.setHeaderItem(__qtreewidgetitem1)
         self.tree_files.setObjectName(u"tree_files")
         self.tree_files.setGeometry(QRect(5, 42, 180, 406))
         self.tree_files.setMinimumSize(QSize(0, 406))
@@ -1897,17 +1906,17 @@ class Ui_MainWindow(object):
         self.btn_playback = QPushButton(self.frame_audio)
         self.btn_playback.setObjectName(u"btn_playback")
         self.btn_playback.setGeometry(QRect(10, 85, 24, 24))
-        self.horizontalSlider = QSlider(self.frame_audio)
-        self.horizontalSlider.setObjectName(u"horizontalSlider")
-        self.horizontalSlider.setGeometry(QRect(40, 89, 351, 16))
-        self.horizontalSlider.setOrientation(Qt.Orientation.Horizontal)
-        self.label = QLabel(self.frame_audio)
-        self.label.setObjectName(u"label")
-        self.label.setGeometry(QRect(400, 85, 24, 24))
-        self.label_2 = QLabel(self.frame_audio)
-        self.label_2.setObjectName(u"label_2")
-        self.label_2.setGeometry(QRect(430, 85, 71, 24))
-        self.label_2.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.slider_durationT = QSlider(self.frame_audio)
+        self.slider_durationT.setObjectName(u"slider_durationT")
+        self.slider_durationT.setGeometry(QRect(40, 89, 351, 16))
+        self.slider_durationT.setOrientation(Qt.Orientation.Horizontal)
+        self.label_speed = QLabel(self.frame_audio)
+        self.label_speed.setObjectName(u"label_speed")
+        self.label_speed.setGeometry(QRect(400, 85, 24, 24))
+        self.label_timePassed = QLabel(self.frame_audio)
+        self.label_timePassed.setObjectName(u"label_timePassed")
+        self.label_timePassed.setGeometry(QRect(430, 85, 75, 24))
+        self.label_timePassed.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.label_audioTitle = QLabel(self.frame_audio)
         self.label_audioTitle.setObjectName(u"label_audioTitle")
         self.label_audioTitle.setGeometry(QRect(5, 10, 293, 26))
@@ -1919,9 +1928,13 @@ class Ui_MainWindow(object):
         self.combo_speed.addItem("")
         self.combo_speed.setObjectName(u"combo_speed")
         self.combo_speed.setGeometry(QRect(490, 10, 50, 26))
-        self.toolbtn_volume = QToolButton(self.frame_audio)
-        self.toolbtn_volume.setObjectName(u"toolbtn_volume")
-        self.toolbtn_volume.setGeometry(QRect(515, 85, 24, 24))
+        self.btn_volume = QPushButton(self.frame_audio)
+        self.btn_volume.setObjectName(u"btn_volume")
+        self.btn_volume.setGeometry(QRect(515, 85, 24, 24))
+        self.label_audioTitleT = QLabel(self.frame_audio)
+        self.label_audioTitleT.setObjectName(u"label_audioTitleT")
+        self.label_audioTitleT.setGeometry(QRect(18, 10, 461, 26))
+        self.label_audioTitleT.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.text_transcript = QTextEdit(self.frame_mainBody)
         self.text_transcript.setObjectName(u"text_transcript")
         self.text_transcript.setGeometry(QRect(30, 140, 546, 346))
@@ -2207,8 +2220,8 @@ class Ui_MainWindow(object):
         self.btn_help.setText(QCoreApplication.translate("MainWindow", u"Help", None))
         self.btn_settingsT.setText(QCoreApplication.translate("MainWindow", u"Settings", None))
         self.btn_playback.setText("")
-        self.label.setText(QCoreApplication.translate("MainWindow", u"1x", None))
-        self.label_2.setText(QCoreApplication.translate("MainWindow", u"00:00 / 00:00", None))
+        self.label_speed.setText(QCoreApplication.translate("MainWindow", u"1x", None))
+        self.label_timePassed.setText(QCoreApplication.translate("MainWindow", u"00:00 / 00:00", None))
         self.label_audioTitle.setText("")
         self.combo_speed.setItemText(0, QCoreApplication.translate("MainWindow", u"1x", None))
         self.combo_speed.setItemText(1, QCoreApplication.translate("MainWindow", u"1.25x", None))
@@ -2216,7 +2229,8 @@ class Ui_MainWindow(object):
         self.combo_speed.setItemText(3, QCoreApplication.translate("MainWindow", u"1.75x", None))
         self.combo_speed.setItemText(4, QCoreApplication.translate("MainWindow", u"2x", None))
 
-        self.toolbtn_volume.setText("")
+        self.btn_volume.setText("")
+        self.label_audioTitleT.setText("")
         self.btn_refineText.setText(QCoreApplication.translate("MainWindow", u"Refine Text", None))
         self.btn_summarize.setText(QCoreApplication.translate("MainWindow", u"Summarize", None))
         self.btn_deleteSpeakers.setText(QCoreApplication.translate("MainWindow", u"Delete Speakers", None))

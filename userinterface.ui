@@ -2792,6 +2792,12 @@ QLabel#label_currentLanguage {
     color: #A5A5A5;
 }
 
+QLabel#label_audioTitleT {
+    font-size: 12px;
+    color: #A5A5A5;
+    padding-left: 6px;
+}
+
 /* SPEAKER STATISTIC CARDS */
 QFrame#frame_speakers,
 QFrame#frame_words,
@@ -2934,7 +2940,7 @@ QPushButton#btn_playback:pressed {
     background-color: #414141;
 }
 
-QToolButton#toolbtn_volume {
+QPushButton#btn_volume {
     background: transparent;
     border: none;
     border-radius: 6px;
@@ -2943,11 +2949,11 @@ QToolButton#toolbtn_volume {
     qproperty-iconSize: 18px 18px;
 }
 
-QToolButton#toolbtn_volume:hover {
+QPushButton#btn_volume:hover {
     background-color: #414141;
 }
 
-QToolButton#toolbtn_volume:pressed {
+QPushButton#btn_volume:pressed {
     background-color: #505050;
 }
 
@@ -3368,6 +3374,11 @@ QScrollBar::sub-page {
                  <height>406</height>
                 </size>
                </property>
+               <column>
+                <property name="text">
+                 <string notr="true">1</string>
+                </property>
+               </column>
               </widget>
               <widget class="QFrame" name="frame_import">
                <property name="geometry">
@@ -3490,7 +3501,7 @@ QScrollBar::sub-page {
                  <string/>
                 </property>
                </widget>
-               <widget class="QSlider" name="horizontalSlider">
+               <widget class="QSlider" name="slider_durationT">
                 <property name="geometry">
                  <rect>
                   <x>40</x>
@@ -3503,7 +3514,7 @@ QScrollBar::sub-page {
                  <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                </widget>
-               <widget class="QLabel" name="label">
+               <widget class="QLabel" name="label_speed">
                 <property name="geometry">
                  <rect>
                   <x>400</x>
@@ -3516,12 +3527,12 @@ QScrollBar::sub-page {
                  <string>1x</string>
                 </property>
                </widget>
-               <widget class="QLabel" name="label_2">
+               <widget class="QLabel" name="label_timePassed">
                 <property name="geometry">
                  <rect>
                   <x>430</x>
                   <y>85</y>
-                  <width>71</width>
+                  <width>75</width>
                   <height>24</height>
                  </rect>
                 </property>
@@ -3580,7 +3591,7 @@ QScrollBar::sub-page {
                  </property>
                 </item>
                </widget>
-               <widget class="QToolButton" name="toolbtn_volume">
+               <widget class="QPushButton" name="btn_volume">
                 <property name="geometry">
                  <rect>
                   <x>515</x>
@@ -3591,6 +3602,22 @@ QScrollBar::sub-page {
                 </property>
                 <property name="text">
                  <string/>
+                </property>
+               </widget>
+               <widget class="QLabel" name="label_audioTitleT">
+                <property name="geometry">
+                 <rect>
+                  <x>18</x>
+                  <y>10</y>
+                  <width>461</width>
+                  <height>26</height>
+                 </rect>
+                </property>
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignmentFlag::AlignCenter</set>
                 </property>
                </widget>
               </widget>
