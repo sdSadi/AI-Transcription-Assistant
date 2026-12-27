@@ -30,7 +30,7 @@ One interesting issue I worked through was getting the button hover animations t
 ![Sign-in](images/screenshots/signin.png)
 *Sign in*
 
-### Iteration 3: Audio upload and management (in progress)
+### Iteration 3: Audio upload and management (done)
 
 - Upload multiple files through a file picker or drag and drop
 - Accepts MP3, WAV, M4A, FLAC, OGG and MPEG, up to 25 MB and 30 minutes
@@ -40,11 +40,13 @@ One interesting issue I worked through was getting the button hover animations t
 - Remove files from the list
 
 ![Upload and playback](images/screenshots/drag&drop.gif)
-*Drag & Drop*
+*Drag and Drop*
 
-### Speech-to-text and transcript history (planned)
+### Iteration 4: Transcription (in progress)
 
-- Transcription page layout with playback and speed controls is in place
+- Built the transcription page, opened from the audio workspace
+- Play/pause, seek and mute controls, with elapsed and total time
+- Playback speed selector
 - To do: connect a speech-to-text API and display the transcript
 - To do: save recordings and transcripts for signed-in users
 
