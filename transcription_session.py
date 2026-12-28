@@ -1,4 +1,5 @@
 from PySide6.QtCore import QObject
+from PySide6.QtWidgets import QMenu
 from PySide6.QtMultimedia import QMediaPlayer
 from ui_userInterface import Ui_MainWindow
 from audio_handler import format_duration
@@ -29,6 +30,31 @@ class TranscriptionSession(QObject):
         self.ui.combo_speed.currentTextChanged.connect(self.change_speed)
         self.ui.combo_speed.setCurrentText("1x")
         self.change_speed(self.ui.combo_speed.currentText())
+
+        self.profile_menu = QMenu(self.main_window)
+
+        self.profile_menu.addAction("Account Details")
+        self.profile_menu.addAction("Preferences")
+        self.profile_menu.addAction("My Transcriptions")
+
+        self.profile_menu.addSeparator()
+
+        self.profile_menu.addAction("Sign out")
+
+        self.ui.btn_profile.clicked.connect(self.show_profileMenu)
+
+        self.ui.btn_uploadAudioT.clicked.connect(
+            self.main_window.audio_workspace.upload_audio
+        )
+
+        self.ui.btn_settingsT.clicked.connect(self.main_window.open_settings)
+
+    def show_profileMenu(self):
+        position = self.ui.btn_profile.mapToGlobal(
+            self.ui.btn_profile.rect().bottomLeft()
+        )
+
+        self.profile_menu.popup(position)
 
     def change_speed(self, speed):
         play_speed = float(speed.replace("x", "").strip())
