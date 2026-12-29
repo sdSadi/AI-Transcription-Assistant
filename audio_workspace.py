@@ -198,6 +198,7 @@ class AudioWorkspace(QObject):
 
         if file_id is not None:
             self.main_window.load_recordings()
+            self.main_window.load_folder_tree()
 
     def eventFilter(self, obj, event):
         if obj == self.ui.frame_dropZone:

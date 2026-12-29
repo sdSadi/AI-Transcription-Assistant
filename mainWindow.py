@@ -4,6 +4,7 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QHeaderView,
     QTableWidget,
+    QTreeWidgetItem,
 )
 from PySide6.QtGui import QIcon
 from ui_userInterface import (
@@ -19,6 +20,8 @@ from database import (
     insert_login,
     find_account,
     get_user_recordings,
+    get_user_folders,
+    get_user_files,
 )  # Import the injection function to add login details to database
 from audio_workspace import AudioWorkspace
 from audio_handler import format_duration
@@ -69,6 +72,38 @@ class MainWindow(QMainWindow):
         for button in self.password_fields:
             button.clicked.connect(self.toggle_password)
 
+    def load_folder_tree(self):
+        folder_items = {}
+        tree = self.ui.tree_fileManager
+        tree.clear()
+        folders = get_user_folders(self.active_user_id)
+
+        for folder_id, folder_name, _ in folders:
+            folder_item = QTreeWidgetItem([folder_name])
+            folder_items[folder_id] = folder_item
+
+        for folder_id, _, parent_folder_id in folders:
+            folder_item = folder_items[folder_id]
+
+            if parent_folder_id is None:
+                tree.addTopLevelItem(folder_item)
+            else:
+                parent_item = folder_items[parent_folder_id]
+                parent_item.addChild(folder_item)
+
+        files = get_user_files(self.active_user_id)
+
+        for _, file_name, folder_id in files:
+            file_item = QTreeWidgetItem([file_name])
+
+            if folder_id is None:
+                tree.addTopLevelItem(file_item)
+            else:
+                folder_item = folder_items[folder_id]
+                folder_item.addChild(file_item)
+
+        tree.expandAll()
+
     def load_recordings(self):
         recordings = get_user_recordings(self.active_user_id)
 
@@ -115,6 +150,7 @@ class MainWindow(QMainWindow):
                 self.active_user_id = user_details[0]
 
                 self.load_recordings()
+                self.load_folder_tree()
             else:
                 self.ui.label_errorMessageSignIn.setText(
                     "Username or Password incorrect."
@@ -149,6 +185,7 @@ class MainWindow(QMainWindow):
             self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
 
             self.load_recordings()
+            self.load_folder_tree()
 
     def close_settings(self):
         if self.previous_page is not None:

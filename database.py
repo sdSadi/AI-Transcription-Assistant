@@ -60,6 +60,37 @@ connection = psycopg.connect(
     password=password,
 )
 
+
+def get_user_files(user_id):
+    cursor = connection.execute(
+        """
+        SELECT file_id, file_name, folder_id
+        FROM transcriptions
+        WHERE user_id = %s
+        ORDER BY file_name ASC;
+        """,
+        [user_id],
+    )
+    rows = cursor.fetchall()
+
+    return rows
+
+
+def get_user_folders(user_id):
+    cursor = connection.execute(
+        """
+        SELECT folder_id, folder_name, parent_folder_id
+        FROM folders
+        WHERE user_id = %s
+        ORDER BY folder_name ASC;
+        """,
+        [user_id],
+    )
+    rows = cursor.fetchall()
+
+    return rows
+
+
 def get_user_recordings(user_id):
     cursor = connection.execute(
         """
@@ -73,7 +104,7 @@ def get_user_recordings(user_id):
         WHERE transcriptions.user_id = %s
         ORDER BY transcriptions.created_at DESC;
         """,
-        [user_id]
+        [user_id],
     )
 
     rows = cursor.fetchall()
