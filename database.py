@@ -11,13 +11,27 @@ CREATE TABLE transcriptions (
         file_name TEXT NOT NULL,
         file_path TEXT NOT NULL,
         transcript TEXT,
-        duration INTEGER NOT NULL,
         created_at TIMESTAMP NOT NULL,
         updated_at 	TIMESTAMP,
 
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
 );
+
+CREATE TABLE audio_metadata (
+    file_id INTEGER PRIMARY KEY,
+    duration INTEGER NOT NULL,
+    file_size INTEGER NOT NULL,
+    audio_format TEXT NOT NULL,
+    bitrate INTEGER,
+    sample_rate INTEGER,
+    channels INTEGER,
+
+    FOREIGN KEY (file_id)
+        REFERENCES transcriptions(file_id)
+        ON DELETE CASCADE
+);
+
 """
 
 from getpass import getpass
@@ -32,6 +46,50 @@ connection = psycopg.connect(
     user="postgres",
     password=password,
 )
+
+
+def insert_transcription(user_id, file_path, metadata):
+    if user_id is not None:
+        try:
+            cursor = connection.execute(
+                """
+                INSERT INTO transcriptions (user_id, file_name, file_path, created_at)
+                VALUES (%s, %s, %s, CURRENT_TIMESTAMP)
+                RETURNING file_id;
+                """,
+                [user_id, metadata["filename"], file_path],
+            )
+
+            row = cursor.fetchone()
+
+            insert_metadata(row[0], metadata)
+
+            connection.commit()
+
+            return row[0]
+
+        except Exception:
+            connection.rollback()
+            raise
+
+
+def insert_metadata(file_id, metadata):
+    cursor = connection.execute(
+        """
+        INSERT INTO audio_metadata
+        (file_id, duration, file_size, audio_format, bitrate, sample_rate, channels)
+        VALUES (%s, %s, %s, %s, %s, %s, %s);
+        """,
+        [
+            file_id,
+            metadata["seconds"],
+            metadata["size_bytes"],
+            metadata["audio_format"],
+            metadata["bitrate_bps"],
+            metadata["sample_rate_hz"],
+            metadata["channels"],
+        ],
+    )
 
 
 def check_username(username):

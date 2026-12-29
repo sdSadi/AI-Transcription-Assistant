@@ -5,6 +5,7 @@ from ui_userInterface import Ui_MainWindow
 from PySide6.QtCore import Qt
 from audio_handler import format_duration, validate_audio, extract_metadata
 from pathlib import Path
+from database import insert_transcription
 
 
 class AudioWorkspace(QObject):
@@ -190,6 +191,8 @@ class AudioWorkspace(QObject):
 
         if len(self.audio_queue) == 1:
             self.ui.list_audioFiles.setCurrentRow(0)
+
+        insert_transcription(self.main_window.active_user_id, file_path, metadata)
 
     def eventFilter(self, obj, event):
         if obj == self.ui.frame_dropZone:

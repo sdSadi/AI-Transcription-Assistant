@@ -15,10 +15,14 @@ def extract_metadata(file_path, audio):
 
     metadata = {
         "filename": filename,
+        "seconds": round(audio.info.length),
         "duration": duration,
         "size": audio_size,
+        "size_bytes": path.stat().st_size,
         "audio_format": audio_format,
         "bitrate": bitrate,
+        "bitrate_bps": getattr(audio.info, "bitrate", None),
+        "sample_rate_hz": getattr(audio.info, "sample_rate", None),
         "sample_rate": sample_rate,
         "channels": channels,
     }
