@@ -1,4 +1,10 @@
-from PySide6.QtWidgets import QMainWindow, QLineEdit
+from PySide6.QtWidgets import (
+    QMainWindow,
+    QLineEdit,
+    QTableWidgetItem,
+    QHeaderView,
+    QTableWidget,
+)
 from PySide6.QtGui import QIcon
 from ui_userInterface import (
     Ui_MainWindow,
@@ -12,8 +18,10 @@ from account_handler import (
 from database import (
     insert_login,
     find_account,
+    get_user_recordings,
 )  # Import the injection function to add login details to database
 from audio_workspace import AudioWorkspace
+from audio_handler import format_duration
 from transcription_session import TranscriptionSession
 
 
@@ -61,6 +69,27 @@ class MainWindow(QMainWindow):
         for button in self.password_fields:
             button.clicked.connect(self.toggle_password)
 
+    def load_recordings(self):
+        recordings = get_user_recordings(self.active_user_id)
+
+        table = self.ui.table_recentRecordings
+        table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+
+        header = table.horizontalHeader()
+
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+
+        table.setRowCount(len(recordings))
+
+        for row, recording in enumerate(recordings):
+            table.setItem(row, 0, QTableWidgetItem(str(row + 1)))
+            table.setItem(row, 1, QTableWidgetItem(format_duration(recording[2])))
+            table.setItem(row, 2, QTableWidgetItem(recording[0]))
+            table.setItem(row, 3, QTableWidgetItem(recording[1].strftime("%d/%m/%Y")))
+
     def toggle_password(self):
         button = self.sender()
         field = self.password_fields[button]
@@ -84,6 +113,8 @@ class MainWindow(QMainWindow):
                 self.ui.label_currentUser.setText(user_details[1])
 
                 self.active_user_id = user_details[0]
+
+                self.load_recordings()
             else:
                 self.ui.label_errorMessageSignIn.setText(
                     "Username or Password incorrect."
@@ -116,6 +147,8 @@ class MainWindow(QMainWindow):
 
             self.ui.label_currentUser.setText(username)
             self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
+
+            self.load_recordings()
 
     def close_settings(self):
         if self.previous_page is not None:

@@ -192,7 +192,12 @@ class AudioWorkspace(QObject):
         if len(self.audio_queue) == 1:
             self.ui.list_audioFiles.setCurrentRow(0)
 
-        insert_transcription(self.main_window.active_user_id, file_path, metadata)
+        file_id = insert_transcription(
+            self.main_window.active_user_id, file_path, metadata
+        )
+
+        if file_id is not None:
+            self.main_window.load_recordings()
 
     def eventFilter(self, obj, event):
         if obj == self.ui.frame_dropZone:

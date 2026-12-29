@@ -32,6 +32,19 @@ CREATE TABLE audio_metadata (
         ON DELETE CASCADE
 );
 
+CREATE TABLE folders (
+    folder_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    folder_name TEXT NOT NULL,
+    parent_folder_id INTEGER,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+
+    FOREIGN KEY (parent_folder_id)
+        REFERENCES folders(folder_id)
+);
+
 """
 
 from getpass import getpass
@@ -46,6 +59,26 @@ connection = psycopg.connect(
     user="postgres",
     password=password,
 )
+
+def get_user_recordings(user_id):
+    cursor = connection.execute(
+        """
+        SELECT
+            transcriptions.file_name,
+            transcriptions.created_at,
+            audio_metadata.duration
+        FROM transcriptions
+        INNER JOIN audio_metadata
+            ON transcriptions.file_id = audio_metadata.file_id
+        WHERE transcriptions.user_id = %s
+        ORDER BY transcriptions.created_at DESC;
+        """,
+        [user_id]
+    )
+
+    rows = cursor.fetchall()
+
+    return rows
 
 
 def insert_transcription(user_id, file_path, metadata):
