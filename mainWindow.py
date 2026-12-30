@@ -26,6 +26,7 @@ from database import (
     get_user_folders,
     get_user_files,
     insert_folder,
+    rename_folder,
 )  # Import the injection function to add login details to database
 from audio_workspace import AudioWorkspace
 from audio_handler import format_duration
@@ -82,6 +83,40 @@ class MainWindow(QMainWindow):
             self.show_context_menu
         )
 
+    def rename_selected_folder(self):
+        selected_item = self.selected_item
+
+        if selected_item is None:
+            return
+
+        item_type = selected_item.data(0, Qt.ItemDataRole.UserRole + 1)
+
+        if item_type != "folder":
+            return
+
+        old_name = selected_item.text(0)
+
+        new_name, accepted = QInputDialog.getText(
+            self, "Rename Folder", "Enter new folder name:", text=old_name
+        )
+
+        if not accepted or not new_name.strip():
+            return
+
+        new_name = new_name.strip()
+
+        if new_name == old_name:
+            return
+
+        if self.active_user_id is None:
+            selected_item.setText(0, new_name)
+            return
+
+        folder_id = selected_item.data(0, Qt.ItemDataRole.UserRole)
+
+        rename_folder(self.active_user_id, folder_id, new_name)
+        self.load_folder_tree()
+
     def create_folder(self):
         folder_name, accepted = QInputDialog.getText(
             self, "New Folder", "Enter folder name:"
@@ -95,6 +130,8 @@ class MainWindow(QMainWindow):
 
         if self.active_user_id is None:
             folder_item = QTreeWidgetItem([folder_name])
+
+            folder_item.setData(0, Qt.ItemDataRole.UserRole + 1, "folder")
 
             if selected_item is None:
                 self.ui.tree_fileManager.addTopLevelItem(folder_item)
@@ -123,10 +160,11 @@ class MainWindow(QMainWindow):
         self.folder_menu = QMenu(self)
 
         new_folder = self.folder_menu.addAction("New Folder")
-        self.folder_menu.addAction("Rename")
+        rename = self.folder_menu.addAction("Rename")
         self.folder_menu.addAction("Delete")
 
         new_folder.triggered.connect(self.create_folder)
+        rename.triggered.connect(self.rename_selected_folder)
 
         self.folder_menu.exec(self.ui.tree_fileManager.viewport().mapToGlobal(position))
 

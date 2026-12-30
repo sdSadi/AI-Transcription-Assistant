@@ -61,6 +61,24 @@ connection = psycopg.connect(
 )
 
 
+def rename_folder(user_id, folder_id, folder_name):
+    try:
+        connection.execute(
+            """
+            UPDATE folders
+            SET folder_name = %s
+            WHERE user_id = %s AND folder_id = %s;
+            """,
+            [folder_name, user_id, folder_id],
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+
 def insert_folder(user_id, folder_name, parent_folder_id=None):
     try:
         cursor = connection.execute(
