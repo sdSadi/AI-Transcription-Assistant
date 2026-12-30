@@ -5,7 +5,7 @@ from ui_userInterface import Ui_MainWindow
 from PySide6.QtCore import Qt
 from audio_handler import format_duration, validate_audio, extract_metadata
 from pathlib import Path
-from database import insert_transcription
+from database import insert_transcription, check_existing_user
 
 
 class AudioWorkspace(QObject):
@@ -171,7 +171,6 @@ class AudioWorkspace(QObject):
         self.ui.stacked_main.setCurrentWidget(self.ui.page_auidoWorkSpace)
 
     def load_audio(self, file_path):
-
         if file_path in self.audio_queue:
             return
 
@@ -192,13 +191,19 @@ class AudioWorkspace(QObject):
         if len(self.audio_queue) == 1:
             self.ui.list_audioFiles.setCurrentRow(0)
 
-        file_id = insert_transcription(
-            self.main_window.active_user_id, file_path, metadata
-        )
+        if self.main_window.active_user_id is not None:
+            existing_file = check_existing_user(
+                self.main_window.active_user_id, file_path
+            )
 
-        if file_id is not None:
-            self.main_window.load_recordings()
-            self.main_window.load_folder_tree()
+            if existing_file is None:
+                file_id = insert_transcription(
+                    self.main_window.active_user_id, file_path, metadata
+                )
+
+                if file_id is not None:
+                    self.main_window.load_recordings()
+                    self.main_window.load_folder_tree()
 
     def eventFilter(self, obj, event):
         if obj == self.ui.frame_dropZone:

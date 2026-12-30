@@ -61,6 +61,44 @@ connection = psycopg.connect(
 )
 
 
+def insert_folder(user_id, folder_name, parent_folder_id=None):
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO folders (user_id, folder_name, parent_folder_id)
+            VALUES (%s, %s, %s)
+            RETURNING folder_id;
+            """,
+            [user_id, folder_name, parent_folder_id],
+        )
+
+        row = cursor.fetchone()
+        connection.commit()
+
+        return row[0]
+    except Exception:
+        connection.rollback()
+        raise
+
+
+def check_existing_user(user_id, file_path):
+    cursor = connection.execute(
+        """
+        SELECT file_path
+        FROM transcriptions
+        WHERE user_id = %s AND file_path = %s
+        """,
+        [user_id, file_path],
+    )
+
+    row = cursor.fetchone()
+
+    if row is None:
+        return None
+
+    return row[0]
+
+
 def get_user_files(user_id):
     cursor = connection.execute(
         """

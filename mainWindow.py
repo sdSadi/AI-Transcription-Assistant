@@ -5,7 +5,10 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QTableWidget,
     QTreeWidgetItem,
+    QMenu,
+    QInputDialog,
 )
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from ui_userInterface import (
     Ui_MainWindow,
@@ -22,10 +25,12 @@ from database import (
     get_user_recordings,
     get_user_folders,
     get_user_files,
+    insert_folder,
 )  # Import the injection function to add login details to database
 from audio_workspace import AudioWorkspace
 from audio_handler import format_duration
 from transcription_session import TranscriptionSession
+from pathlib import Path
 
 
 # A custom main window that inherits from QMainWindow
@@ -72,14 +77,72 @@ class MainWindow(QMainWindow):
         for button in self.password_fields:
             button.clicked.connect(self.toggle_password)
 
+        self.ui.tree_fileManager.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.ui.tree_fileManager.customContextMenuRequested.connect(
+            self.show_context_menu
+        )
+
+    def create_folder(self):
+        folder_name, accepted = QInputDialog.getText(
+            self, "New Folder", "Enter folder name:"
+        )
+
+        if not accepted or not folder_name.strip():
+            return
+
+        folder_name = folder_name.strip()
+        selected_item = self.selected_item
+
+        if self.active_user_id is None:
+            folder_item = QTreeWidgetItem([folder_name])
+
+            if selected_item is None:
+                self.ui.tree_fileManager.addTopLevelItem(folder_item)
+            else:
+                selected_item.addChild(folder_item)
+                selected_item.setExpanded(True)
+            return
+
+        parent_folder_id = None
+
+        if selected_item is not None:
+            item_type = selected_item.data(0, Qt.ItemDataRole.UserRole + 1)
+
+            if item_type != "folder":
+                return
+
+            parent_folder_id = selected_item.data(0, Qt.ItemDataRole.UserRole)
+
+        insert_folder(self.active_user_id, folder_name, parent_folder_id)
+
+        self.load_folder_tree()
+
+    def show_context_menu(self, position):
+        self.selected_item = self.ui.tree_fileManager.itemAt(position)
+
+        self.folder_menu = QMenu(self)
+
+        new_folder = self.folder_menu.addAction("New Folder")
+        self.folder_menu.addAction("Rename")
+        self.folder_menu.addAction("Delete")
+
+        new_folder.triggered.connect(self.create_folder)
+
+        self.folder_menu.exec(self.ui.tree_fileManager.viewport().mapToGlobal(position))
+
     def load_folder_tree(self):
         folder_items = {}
         tree = self.ui.tree_fileManager
         tree.clear()
+
         folders = get_user_folders(self.active_user_id)
 
         for folder_id, folder_name, _ in folders:
             folder_item = QTreeWidgetItem([folder_name])
+
+            folder_item.setData(0, Qt.ItemDataRole.UserRole, folder_id)
+            folder_item.setData(0, Qt.ItemDataRole.UserRole + 1, "folder")
+
             folder_items[folder_id] = folder_item
 
         for folder_id, _, parent_folder_id in folders:
@@ -93,14 +156,16 @@ class MainWindow(QMainWindow):
 
         files = get_user_files(self.active_user_id)
 
-        for _, file_name, folder_id in files:
-            file_item = QTreeWidgetItem([file_name])
+        for file_id, file_name, folder_id in files:
+            file_item = QTreeWidgetItem([Path(file_name).stem])
+
+            file_item.setData(0, Qt.ItemDataRole.UserRole, file_id)
+            file_item.setData(0, Qt.ItemDataRole.UserRole + 1, "file")
 
             if folder_id is None:
                 tree.addTopLevelItem(file_item)
             else:
-                folder_item = folder_items[folder_id]
-                folder_item.addChild(file_item)
+                folder_items[folder_id].addChild(file_item)
 
         tree.expandAll()
 
@@ -212,4 +277,6 @@ class MainWindow(QMainWindow):
     def open_guestWindow(self):
         self.active_user_id = None
         self.ui.label_currentUser.setText("Guest")
+        self.ui.tree_fileManager.clear()
+        self.ui.table_recentRecordings.setRowCount(0)
         self.ui.stacked_main.setCurrentWidget(self.ui.page_main)
