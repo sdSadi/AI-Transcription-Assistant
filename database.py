@@ -13,6 +13,7 @@ CREATE TABLE transcriptions (
         transcript TEXT,
         created_at TIMESTAMP NOT NULL,
         updated_at 	TIMESTAMP,
+        folder_id INTEGER
 
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
@@ -59,6 +60,40 @@ connection = psycopg.connect(
     user="postgres",
     password=password,
 )
+
+
+def move_file(user_id, file_id, folder_id):
+    try:
+        connection.execute(
+            """
+            UPDATE transcriptions
+            SET folder_id = %s
+            WHERE file_id = %s AND user_id = %s;
+            """,
+            [folder_id, file_id, user_id],
+        )
+
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+
+
+def delete_folder(user_id, folder_id):
+    try:
+        connection.execute(
+            """
+            DELETE FROM folders
+            WHERE folder_id = %s AND user_id = %s;
+            """,
+            [folder_id, user_id],
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
 
 
 def rename_folder(user_id, folder_id, folder_name):

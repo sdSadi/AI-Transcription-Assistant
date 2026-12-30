@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem,
     QMenu,
     QInputDialog,
+    QMessageBox,
 )
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
@@ -27,6 +28,8 @@ from database import (
     get_user_files,
     insert_folder,
     rename_folder,
+    delete_folder,
+    move_file,
 )  # Import the injection function to add login details to database
 from audio_workspace import AudioWorkspace
 from audio_handler import format_duration
@@ -82,6 +85,98 @@ class MainWindow(QMainWindow):
         self.ui.tree_fileManager.customContextMenuRequested.connect(
             self.show_context_menu
         )
+
+    def move_selected_file(self):
+        selected_item = self.selected_item
+
+        if selected_item is None:
+            return
+
+        item_type = selected_item.data(0, Qt.ItemDataRole.UserRole + 1)
+
+        if item_type != "file":
+            return
+
+        if self.active_user_id is None:
+            return
+
+        file_id = selected_item.data(0, Qt.ItemDataRole.UserRole)
+
+        folders = get_user_folders(self.active_user_id)
+
+        if not folders:
+            QMessageBox.warning(
+                self, "No Folders", "Create a folder before moving this recording."
+            )
+            return
+
+        folder_options = {}
+
+        for folder_id, folder_name, _ in folders:
+            display_name = f"{folder_name} (ID: {folder_id})"
+            folder_options[display_name] = folder_id
+
+        destination, accepted = QInputDialog.getItem(
+            self,
+            "Moving Recording",
+            "Select destination folder:",
+            list(folder_options.keys()),
+            0,
+            False,
+        )
+
+        if not accepted:
+            return
+
+        folder_id = folder_options[destination]
+        move_file(self.active_user_id, file_id, folder_id)
+
+        self.load_folder_tree()
+
+    def delete_selected_folder(self):
+        selected_item = self.selected_item
+
+        if selected_item is None:
+            return
+
+        item_type = selected_item.data(0, Qt.ItemDataRole.UserRole + 1)
+
+        if item_type != "folder":
+            return
+
+        if selected_item.childCount() > 0:
+            QMessageBox.warning(
+                self,
+                "Cannot Delete Folder",
+                "Pleasse remove the contents before deleting this folder.",
+            )
+            return
+
+        answer = QMessageBox.question(
+            self,
+            "Delete Folder",
+            f"Are you sure you want to delete '{selected_item.text(0)}'?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        if self.active_user_id is None:
+            parent = selected_item.parent()
+
+            if parent is None:
+                index = self.ui.tree_fileManager.indexOfTopLevelItem(selected_item)
+                self.ui.tree_fileManager.takeTopLevelItem(index)
+            else:
+                parent.removeChild(selected_item)
+            return
+
+        folder_id = selected_item.data(0, Qt.ItemDataRole.UserRole)
+
+        delete_folder(self.active_user_id, folder_id)
+        self.load_folder_tree()
 
     def rename_selected_folder(self):
         selected_item = self.selected_item
@@ -161,10 +256,13 @@ class MainWindow(QMainWindow):
 
         new_folder = self.folder_menu.addAction("New Folder")
         rename = self.folder_menu.addAction("Rename")
-        self.folder_menu.addAction("Delete")
+        delete = self.folder_menu.addAction("Delete")
+        move = self.folder_menu.addAction("Move to Folder")
 
         new_folder.triggered.connect(self.create_folder)
         rename.triggered.connect(self.rename_selected_folder)
+        delete.triggered.connect(self.delete_selected_folder)
+        move.triggered.connect(self.move_selected_file)
 
         self.folder_menu.exec(self.ui.tree_fileManager.viewport().mapToGlobal(position))
 
