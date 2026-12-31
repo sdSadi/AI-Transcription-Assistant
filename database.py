@@ -46,6 +46,12 @@ CREATE TABLE folders (
         REFERENCES folders(folder_id)
 );
 
+ALTER TABLE transcriptions
+ADD CONSTRAINT fk_transcription_folder
+FOREIGN KEY (folder_id)
+REFERENCES folders(folder_id)
+ON DELETE SET NULL;
+
 """
 
 from getpass import getpass
