@@ -266,44 +266,48 @@ class MainWindow(QMainWindow):
 
         self.folder_menu.exec(self.ui.tree_fileManager.viewport().mapToGlobal(position))
 
-    def load_folder_tree(self):
-        folder_items = {}
-        tree = self.ui.tree_fileManager
-        tree.clear()
+    def load_folder_tree(self, tree=None):
+        if tree is None:
+            trees = [self.ui.tree_fileManager, self.ui.tree_files]
+        else:
+            trees = [tree]
 
         folders = get_user_folders(self.active_user_id)
-
-        for folder_id, folder_name, _ in folders:
-            folder_item = QTreeWidgetItem([folder_name])
-
-            folder_item.setData(0, Qt.ItemDataRole.UserRole, folder_id)
-            folder_item.setData(0, Qt.ItemDataRole.UserRole + 1, "folder")
-
-            folder_items[folder_id] = folder_item
-
-        for folder_id, _, parent_folder_id in folders:
-            folder_item = folder_items[folder_id]
-
-            if parent_folder_id is None:
-                tree.addTopLevelItem(folder_item)
-            else:
-                parent_item = folder_items[parent_folder_id]
-                parent_item.addChild(folder_item)
-
         files = get_user_files(self.active_user_id)
 
-        for file_id, file_name, folder_id in files:
-            file_item = QTreeWidgetItem([Path(file_name).stem])
+        for tree in trees:
+            folder_items = {}
+            tree.clear()
 
-            file_item.setData(0, Qt.ItemDataRole.UserRole, file_id)
-            file_item.setData(0, Qt.ItemDataRole.UserRole + 1, "file")
+            for folder_id, folder_name, _ in folders:
+                folder_item = QTreeWidgetItem([folder_name])
 
-            if folder_id is None:
-                tree.addTopLevelItem(file_item)
-            else:
-                folder_items[folder_id].addChild(file_item)
+                folder_item.setData(0, Qt.ItemDataRole.UserRole, folder_id)
+                folder_item.setData(0, Qt.ItemDataRole.UserRole + 1, "folder")
 
-        tree.expandAll()
+                folder_items[folder_id] = folder_item
+
+            for folder_id, _, parent_folder_id in folders:
+                folder_item = folder_items[folder_id]
+
+                if parent_folder_id is None:
+                    tree.addTopLevelItem(folder_item)
+                else:
+                    parent_item = folder_items[parent_folder_id]
+                    parent_item.addChild(folder_item)
+
+            for file_id, file_name, folder_id in files:
+                file_item = QTreeWidgetItem([Path(file_name).stem])
+
+                file_item.setData(0, Qt.ItemDataRole.UserRole, file_id)
+                file_item.setData(0, Qt.ItemDataRole.UserRole + 1, "file")
+
+                if folder_id is None:
+                    tree.addTopLevelItem(file_item)
+                else:
+                    folder_items[folder_id].addChild(file_item)
+
+            tree.expandAll()
 
     def load_recordings(self):
         recordings = get_user_recordings(self.active_user_id)
